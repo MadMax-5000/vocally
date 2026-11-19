@@ -9,40 +9,39 @@ datasource db {
 }
 
 model Organization {
-  id                         String                @id @default(cuid())
-  clerkOrgId                 String                @unique
+  id                         String  @id @default(cuid())
+  clerkOrgId                 String  @unique
   name                       String
-  plan                       Plan                  @default(STARTER)
+  plan                       Plan    @default(STARTER)
   /// Lemon Squeezy subscription id (stringified); used for idempotent webhook updates and portal links.
-  lemonSqueezySubscriptionId String?               @unique
+  lemonSqueezySubscriptionId String? @unique
   lemonSqueezyCustomerId     String?
-  /// Twilio ISV subaccount for this org's WhatsApp WABA (one subaccount per customer WABA).
-  twilioSubaccountSid        String?               @unique
-  twilioSubaccountAuthTokenEnc String?
-  createdAt                  DateTime              @default(now())
-  calls                      CallLog[]
-  sessions                   Session[]
-  agents                     Agent[]
-  knowledgeDocs              KnowledgeDoc[]
-  knowledgeFolders           KnowledgeFolder[]
-  whatsappNumbers            WhatsappPhoneNumber[]
-  twilioNumbers              TwilioPhoneNumber[]
-  sipCredentials             SipCredential[]
-  smsNumbers                 SmsPhoneNumber[]
-  emailAddresses             EmailAddress[]
-  gmailConnections           GmailConnection[]
-  calendarConnections        CalendarConnection[]
-  instagramConnections       InstagramConnection[]
-  messengerConnections       MessengerConnection[]
-  appointments              Appointment[]
-  tickets                    Ticket[]
-  agentLeads                 AgentLead[]
-  formSubmissions            FormSubmission[]
-  agentTestQuestions         AgentTestQuestion[]
-  agentTestRuns              AgentTestRun[]
-  zernioProfileId            String?
-  zernioChannels             ZernioChannel[]
-  hostawayConnections        HostawayConnection[]
+
+  createdAt        DateTime              @default(now())
+  calls            CallLog[]
+  sessions         Session[]
+  agents           Agent[]
+  knowledgeDocs    KnowledgeDoc[]
+  knowledgeFolders KnowledgeFolder[]
+  whatsappNumbers  WhatsappPhoneNumber[]
+  voiceNumbers     PhoneNumber[]
+  sipCredentials   SipCredential[]
+
+  emailAddresses       EmailAddress[]
+  gmailConnections     GmailConnection[]
+  calendarConnections  CalendarConnection[]
+  instagramConnections InstagramConnection[]
+  messengerConnections MessengerConnection[]
+  appointments         Appointment[]
+  tickets              Ticket[]
+  agentLeads           AgentLead[]
+  formSubmissions      FormSubmission[]
+  agentTestQuestions   AgentTestQuestion[]
+  agentTestRuns        AgentTestRun[]
+  zernioProfileId      String?
+  zernioChannels       ZernioChannel[]
+  hostawayConnections  HostawayConnection[]
+  shopifyStores        ShopifyStore[]
 }
 
 model KnowledgeFolder {
@@ -109,21 +108,22 @@ model Agent {
 
   sessions        Session[]
   whatsappNumbers WhatsappPhoneNumber[]
-  voiceNumbers    TwilioPhoneNumber[]
-  smsNumbers      SmsPhoneNumber[]
-  emailAddresses  EmailAddress[]
-  gmailConnection GmailConnection?
-  calendarConnection CalendarConnection?
+  voiceNumbers    PhoneNumber[]
+
+  emailAddresses      EmailAddress[]
+  gmailConnection     GmailConnection?
+  calendarConnection  CalendarConnection?
   instagramConnection InstagramConnection?
   messengerConnection MessengerConnection?
   agentLeads          AgentLead[]
   formSubmissions     FormSubmission[]
   zernioChannels      ZernioChannel[]
   hostawayConnection  HostawayConnection?
+  shopifyStore        ShopifyStore?
   testQuestions       AgentTestQuestion[]
   testRuns            AgentTestRun[]
-  createdAt           DateTime              @default(now())
-  updatedAt           DateTime              @updatedAt
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
 
   @@unique([orgId, name])
   @@index([orgId])
@@ -147,18 +147,18 @@ model FormSubmission {
 }
 
 model InstagramConnection {
-  id                String       @id @default(cuid())
-  orgId             String
-  org               Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  agentId           String       @unique
-  agent             Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  id      String       @id @default(cuid())
+  orgId   String
+  org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId String       @unique
+  agent   Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
 
-  pageId            String
-  pageName          String
+  pageId             String
+  pageName           String
   pageAccessTokenEnc String
 
-  connectedAt       DateTime     @default(now())
-  updatedAt         DateTime     @updatedAt
+  connectedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([orgId, pageId])
   @@index([orgId])
@@ -300,15 +300,15 @@ model AgentVariable {
 }
 
 model AgentTestQuestion {
-  id        String   @id @default(cuid())
+  id        String         @id @default(cuid())
   orgId     String
-  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  org       Organization   @relation(fields: [orgId], references: [id], onDelete: Cascade)
   agentId   String
-  agent     Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
-  prompt    String       @db.Text
+  agent     Agent          @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  prompt    String         @db.Text
   sortOrder Int
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
   runs      AgentTestRun[]
 
   @@index([orgId])
@@ -316,18 +316,18 @@ model AgentTestQuestion {
 }
 
 model AgentTestRun {
-  id          String               @id @default(cuid())
+  id          String             @id @default(cuid())
   orgId       String
-  org         Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  org         Organization       @relation(fields: [orgId], references: [id], onDelete: Cascade)
   agentId     String
-  agent       Agent                @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  agent       Agent              @relation(fields: [agentId], references: [id], onDelete: Cascade)
   questionId  String
-  question    AgentTestQuestion    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  question    AgentTestQuestion  @relation(fields: [questionId], references: [id], onDelete: Cascade)
   status      AgentTestRunStatus
-  response    String?              @db.Text
-  judgeReason String?              @db.Text
+  response    String?            @db.Text
+  judgeReason String?            @db.Text
   testedAs    String?
-  createdAt   DateTime             @default(now())
+  createdAt   DateTime           @default(now())
 
   @@index([orgId])
   @@index([agentId])
@@ -335,36 +335,37 @@ model AgentTestRun {
 }
 
 model Session {
-  id              String        @id @default(cuid())
-  orgId           String
-  org             Organization  @relation(fields: [orgId], references: [id])
-  channel         Channel
-  language        String        @default("auto")
-  status          SessionStatus
-  customerId      String?
-  agentId         String?
-  agent           Agent?        @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  id                   String                @id @default(cuid())
+  orgId                String
+  org                  Organization          @relation(fields: [orgId], references: [id])
+  channel              Channel
+  language             String                @default("auto")
+  status               SessionStatus
+  customerId           String?
+  agentId              String?
+  agent                Agent?                @relation(fields: [agentId], references: [id], onDelete: SetNull)
   /// Random, client-generated visitor key scoped to the widget agent.
-  visitorId       String?
+  visitorId            String?
   /// Short AI-generated conversation name shown in the widget history menu.
-  title           String?
-  messages        Message[]
-  summary         String?
-  sentiment       Float?
-  resolvedByAI    Boolean       @default(false)
-  escalatedAt     DateTime?
-  escalatedReason String?
-  claimedAt       DateTime?
-  claimedById     String?
-  startedAt       DateTime      @default(now())
-  endedAt         DateTime?
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @default(now()) @updatedAt
-  callLog         CallLog?
-  agentLeads      AgentLead[]
-  formSubmissions FormSubmission[]
-  tickets         Ticket[]
+  title                String?
+  messages             Message[]
+  summary              String?
+  sentiment            Float?
+  resolvedByAI         Boolean               @default(false)
+  escalatedAt          DateTime?
+  escalatedReason      String?
+  claimedAt            DateTime?
+  claimedById          String?
+  startedAt            DateTime              @default(now())
+  endedAt              DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @default(now()) @updatedAt
+  callLog              CallLog?
+  agentLeads           AgentLead[]
+  formSubmissions      FormSubmission[]
+  tickets              Ticket[]
   hostawayConversation HostawayConversation?
+  shopifyConversation  ShopifyConversation?
 
   @@index([orgId])
   @@index([agentId, visitorId, updatedAt])
@@ -387,8 +388,8 @@ model AgentLead {
   source  Channel
 
   notifiedAt DateTime?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   @@unique([agentId, sessionId])
   @@index([orgId])
@@ -408,15 +409,15 @@ model Message {
 }
 
 model ZernioChannel {
-  id          String       @id @default(cuid())
-  orgId       String
-  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  agentId     String
-  agent       Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
-  accountId   String       @unique
-  channelType Channel
+  id               String       @id @default(cuid())
+  orgId            String
+  org              Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId          String
+  agent            Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  accountId        String       @unique
+  channelType      Channel
   platformUsername String?
-  connectedAt   DateTime   @default(now())
+  connectedAt      DateTime     @default(now())
 
   @@index([orgId])
   @@index([agentId])
@@ -425,59 +426,59 @@ model ZernioChannel {
 
 /// Hostaway public API connection for one Anselio agent. Credentials and tokens are encrypted at rest.
 model HostawayConnection {
-  id                    String   @id @default(cuid())
-  orgId                 String
-  org                   Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  agentId               String   @unique
-  agent                 Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  id      String       @id @default(cuid())
+  orgId   String
+  org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId String       @unique
+  agent   Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
 
   /// Hostaway account ID (client_id for the OAuth2 client-credentials grant).
-  accountId             String   @unique
-  apiKeyEnc             String
-  accessTokenEnc        String?
-  accessTokenExpiresAt  DateTime?
+  accountId            String    @unique
+  apiKeyEnc            String
+  accessTokenEnc       String?
+  accessTokenExpiresAt DateTime?
 
   /// Unified webhook registered for this connection (basic-auth protected).
-  webhookId             String?
-  webhookLogin          String
-  webhookPasswordEnc    String
-  webhookRegisteredAt   DateTime?
+  webhookId           String?
+  webhookLogin        String
+  webhookPasswordEnc  String
+  webhookRegisteredAt DateTime?
 
-  autoReplyEnabled      Boolean  @default(true)
+  autoReplyEnabled Boolean @default(true)
   /// Property team inbox for escalations. Falls back to Anselio tickets when empty.
-  escalationEmail       String?
+  escalationEmail  String?
 
-  lastConnectedAt       DateTime @default(now())
-  lastError             String?
-  lastErrorAt           DateTime?
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  lastConnectedAt DateTime  @default(now())
+  lastError       String?
+  lastErrorAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
-  conversations         HostawayConversation[]
+  conversations HostawayConversation[]
 
   @@index([orgId])
 }
 
 /// Maps a Hostaway conversation to the Anselio session that holds its history.
 model HostawayConversation {
-  id             String   @id @default(cuid())
+  id             String             @id @default(cuid())
   connectionId   String
   connection     HostawayConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
   conversationId String
-  sessionId      String   @unique
-  session        Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId      String             @unique
+  session        Session            @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 
-  reservationId  String?
-  listingMapId   String?
-  guestName      String?
-  channelName    String?
+  reservationId   String?
+  listingMapId    String?
+  guestName       String?
+  channelName     String?
   /// Cached property details injected into the AI prompt (never door codes or Wi-Fi passwords).
   propertyContext String? @db.Text
 
   lastInboundAt  DateTime?
   lastOutboundAt DateTime?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   @@unique([connectionId, conversationId])
   @@index([sessionId])
@@ -492,18 +493,94 @@ model HostawayMessageDedupe {
   @@index([createdAt])
 }
 
+/// One Shopify store connected to one Anselio agent. OAuth tokens are encrypted at rest.
+model ShopifyStore {
+  id      String       @id @default(cuid())
+  orgId   String
+  org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId String       @unique
+  agent   Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  /// Permanent *.myshopify.com domain — the stable identifier for the install.
+  shopDomain    String  @unique
+  /// Shopify numeric/GID shop identifier, for webhook and redaction matching.
+  shopId        String? @unique
+  shopName      String?
+  shopEmail     String?
+  planName      String?
+  currencyCode  String?
+  countryCode   String?
+  /// Customer-facing domain (custom domain or *.myshopify.com).
+  primaryDomain String?
+
+  scopes                String[]  @default([])
+  accessTokenEnc        String
+  accessTokenExpiresAt  DateTime?
+  refreshTokenEnc       String?
+  refreshTokenExpiresAt DateTime?
+
+  autoReplyEnabled Boolean @default(true)
+  /// Let the agent search the storefront catalog.
+  productsEnabled  Boolean @default(true)
+  /// Let the agent read orders (requires protected customer data access).
+  ordersEnabled    Boolean @default(true)
+
+  /// Cached shipping/refund/privacy policy text injected into the prompt.
+  policyContext  String?   @db.Text
+  policyCachedAt DateTime?
+
+  /// First time the storefront widget asked for its config (proves the embed is live).
+  widgetLastSeenAt DateTime?
+
+  installedAt   DateTime  @default(now())
+  uninstalledAt DateTime?
+  lastError     String?
+  lastErrorAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  conversations ShopifyConversation[]
+
+  @@index([orgId])
+  @@index([shopId])
+}
+
+/// Maps a storefront visitor's chat to the Anselio session that holds its history.
+model ShopifyConversation {
+  id        String       @id @default(cuid())
+  storeId   String
+  store     ShopifyStore @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  sessionId String       @unique
+  session   Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  /// Random visitor key generated by the storefront widget.
+  visitorId         String
+  /// Shopify customer id when the shopper is signed in (app proxy `logged_in_customer_id`).
+  customerId        String?
+  email             String?
+  cartToken         String?
+  lastProductHandle String?
+  lastInboundAt     DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([storeId, visitorId])
+  @@index([sessionId])
+  @@index([customerId])
+}
+
 model VapiCallMetadata {
   id               String   @id @default(cuid())
   sessionId        String   @unique
   vapiCallId       String   @unique
-  pipelineMode     String   // realtime | cascaded
-  detectedLanguage  String?
+  pipelineMode     String // realtime | cascaded
+  detectedLanguage String?
   darijaConfidence Float?
   latencyP50Ms     Int?
   latencyP95Ms     Int?
   endedReason      String?
   costBreakdown    Json?
-  transferOutcome  String?  // success | failed | no_answer
+  transferOutcome  String? // success | failed | no_answer
   createdAt        DateTime @default(now())
 
   @@index([sessionId])
@@ -518,7 +595,7 @@ model ToolExecutionLog {
   success    Boolean
   latencyMs  Int
   createdAt  DateTime @default(now())
-  
+
   @@index([sessionId])
 }
 
@@ -568,22 +645,22 @@ enum KnowledgeSourceKind {
 }
 
 model CallLog {
-  id            String       @id @default(cuid())
-  orgId         String
-  org           Organization @relation(fields: [orgId], references: [id])
-  sessionId     String       @unique
-  session       Session      @relation(fields: [sessionId], references: [id])
-  twilioCallSid String?
-  vapiCallId    String?      @unique
-  assemblyaiSessionId String? @unique
-  assemblyaiCallId    String? @unique
-  duration      Int?
-  recordingUrl  String?
-  transcript    String?
-  qaScore       Float?
-  cost          Float        @default(0)
-  llmCost       Float        @default(0)
-  createdAt     DateTime     @default(now())
+  id                  String       @id @default(cuid())
+  orgId               String
+  org                 Organization @relation(fields: [orgId], references: [id])
+  sessionId           String       @unique
+  session             Session      @relation(fields: [sessionId], references: [id])
+  callSid             String?      @map("twilioCallSid")
+  vapiCallId          String?      @unique
+  assemblyaiSessionId String?      @unique
+  assemblyaiCallId    String?      @unique
+  duration            Int?
+  recordingUrl        String?
+  transcript          String?
+  qaScore             Float?
+  cost                Float        @default(0)
+  llmCost             Float        @default(0)
+  createdAt           DateTime     @default(now())
 }
 
 enum Plan {
@@ -601,6 +678,7 @@ enum Channel {
   INSTAGRAM
   MESSENGER
   HOSTAWAY
+  SHOPIFY
 }
 
 enum SessionStatus {
@@ -678,6 +756,7 @@ enum AgentChannelType {
   EMAIL
   SMS
   HOSTAWAY
+  SHOPIFY
 }
 
 enum SupportedLanguage {
@@ -708,19 +787,19 @@ model WhatsappPhoneNumber {
   agentId String?
   agent   Agent?       @relation(fields: [agentId], references: [id], onDelete: SetNull)
 
-  twilioNumber    String                   @unique
-  twilioSenderSid String?                  @unique
-  wabaId          String?
-  status          WhatsappConnectionStatus @default(PENDING)
-  statusMessage   String?
-  qualityRating   String?
-  messagingLimit  String?
-  isActive        Boolean                  @default(true)
-  createdAt       DateTime                 @default(now())
-  updatedAt       DateTime                 @updatedAt
+  number         String                   @unique @map("twilioNumber")
+  senderSid      String?                  @unique @map("twilioSenderSid")
+  wabaId         String?
+  status         WhatsappConnectionStatus @default(PENDING)
+  statusMessage  String?
+  qualityRating  String?
+  messagingLimit String?
+  isActive       Boolean                  @default(true)
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
 
   @@index([orgId])
-  @@index([twilioNumber])
+  @@index([number])
   @@index([orgId, agentId])
   @@index([status])
 }
@@ -733,44 +812,45 @@ model WhatsappMessageDedupe {
   @@index([createdAt])
 }
 
-model TwilioPhoneNumber {
+model PhoneNumber {
   id      String       @id @default(cuid())
   orgId   String
   org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
   agentId String?
   agent   Agent?       @relation(fields: [agentId], references: [id], onDelete: SetNull)
 
-  twilioNumber   String   @unique
-  customerNumber String?  @unique /// The customer's own phone number (e.g. +2126XXXXXXXX) that forwards to this DID
-  isActive       Boolean  @default(true)
+  number               String    @unique @map("twilioNumber")
+  customerNumber       String?   @unique /// The customer's own phone number (e.g. +2126XXXXXXXX) that forwards to this DID
+  isActive             Boolean   @default(true)
   forwardingVerifiedAt DateTime? /// Set when the first inbound call hits this DID with a customerNumber
 
   // BYO SIP fields
-  sipCredentialId String?
-  sipCredential   SipCredential? @relation(fields: [sipCredentialId], references: [id], onDelete: SetNull)
-  vapiPhoneNumberId String?  /// Vapi phone number resource ID (for call routing)
+  sipCredentialId   String?
+  sipCredential     SipCredential? @relation(fields: [sipCredentialId], references: [id], onDelete: SetNull)
+  vapiPhoneNumberId String? /// Vapi phone number resource ID (for call routing)
 
   /// True when this DID is SIP-forwarded to AssemblyAI (EN/FR pipeline)
   assemblyaiBound Boolean @default(false)
 
   // DIDWW managed number fields
-  didwwNumberId String?  /// DIDWW DID resource ID (for managed numbers)
+  didwwNumberId String? /// DIDWW DID resource ID (for managed numbers)
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   health PhoneLineHealth?
 
   @@index([orgId])
-  @@index([twilioNumber])
+  @@index([number])
   @@index([didwwNumberId])
+  @@map("TwilioPhoneNumber")
 }
 
 /// Health state of a phone line, written by the phone-health-check cron.
 model PhoneLineHealth {
   id             String         @id @default(cuid())
   phoneNumberId  String         @unique
-  phoneNumber    TwilioPhoneNumber @relation(fields: [phoneNumberId], references: [id], onDelete: Cascade)
+  phoneNumber    PhoneNumber    @relation(fields: [phoneNumberId], references: [id], onDelete: Cascade)
   state          PhoneLineState @default(UNKNOWN)
   failureReason  String?
   lastHealthyAt  DateTime?
@@ -791,43 +871,20 @@ enum PhoneLineState {
 }
 
 model SipCredential {
-  id                String   @id @default(cuid())
-  orgId             String
-  org               Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  name              String   /// Provider label: "Telnyx", "Plivo", "DIDHub", etc.
-  sipServer         String   /// SIP gateway hostname: "sip.telnyx.com", "sip.plivo.com"
-  sipUsername       String
-  sipPassword       String
-  vapiCredentialId  String?  /// Vapi BYO SIP credential ID
-  phoneNumbers      TwilioPhoneNumber[]
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  id               String        @id @default(cuid())
+  orgId            String
+  org              Organization  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  name             String /// Provider label: "Telnyx", "Plivo", "DIDHub", etc.
+  sipServer        String /// SIP gateway hostname: "sip.telnyx.com", "sip.plivo.com"
+  sipUsername      String
+  sipPassword      String
+  vapiCredentialId String? /// Vapi BYO SIP credential ID
+  phoneNumbers     PhoneNumber[]
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
   @@unique([orgId, sipServer, sipUsername])
   @@index([orgId])
-}
-
-model SmsPhoneNumber {
-  id           String       @id @default(cuid())
-  orgId        String
-  org          Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  agentId      String?
-  agent        Agent?       @relation(fields: [agentId], references: [id], onDelete: SetNull)
-  twilioNumber String       @unique
-  isActive     Boolean      @default(true)
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
-
-  @@index([orgId])
-  @@index([twilioNumber])
-}
-
-model SmsMessageDedupe {
-  id        String   @id @default(cuid())
-  messageId String   @unique
-  createdAt DateTime @default(now())
-
-  @@index([createdAt])
 }
 
 model EmailAddress {

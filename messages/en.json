@@ -661,12 +661,11 @@
               "Account Information: When you register for an account, we collect your name, email address, profile picture, and organization details through our authentication provider, Clerk.",
               "Organization Information: Organization name, billing details, plan type, and configuration settings for your AI agents.",
               "Customer Communications: All messages, call recordings, transcripts, and metadata exchanged between your end customers and AI agents across all channels (voice, chat, email, SMS, WhatsApp, Instagram, Messenger).",
-              "Call Data: Twilio call SIDs, call duration, recording URLs, transcripts, voice input and output audio processed through our AI pipeline via OpenRouter and Vapi.",
+              "Call Data: Zernio call SIDs, call duration, recording URLs, transcripts, voice input and output audio processed through our AI pipeline via OpenRouter and Vapi.",
               "Lead Data: Customer names, email addresses, phone numbers, company names, and notes captured through AI agent conversations.",
               "Knowledge Base Content: Documents, text, and files you upload to train and configure your AI agents.",
               "Integration Credentials: OAuth tokens and connection credentials for third-party services you connect (Gmail, Meta/Instagram, Messenger, WhatsApp).",
               "Usage Data: Analytics on session counts, resolution rates, handle times, and feature usage for service improvement.",
-              "Error Data: Error reports and stack traces collected via Sentry when crashes occur.",
               "Communication Data: Inquiries you send to our support team via email or chat."
             ],
             "outro": "We do not collect payment card information. All payment processing is handled by our payment processor, LemonSqueezy."
@@ -701,13 +700,12 @@
               "Clerk \u2014 Authentication and multi-tenant organization management. Clerk receives your name, email, and authentication credentials.",
               "Supabase \u2014 Database hosting (Postgres) and real-time data synchronization. All application data is stored on Supabase infrastructure.",
               "OpenRouter \u2014 AI language model processing, speech-to-text (Whisper), and text-to-speech. Full message content, call transcripts, and audio are sent to OpenRouter for processing. OpenRouter operates as a proxy to AI providers including OpenAI, Anthropic, Google, and others.",
-              "Twilio \u2014 Telephony infrastructure for voice calls, SMS, and WhatsApp messaging. Call audio, phone numbers, and message content are processed through Twilio.",
+              "Zernio \u2014 Telephony infrastructure for voice calls, SMS, and WhatsApp messaging. Call audio, phone numbers, and message content are processed through Zernio.",
               "Vapi \u2014 Voice AI pipeline for processing voice conversations. Call audio, transcripts, and conversation metadata are shared with Vapi.",
               "Resend \u2014 Transactional and inbound email delivery. Email content and addresses are processed by Resend.",
               "LemonSqueezy \u2014 Payment processing and subscription management. Your organization ID, user ID, email, and name are shared; no payment card data passes through our systems.",
               "Google (Gmail API) \u2014 Email integration. If you connect your Gmail account, your email content and metadata are accessed via the Gmail API.",
-              "Meta (Facebook/Instagram) \u2014 Messenger and Instagram DM integration. Message content and sender information are processed when you connect these channels.",
-              "Sentry \u2014 Error tracking and performance monitoring. Error stack traces and performance data are collected when enabled."
+              "Meta (Facebook/Instagram) \u2014 Messenger and Instagram DM integration. Message content and sender information are processed when you connect these channels."
             ],
             "outro": "We may also disclose your information if required by law, court order, or governmental regulation, or to protect our rights, property, or safety."
           }
@@ -769,7 +767,7 @@
               "Knowledge base management and retrieval-augmented generation (RAG).",
               "Live agent dashboard with AI co-pilot assistance.",
               "Analytics, reporting, and quality assurance scoring.",
-              "Integration with third-party platforms including Gmail, Google Calendar, Facebook, Instagram, WhatsApp, Twilio, and custom CRM systems.",
+              "Integration with third-party platforms including Gmail, Google Calendar, Facebook, Instagram, WhatsApp, Zernio, and custom CRM systems.",
               "REST API for custom integrations."
             ],
             "outro": "The Services are provided on a subscription basis with tiered plans offering different feature sets and usage limits."
@@ -837,8 +835,7 @@
           }
         },
         "7": {
-          "title": "8. Third-Party Services and Integrations",
-          "content": "The Services integrate with third-party platforms and services, including Twilio, OpenRouter, Vapi, Google (Gmail), Meta (Facebook/Instagram), Clerk, Supabase, Resend, LemonSqueezy, and Sentry. We do not control and are not responsible for the practices, availability, or security of these third-party services. Your use of integrated third-party services is subject to their respective terms of service and privacy policies."
+          "title": "8. Third-Party Services and Integrations"
         },
         "8": {
           "title": "9. Intellectual Property",
@@ -906,8 +903,7 @@
             "intro": "Some third-party services we integrate with may set their own cookies:",
             "list": [
               "Clerk: Sets authentication and session cookies necessary for user login and organization management.",
-              "LemonSqueezy: Sets cookies on their hosted checkout pages for payment processing and fraud prevention.",
-              "Sentry: Sets a session cookie for error tracking, only if error monitoring is enabled."
+              "LemonSqueezy: Sets cookies on their hosted checkout pages for payment processing and fraud prevention."
             ],
             "outro": "We do not control these third-party cookies. Review the privacy policies of these providers for more information."
           }

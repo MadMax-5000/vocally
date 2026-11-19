@@ -1,36 +1,19 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { AgentStatus, AgentVisibility, WhatsappConnectionStatus } from "@prisma/client";
+import { AgentStatus, AgentVisibility } from "@prisma/client";
 
 import { prisma } from "@/lib/db/prisma";
-import {
-  formatWhatsappDisplay,
-  isLegacyWhatsappConnection,
-  isTwilioPlatformConfigured,
-  isWhatsappConnectAvailable,
-  isWhatsappEmbeddedSignupConfigured,
-  isWhatsappSandboxMode,
-} from "@/lib/deploy/whatsapp-config";
-import { disconnectWhatsappForAgent } from "@/lib/integrations/whatsapp/connect";
+import { isZernioConfigured } from "@/lib/deploy/whatsapp-config";
 import { getOrgPrismaId } from "@/lib/server/organization";
 
 export type AgentWhatsAppSettings = {
   platformConfigured: boolean;
-  embeddedSignupConfigured: boolean;
-  sandboxMode: boolean;
-  connectAvailable: boolean;
   connection: {
     id: string;
-    twilioNumber: string;
+    accountId: string;
+    handle: string | null;
     connectedAt: Date;
-    isActive: boolean;
-    status: WhatsappConnectionStatus;
-    statusMessage: string | null;
-    twilioSenderSid: string | null;
-    qualityRating: string | null;
-    messagingLimit: string | null;
-    isLegacy: boolean;
   } | null;
   readiness: {
     channelEnabled: boolean;
@@ -42,13 +25,9 @@ export type AgentWhatsAppSettings = {
 };
 
 export async function emptyAgentWhatsAppSettings(): Promise<AgentWhatsAppSettings> {
-  const platformConfigured =
-    isTwilioPlatformConfigured() || Boolean(process.env.ZERNIO_API_KEY?.trim());
+  const platformConfigured = isZernioConfigured();
   return {
     platformConfigured,
-    embeddedSignupConfigured: isWhatsappEmbeddedSignupConfigured(),
-    sandboxMode: isWhatsappSandboxMode(),
-    connectAvailable: isWhatsappConnectAvailable(),
     connection: null,
     readiness: {
       channelEnabled: false,
@@ -84,54 +63,30 @@ export async function getAgentWhatsAppSettings(agentId: string): Promise<
     });
     if (!agent) return { success: false, error: "Agent not found" };
 
-    const [connection, zernioChannel] = await Promise.all([
-      prisma.whatsappPhoneNumber.findFirst({
-        where: { orgId, agentId, isActive: true },
-        select: {
-          id: true,
-          twilioNumber: true,
-          createdAt: true,
-          isActive: true,
-          status: true,
-          statusMessage: true,
-          twilioSenderSid: true,
-          qualityRating: true,
-          messagingLimit: true,
-        },
-      }),
-      prisma.zernioChannel.findFirst({
-        where: { agentId, orgId, channelType: "WHATSAPP" },
-        select: { id: true },
-      }),
-    ]);
+    const connection = await prisma.zernioChannel.findFirst({
+      where: { orgId, agentId, channelType: "WHATSAPP" },
+      select: {
+        id: true,
+        accountId: true,
+        platformUsername: true,
+        connectedAt: true,
+      },
+    });
 
     const channelEnabled = agent.channels.some((c) => c.enabled);
-    const platformConfigured =
-      isTwilioPlatformConfigured() || Boolean(process.env.ZERNIO_API_KEY?.trim());
-    const twilioOnline =
-      Boolean(connection?.isActive) &&
-      (connection?.status === "ONLINE" || isLegacyWhatsappConnection(connection));
-    const connectionOnline = Boolean(zernioChannel) || twilioOnline;
+    const platformConfigured = isZernioConfigured();
+    const connectionOnline = Boolean(connection);
 
     return {
       success: true,
       data: {
         platformConfigured,
-        embeddedSignupConfigured: isWhatsappEmbeddedSignupConfigured(),
-        sandboxMode: isWhatsappSandboxMode(),
-        connectAvailable: isWhatsappConnectAvailable(),
         connection: connection
           ? {
               id: connection.id,
-              twilioNumber: formatWhatsappDisplay(connection.twilioNumber),
-              connectedAt: connection.createdAt,
-              isActive: connection.isActive,
-              status: connection.status,
-              statusMessage: connection.statusMessage,
-              twilioSenderSid: connection.twilioSenderSid,
-              qualityRating: connection.qualityRating,
-              messagingLimit: connection.messagingLimit,
-              isLegacy: isLegacyWhatsappConnection(connection),
+              accountId: connection.accountId,
+              handle: connection.platformUsername,
+              connectedAt: connection.connectedAt,
             }
           : null,
         readiness: {
@@ -161,7 +116,15 @@ export async function disconnectWhatsAppForAgent(
     });
     if (!agent) return { success: false, error: "Agent not found" };
 
-    await disconnectWhatsappForAgent({ orgId, agentId });
+    await prisma.zernioChannel.deleteMany({
+      where: { orgId, agentId, channelType: "WHATSAPP" },
+    });
+
+    await prisma.agentChannel.updateMany({
+      where: { agentId, channel: "WHATSAPP" },
+      data: { enabled: false },
+    });
+
     revalidateWhatsAppDeploy(agentId);
     return { success: true };
   } catch {

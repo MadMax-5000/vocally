@@ -8,7 +8,7 @@ import {
   releasePhoneNumber,
   countOrgPhoneNumbers,
   ensureVapiNativeSipNumber,
-} from "@/lib/twilio/provision-number";
+} from "@/lib/telephony/phone-number-import";
 import {
   provisionNumber,
   provisionByocCarrierNumber,
@@ -20,7 +20,7 @@ import { phoneNumberSlotLimit } from "@/lib/billing/phone-addon";
 import { isMoroccanE164, normalizeE164 } from "@/lib/telephony/e164";
 import { ASSEMBLYAI_SIP_URI } from "@/lib/assemblyai/sip";
 import { isVapiNativeSipUri, vapiNativeSipUri } from "@/lib/telephony/vapi-sip";
-import { getMonthlyCallMinutes } from "@/lib/twilio/voice/handler";
+import { getMonthlyCallMinutes } from "@/lib/voice/call-session";
 import {
   getPhoneDeployDiagnostics,
   type PhoneDeployDiagnostics,
@@ -109,7 +109,7 @@ export async function getPhoneConnectionSettings(
       select: { plan: true },
     });
 
-    const numbers = await prisma.twilioPhoneNumber.findMany({
+    const numbers = await prisma.phoneNumber.findMany({
       where: { orgId, agentId },
       include: { health: true },
       orderBy: { createdAt: "desc" },
@@ -126,12 +126,12 @@ export async function getPhoneConnectionSettings(
       data: {
         numbers: numbers.map((n) => ({
           id: n.id,
-          number: n.twilioNumber,
+          number: n.number,
           customerNumber: n.customerNumber,
           isActive: n.isActive,
           forwardingVerifiedAt: n.forwardingVerifiedAt,
           connectionMode: resolveConnectionMode(
-            n.twilioNumber,
+            n.number,
             n.customerNumber,
             n.sipCredentialId,
           ),
@@ -149,7 +149,7 @@ export async function getPhoneConnectionSettings(
         currentCount: numbers.filter((n) => n.isActive).length,
         assemblyAiSipUri: ASSEMBLYAI_SIP_URI,
         vapiSipUri:
-          numbers.find((n) => n.isActive && isVapiNativeSipUri(n.twilioNumber))?.twilioNumber
+          numbers.find((n) => n.isActive && isVapiNativeSipUri(n.number))?.number
           ?? null,
         monthlyUsage,
         diagnostics,
@@ -235,8 +235,8 @@ export async function importSipPhoneNumber(
       };
     }
 
-    const existingNumber = await prisma.twilioPhoneNumber.findUnique({
-      where: { twilioNumber: parsed.data },
+    const existingNumber = await prisma.phoneNumber.findUnique({
+      where: { number: parsed.data },
       select: { orgId: true, isActive: true },
     });
 
@@ -300,8 +300,8 @@ export async function ensureVapiSipUri(
     const maxNumbers = phoneNumberSlotLimit(plan);
 
     const expectedUri = vapiNativeSipUri(agentId);
-    const existingUri = await prisma.twilioPhoneNumber.findUnique({
-      where: { twilioNumber: expectedUri },
+    const existingUri = await prisma.phoneNumber.findUnique({
+      where: { number: expectedUri },
       select: { orgId: true, isActive: true, vapiPhoneNumberId: true },
     });
     const alreadyActive =
@@ -382,7 +382,7 @@ export async function importCarrierNumber(
       };
     }
 
-    const existingCarrier = await prisma.twilioPhoneNumber.findFirst({
+    const existingCarrier = await prisma.phoneNumber.findFirst({
       where: {
         customerNumber: parsedCarrier.data,
         isActive: true,
@@ -475,9 +475,9 @@ export async function connectCarrierByoc(
       };
     }
 
-    const existingCarrier = await prisma.twilioPhoneNumber.findFirst({
+    const existingCarrier = await prisma.phoneNumber.findFirst({
       where: {
-        OR: [{ customerNumber: carrierE164 }, { twilioNumber: carrierE164 }],
+        OR: [{ customerNumber: carrierE164 }, { number: carrierE164 }],
         isActive: true,
       },
       select: { orgId: true },
@@ -577,8 +577,8 @@ export async function disconnectPhoneNumberV2(
     if (!orgId) return { success: false, error: "Unauthorized" };
 
     // Try DIDWW release first (for managed numbers)
-    const mapping = await prisma.twilioPhoneNumber.findUnique({
-      where: { twilioNumber: normalizeE164(phoneNumber) },
+    const mapping = await prisma.phoneNumber.findUnique({
+      where: { number: normalizeE164(phoneNumber) },
       select: { didwwNumberId: true },
     });
 

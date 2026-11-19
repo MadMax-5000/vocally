@@ -18,8 +18,8 @@ export type RouteResult = {
  * a PBXme number forwarded to Vapi.
  */
 export async function resolveDidRoute(e164: string): Promise<RouteResult | null> {
-  const mapping = await prisma.twilioPhoneNumber.findUnique({
-    where: { twilioNumber: e164 },
+  const mapping = await prisma.phoneNumber.findUnique({
+    where: { number: e164 },
     select: {
       orgId: true,
       agentId: true,
@@ -54,10 +54,10 @@ export async function updateRouting(didE164: string): Promise<void> {
  * Get all active DIDs for an org (for dashboard display).
  */
 export async function getOrgDids(orgId: string) {
-  return prisma.twilioPhoneNumber.findMany({
+  return prisma.phoneNumber.findMany({
     where: { orgId, isActive: true },
     select: {
-      twilioNumber: true,
+      number: true,
       didwwNumberId: true,
       customerNumber: true,
       forwardingVerifiedAt: true,

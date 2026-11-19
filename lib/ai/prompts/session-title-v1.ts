@@ -11,5 +11,5 @@ Use the same language as the customer's message.
 Do not use quotes, markdown, emoji, or ending punctuation.
 Do not say "conversation", "chat", "support", or "assistant".
 Describe the customer's intent, not the assistant's answer.
-Examples: "Pricing for my team", "Connect Twilio", "Reset my password", "Arabic voice support".`;
+Examples: "Pricing for my team", "Connect WhatsApp", "Reset my password", "Arabic voice support".`;
 }

@@ -9,7 +9,7 @@ import { resolveBookAppointmentAction } from "@/lib/deploy/book-appointment-acti
 import { resolveEscalationAction } from "@/lib/deploy/escalation-action";
 import { prisma } from "@/lib/db/prisma";
 import { logServerWarning } from "@/lib/logger";
-import { getHandoffPhoneNumber } from "@/server/websocket/escalate-call";
+import { getHandoffPhoneNumber } from "@/lib/telephony/handoff";
 import { buildVoiceEscalationPromptSection } from "@/lib/vapi/voice-escalation-prompt";
 
 import type { AssemblyAiAgentPayload } from "./client";

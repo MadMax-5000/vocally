@@ -2,7 +2,7 @@ import type { SessionStatus } from "@prisma/client";
 import { Prisma } from "@prisma/client";
 
 import { processMessage } from "@/lib/ai/process-message";
-import type { ChatFormUi } from "@/lib/chat/form-ui";
+import type { ChatUi } from "@/lib/chat/ui-blocks";
 import {
   formatFormSubmissionSummary,
   isCustomFormConfigured,
@@ -28,7 +28,7 @@ type ChatMessagePayload = {
   role: "USER" | "BOT" | "SYSTEM";
   content: string;
   createdAt: string;
-  ui?: ChatFormUi;
+  ui?: ChatUi;
 };
 
 type HandleFormSubmitSuccess = {
@@ -166,6 +166,8 @@ export async function handleFormSubmit(
     data: { sessionId, role: "BOT", content: processResult.botContent },
   });
 
+  const ui = processResult.uiRequest ?? processResult.formRequest ?? undefined;
+
   const sessionRow = await prisma.session.findUnique({
     where: { id: sessionId },
     select: { status: true },
@@ -192,7 +194,7 @@ export async function handleFormSubmit(
         role: "BOT",
         content: botMessage.content,
         createdAt: botMessage.createdAt.toISOString(),
-        ...(processResult.formRequest ? { ui: processResult.formRequest } : {}),
+        ...(ui ? { ui } : {}),
       },
       ...(sessionRow?.status ? { sessionStatus: sessionRow.status } : {}),
     },

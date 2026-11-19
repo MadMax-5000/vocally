@@ -37,12 +37,19 @@ export type ToolHandler = (
   context: ToolContext,
 ) => Promise<string>;
 
-import type { Channel } from "@prisma/client";
+import type { Channel, ShopifyStore } from "@prisma/client";
 
 import type { ResolvedBookAppointmentAction } from "@/lib/deploy/book-appointment-action";
 import type { ResolvedCollectLeadsAction } from "@/lib/deploy/collect-leads-action";
 import type { ResolvedCustomFormAction } from "@/lib/deploy/custom-form-action";
 import type { CalendarConnectionRecord } from "@/lib/calendar/types";
+
+export type ShopifyToolContext = {
+  store: ShopifyStore;
+  customerId: string | null;
+  email: string | null;
+  lastProductHandle: string | null;
+};
 
 export type ToolContext = {
   orgId: string;
@@ -53,4 +60,6 @@ export type ToolContext = {
   customForm?: ResolvedCustomFormAction;
   bookAppointment?: ResolvedBookAppointmentAction;
   calendarConnection?: CalendarConnectionRecord | null;
+  /** Present only for Shopify storefront sessions with a connected store. */
+  shopify?: ShopifyToolContext;
 };

@@ -18,7 +18,15 @@ export default async function WidgetPage({
   searchParams,
 }: {
   params: { agentId: string };
-  searchParams: { token?: string; title?: string; welcome?: string; layout?: string };
+  searchParams: {
+    token?: string;
+    title?: string;
+    welcome?: string;
+    layout?: string;
+    shop?: string;
+    shopCtx?: string;
+    context?: string;
+  };
 }) {
   const data = await loadPublicWidgetPageData(params.agentId, {
     widgetToken: searchParams.token,
@@ -29,6 +37,12 @@ export default async function WidgetPage({
   if (!data) notFound();
 
   return (
-    <WidgetPageClient data={data} layout={parseWidgetLayout(searchParams.layout)} />
+    <WidgetPageClient
+      data={data}
+      layout={parseWidgetLayout(searchParams.layout)}
+      shop={searchParams.shop}
+      shopCtx={searchParams.shopCtx}
+      context={searchParams.context}
+    />
   );
 }

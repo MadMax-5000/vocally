@@ -11,17 +11,6 @@ export function logServerError(
     // eslint-disable-next-line no-console -- dev-only structured diagnostics (no user text)
     console.error(JSON.stringify({ level: "error", event, ...context, ts: new Date().toISOString() }));
   }
-  void import("@sentry/nextjs")
-    .then((Sentry) => {
-      Sentry.captureMessage(event, {
-        level: "error",
-        tags: { subsystem: "server" },
-        extra: context,
-      });
-    })
-    .catch(() => {
-      /* Sentry optional */
-    });
 }
 
 export function logServerWarning(
@@ -32,15 +21,4 @@ export function logServerWarning(
     // eslint-disable-next-line no-console -- dev-only structured diagnostics (no user text)
     console.warn(JSON.stringify({ level: "warn", event, ...context, ts: new Date().toISOString() }));
   }
-  void import("@sentry/nextjs")
-    .then((Sentry) => {
-      Sentry.captureMessage(event, {
-        level: "warning",
-        tags: { subsystem: "server" },
-        extra: context,
-      });
-    })
-    .catch(() => {
-      /* Sentry optional */
-    });
 }

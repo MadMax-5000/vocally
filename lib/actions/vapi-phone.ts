@@ -29,8 +29,8 @@ export async function importByocNumberToVapi(
 
   const e164 = normalizeE164(number);
 
-  const existing = await prisma.twilioPhoneNumber.findUnique({
-    where: { twilioNumber: e164 },
+  const existing = await prisma.phoneNumber.findUnique({
+    where: { number: e164 },
   });
 
   if (existing && existing.orgId !== orgId) {
@@ -60,8 +60,8 @@ export async function importByocNumberToVapi(
     const vapiPhoneNumberId = await importByoPhoneNumber(e164, vapiCredentialId);
 
     if (existing) {
-      await prisma.twilioPhoneNumber.update({
-        where: { twilioNumber: e164 },
+      await prisma.phoneNumber.update({
+        where: { number: e164 },
         data: { vapiPhoneNumberId, sipCredentialId: sipCredential.id },
       });
     }

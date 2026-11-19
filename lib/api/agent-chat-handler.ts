@@ -1,11 +1,11 @@
-import type { Agent, AgentChannel, SessionStatus } from "@prisma/client";
+import type { Agent, AgentChannel, SessionStatus, Channel } from "@prisma/client";
 
 import { processMessage } from "@/lib/ai/process-message";
 import type { ProcessMessageResult } from "@/lib/ai/process-message";
 import { generateDynamicSuggestedMessages } from "@/lib/ai/generate-suggested-messages";
 import { generateSessionTitle } from "@/lib/ai/session-title";
 import { isApiDeploymentEnabled } from "@/lib/deploy/api-config";
-import type { ChatFormUi } from "@/lib/chat/form-ui";
+import type { ChatUi } from "@/lib/chat/ui-blocks";
 import { encodeChatSse } from "@/lib/chat/sse";
 import type { ChatStreamEscalation, ChatStreamEvent } from "@/lib/chat/stream-events";
 import {
@@ -65,6 +65,15 @@ export function extractBearerToken(authHeader: string | null): string | null {
 
 type ChatDeployment = "widget" | "help";
 
+export type ShopifyChatBinding = {
+  storeId: string;
+  visitorId: string;
+  customerId: string | null;
+  email: string | null;
+  cartToken: string | null;
+  productHandle: string | null;
+};
+
 type HandleAgentChatMessageInput = {
   orgId: string;
   agentId: string;
@@ -73,6 +82,12 @@ type HandleAgentChatMessageInput = {
   visitorId?: string | null;
   deployment?: ChatDeployment;
   context?: string;
+  /** Session channel recorded on new sessions (defaults to CHAT). */
+  channel?: Channel;
+  /** Channel-specific grounding appended to the system prompt. */
+  extraContext?: string;
+  /** Present when the request came from a connected Shopify storefront. */
+  shopify?: ShopifyChatBinding;
 };
 
 type HandleAgentChatMessageSuccess = {
@@ -90,9 +105,9 @@ type HandleAgentChatMessageSuccess = {
       role: "BOT";
       content: string;
       createdAt: string;
-      ui?: ChatFormUi;
+      ui?: ChatUi;
     };
-    ui?: ChatFormUi;
+    ui?: ChatUi;
     suggestedMessages?: string[];
     sessionStatus?: SessionStatus;
     sessionTitle?: string;
@@ -116,7 +131,7 @@ export type HandleAgentChatMessageResult =
   | HandleAgentChatMessageFailure;
 
 type ChatReplySideEffects = {
-  formUi?: ChatFormUi;
+  formUi?: ChatUi;
   suggestedMessages?: string[];
   sessionStatus?: SessionStatus;
   escalationPayload?: ChatStreamEscalation;
@@ -151,11 +166,13 @@ async function resolveFormUi(params: {
   sessionId: string;
   agentId: string;
   userMessageCount: number;
-  formUi: ChatFormUi | undefined;
+  formUi: ChatUi | undefined;
   shouldEscalate: boolean;
-}): Promise<ChatFormUi | undefined> {
+}): Promise<ChatUi | undefined> {
   const { agent, sessionId, agentId, userMessageCount, shouldEscalate } = params;
   let formUi = params.formUi;
+  // Interactive blocks (e.g. the time picker) pass straight through.
+  if (formUi && formUi.type !== "form") return formUi;
   if (formUi || shouldEscalate || !agent) return formUi;
 
   const customForm = resolveCustomFormAction(agent.channels);
@@ -241,7 +258,7 @@ async function resolveChatReplySideEffects(params: {
     replyContent,
     includeSuggestions,
   } = params;
-  const { escalation, formRequest } = processResult;
+  const { escalation, formRequest, uiRequest } = processResult;
   const shouldEscalate = Boolean(escalation?.shouldEscalate);
   const agent = await loadWebChatAgent(agentId, orgId);
 
@@ -254,7 +271,7 @@ async function resolveChatReplySideEffects(params: {
     sessionId,
     agentId,
     userMessageCount,
-    formUi: formRequest ?? undefined,
+    formUi: uiRequest ?? formRequest ?? undefined,
     shouldEscalate,
   });
 
@@ -281,16 +298,48 @@ async function resolveChatReplySideEffects(params: {
   };
 }
 
+async function ensureShopifyConversation(params: {
+  storeId: string;
+  sessionId: string;
+  binding: ShopifyChatBinding;
+}): Promise<void> {
+  const { storeId, sessionId, binding } = params;
+  const visitorId = binding.visitorId;
+  await prisma.shopifyConversation.upsert({
+    where: { storeId_visitorId: { storeId, visitorId } },
+    create: {
+      storeId,
+      sessionId,
+      visitorId,
+      customerId: binding.customerId,
+      email: binding.email,
+      cartToken: binding.cartToken,
+      lastProductHandle: binding.productHandle,
+      lastInboundAt: new Date(),
+    },
+    update: {
+      sessionId,
+      customerId: binding.customerId,
+      email: binding.email,
+      cartToken: binding.cartToken,
+      lastProductHandle: binding.productHandle,
+      lastInboundAt: new Date(),
+    },
+  });
+}
+
 async function ensureChatSession(params: {
   orgId: string;
   agentId: string;
   existingSessionId: string | null | undefined;
   visitorId?: string | null;
+  channel?: Channel;
+  shopify?: ShopifyChatBinding;
 }): Promise<
   | { ok: true; sessionId: string; title: string | null }
   | HandleAgentChatMessageFailure
 > {
-  const { orgId, agentId, existingSessionId, visitorId } = params;
+  const { orgId, agentId, existingSessionId, visitorId, channel, shopify } = params;
   if (existingSessionId) {
     const session = await prisma.session.findUnique({
       where: { id: existingSessionId },
@@ -313,6 +362,13 @@ async function ensureChatSession(params: {
         error: { status: 404, message: "Session not found" },
       };
     }
+    if (shopify) {
+      await ensureShopifyConversation({
+        storeId: shopify.storeId,
+        sessionId: existingSessionId,
+        binding: shopify,
+      });
+    }
     return {
       ok: true,
       sessionId: existingSessionId,
@@ -320,16 +376,27 @@ async function ensureChatSession(params: {
     };
   }
 
+  const resolvedVisitorId = visitorId ?? shopify?.visitorId ?? null;
+
   const session = await prisma.session.create({
     data: {
       orgId,
       agentId,
-      visitorId: visitorId ?? null,
-      channel: "CHAT",
+      visitorId: resolvedVisitorId,
+      channel: channel ?? "CHAT",
       status: "ACTIVE",
       language: "auto",
     },
   });
+
+  if (shopify) {
+    await ensureShopifyConversation({
+      storeId: shopify.storeId,
+      sessionId: session.id,
+      binding: { ...shopify, visitorId: resolvedVisitorId ?? shopify.visitorId },
+    });
+  }
+
   return { ok: true, sessionId: session.id, title: null };
 }
 
@@ -340,12 +407,17 @@ export async function handleAgentChatMessage({
   message,
   visitorId,
   context,
+  channel,
+  extraContext,
+  shopify,
 }: HandleAgentChatMessageInput): Promise<HandleAgentChatMessageResult> {
   const sessionResult = await ensureChatSession({
     orgId,
     agentId,
     existingSessionId,
     visitorId,
+    channel,
+    shopify,
   });
   if (!sessionResult.ok) return sessionResult;
   const sessionId = sessionResult.sessionId;
@@ -372,6 +444,8 @@ export async function handleAgentChatMessage({
     agentId,
     sessionId,
     message: effectiveMessage,
+    channel,
+    extraContext,
   });
 
   const { botContent, escalation, customerFacingMessage } = processResult;
@@ -449,12 +523,17 @@ export async function createAgentChatSseStream({
   message,
   visitorId,
   context,
+  channel,
+  extraContext,
+  shopify,
 }: HandleAgentChatMessageInput): Promise<CreateAgentChatSseResult> {
   const sessionResult = await ensureChatSession({
     orgId,
     agentId,
     existingSessionId,
     visitorId,
+    channel,
+    shopify,
   });
   if (!sessionResult.ok) return sessionResult;
   const sessionId = sessionResult.sessionId;
@@ -500,6 +579,8 @@ export async function createAgentChatSseStream({
           agentId,
           sessionId,
           message: effectiveMessage,
+          channel,
+          extraContext,
           onStreamEvent: (event) => emit(event),
         });
 

@@ -3,7 +3,6 @@ import { PhoneLineState } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
 import { isFailureReason } from "@/lib/phone/health-check";
 
-const VOICE_PIPELINE = process.env.VOICE_PIPELINE?.trim() || "vapi";
 const VAPI_API_KEY = process.env.VAPI_API_KEY?.trim() || "";
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY?.trim() || "";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY?.trim() || "";
@@ -96,8 +95,6 @@ export async function getPhoneDeployDiagnostics(
   });
 
   // 3. Provider keys — presence only. Pipeline-aware:
-  //    - Vapi is required for the Arabic/Darija path and the default inbound
-  //      path (VOICE_PIPELINE default "vapi").
   //    - AssemblyAI is only used on EN/FR BYO-SIP when the pipeline is set.
   const vapiPresent = VAPI_API_KEY.length > 0;
   const llmPresent = OPENROUTER_API_KEY.length > 0 || OPENAI_API_KEY.length > 0;

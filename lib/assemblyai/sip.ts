@@ -6,7 +6,7 @@
  * that forward from Vapi to this URI.
  *
  * LiveKit SIP↔WebSocket bridge is the fallback only if phone-numbers/import
- * rejects a non-Twilio termination_uri and audio never connects. Do not build
+ * rejects a third-party termination_uri and audio never connects. Do not build
  * the bridge until that failure is confirmed on a test DID.
  */
 

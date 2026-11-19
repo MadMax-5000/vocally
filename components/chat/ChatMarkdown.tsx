@@ -54,7 +54,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
     : isUserInk
       ? "font-medium text-canvas underline decoration-canvas/45 underline-offset-2 hover:decoration-canvas"
       : isGlass
-        ? "font-medium text-white underline decoration-white/45 underline-offset-2 hover:decoration-white"
+        ? "font-medium text-[color:var(--glass-text)] underline decoration-[color:var(--glass-text-soft)] underline-offset-2 hover:decoration-[color:var(--glass-text)]"
         : variant === "neutral"
           ? "font-medium text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
           : "font-medium text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary";
@@ -64,11 +64,11 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
     : isUserInk
       ? "font-semibold text-canvas"
       : isGlass
-        ? "font-semibold text-white"
+        ? "font-semibold text-[color:var(--glass-text)]"
         : "font-semibold text-ink";
 
   const inlineCodeClass = isGlass
-    ? "rounded px-1 py-0.5 font-mono text-[12.5px] bg-white/15 text-white ring-1 ring-white/10"
+    ? "rounded px-1 py-0.5 font-mono text-[12.5px] bg-[color:var(--glass-fill-strong)] text-[color:var(--glass-text)] ring-1 ring-[color:var(--glass-hairline)]"
     : isUserBubble
       ? cn(
           "rounded px-1 py-0.5 font-mono text-[12.5px] bg-white/15",
@@ -77,13 +77,13 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
       : "rounded px-1 py-0.5 font-mono text-[12.5px] bg-canvas-soft text-ink ring-1 ring-hairline/80";
 
   const blockPreClass = isGlass
-    ? "my-2 overflow-x-auto rounded-md border border-white/15 bg-black/25 p-3"
+    ? "my-2 overflow-x-auto rounded-md border border-[color:var(--glass-hairline)] bg-[color:var(--glass-fill)] p-3"
     : isUserBubble
       ? "my-2 overflow-x-auto rounded-md border border-white/25 bg-black/15 p-3"
       : "my-2 overflow-x-auto rounded-md border border-hairline bg-canvas-soft p-3";
 
   const blockCodeClass = isGlass
-    ? "block w-fit min-w-full font-mono text-[13px] leading-relaxed text-white/90 whitespace-pre-wrap break-words"
+    ? "block w-fit min-w-full font-mono text-[13px] leading-relaxed text-[color:var(--glass-text)] whitespace-pre-wrap break-words"
     : isUserBubble
       ? cn(
           "block w-fit min-w-full font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words",
@@ -92,7 +92,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
       : "block w-fit min-w-full font-mono text-[13px] leading-relaxed text-ink whitespace-pre-wrap break-words";
 
   const tableBorder = isGlass
-    ? "border border-white/15"
+    ? "border border-[color:var(--glass-hairline)]"
     : isUserBubble
       ? "border border-white/25"
       : "border border-hairline";
@@ -102,7 +102,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
     : isUserInk
       ? "text-canvas"
       : isGlass
-        ? "text-white"
+        ? "text-[color:var(--glass-text)]"
         : "text-ink";
 
   const listMarkerUl = isUserPrimary
@@ -110,7 +110,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
     : isUserInk
       ? "[li]:marker:text-canvas/70"
       : isGlass
-        ? "[li]:marker:text-white/55"
+        ? "[li]:marker:text-[color:var(--glass-text-soft)]"
         : "[li]:marker:text-muted";
 
   const listMarkerOl = isUserPrimary
@@ -118,7 +118,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
     : isUserInk
       ? "[li]:marker:text-canvas/75"
       : isGlass
-        ? "[li]:marker:text-white/60"
+        ? "[li]:marker:text-[color:var(--glass-text-soft)]"
         : "[li]:marker:text-muted-soft";
 
   return {
@@ -138,7 +138,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
           "italic opacity-95",
           isUserPrimary && "text-on-primary/95",
           isUserInk && "text-canvas/95",
-          isGlass && "text-white/95",
+          isGlass && "text-[color:var(--glass-text)]",
         )}
         {...props}
       >
@@ -199,7 +199,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
       <blockquote
         className={
           isGlass
-            ? "my-2 border-l-2 border-white/25 pl-3 text-white/70"
+            ? "my-2 border-l-2 border-[color:var(--glass-hairline)] pl-3 text-[color:var(--glass-text-soft)]"
             : isUserPrimary
               ? "my-2 border-l-2 border-white/35 pl-3 text-on-primary/90"
               : isUserInk
@@ -215,7 +215,7 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
       <hr
         className={
           isGlass
-            ? "my-3 border-white/15"
+            ? "my-3 border-[color:var(--glass-hairline)]"
             : isUserBubble
               ? "my-3 border-white/25"
               : "my-3 border-hairline"
@@ -232,7 +232,13 @@ function buildComponents(variant: ChatMarkdownVariant): Components {
     ),
     thead: ({ children, ...props }) => (
       <thead
-        className={isGlass || isUserBubble ? "bg-white/10" : "bg-surface-strong"}
+        className={
+          isGlass
+            ? "bg-[color:var(--glass-fill)]"
+            : isUserBubble
+              ? "bg-white/10"
+              : "bg-surface-strong"
+        }
         {...props}
       >
         {children}
@@ -302,7 +308,7 @@ function rootClassForVariant(variant: ChatMarkdownVariant): string {
     case "neutral":
       return "break-words text-[13px] text-ink [&_.task-list-item]:list-none [&_ul.task-list]:list-none [&_ul.task-list]:pl-0";
     case "glass":
-      return "break-words text-[14px] leading-relaxed text-white/90 [&_.task-list-item]:list-none [&_ul.task-list]:list-none [&_ul.task-list]:pl-0";
+      return "break-words text-[14px] leading-relaxed text-[color:var(--glass-text)] [&_.task-list-item]:list-none [&_ul.task-list]:list-none [&_ul.task-list]:pl-0";
     default:
       return "break-words text-sm text-ink [&_.task-list-item]:list-none [&_ul.task-list]:list-none [&_ul.task-list]:pl-0";
   }

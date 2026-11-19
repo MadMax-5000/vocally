@@ -7,6 +7,7 @@ import {
   LOOKUP_ACCOUNT,
   REQUEST_SECURE_INPUT,
   SAVE_LEAD,
+  SHOW_BOOKING_PICKER,
   SHOW_CUSTOM_FORM,
 } from "./definitions";
 import type { ToolDefinition, ToolHandler } from "./types";
@@ -20,6 +21,15 @@ import {
 import { handleListAvailableSlots } from "./handlers/list-available-slots";
 import { handleSaveLead } from "./handlers/save-lead";
 import { handleShowCustomForm } from "./handlers/show-custom-form";
+import { handleShowBookingPicker } from "./handlers/show-booking-picker";
+import {
+  SHOPIFY_GET_ORDER_STATUS,
+  SHOPIFY_LIST_CUSTOMER_ORDERS,
+  SHOPIFY_SEARCH_PRODUCTS,
+  handleShopifyGetOrderStatus,
+  handleShopifyListCustomerOrders,
+  handleShopifySearchProducts,
+} from "@/lib/shopify/tools";
 
 type ToolEntry = {
   definition: ToolDefinition;
@@ -59,6 +69,22 @@ const registry: Record<string, ToolEntry> = {
     definition: SHOW_CUSTOM_FORM,
     handler: handleShowCustomForm,
   },
+  show_booking_picker: {
+    definition: SHOW_BOOKING_PICKER,
+    handler: handleShowBookingPicker,
+  },
+  shopify_search_products: {
+    definition: SHOPIFY_SEARCH_PRODUCTS,
+    handler: handleShopifySearchProducts,
+  },
+  shopify_get_order_status: {
+    definition: SHOPIFY_GET_ORDER_STATUS,
+    handler: handleShopifyGetOrderStatus,
+  },
+  shopify_list_customer_orders: {
+    definition: SHOPIFY_LIST_CUSTOMER_ORDERS,
+    handler: handleShopifyListCustomerOrders,
+  },
 };
 
 export function getToolDefinition(name: string): ToolDefinition | undefined {
@@ -77,11 +103,16 @@ export function getToolDefinitionsForAgent(options?: {
   allowCreateTicket?: boolean;
   includeCollectLeads?: boolean;
   includeCustomForm?: boolean;
+  includeBookingPicker?: boolean;
   includeBookAppointment?: boolean;
   includeListAvailableSlots?: boolean;
   includeSecureInput?: boolean;
   /** Enable mock order/account tools (for demo only). */
   includeMockTooling?: boolean;
+  /** Shopify storefront: catalog lookups. */
+  includeShopifyProducts?: boolean;
+  /** Shopify storefront: order lookups (requires protected customer data). */
+  includeShopifyOrders?: boolean;
 }): ToolDefinition[] {
   const allowCreateTicket = options?.allowCreateTicket ?? true;
   const includeMockTooling = options?.includeMockTooling ?? false;
@@ -102,6 +133,10 @@ export function getToolDefinitionsForAgent(options?: {
     tools = [...tools, SHOW_CUSTOM_FORM];
   }
 
+  if (options?.includeBookingPicker) {
+    tools = [...tools, SHOW_BOOKING_PICKER];
+  }
+
   if (options?.includeBookAppointment) {
     tools = [...tools, BOOK_APPOINTMENT];
     if (options.includeListAvailableSlots) {
@@ -111,6 +146,14 @@ export function getToolDefinitionsForAgent(options?: {
 
   if (options?.includeSecureInput) {
     tools = [...tools, REQUEST_SECURE_INPUT];
+  }
+
+  if (options?.includeShopifyProducts) {
+    tools = [...tools, SHOPIFY_SEARCH_PRODUCTS];
+  }
+
+  if (options?.includeShopifyOrders) {
+    tools = [...tools, SHOPIFY_GET_ORDER_STATUS, SHOPIFY_LIST_CUSTOMER_ORDERS];
   }
 
   return tools;

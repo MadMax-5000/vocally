@@ -99,7 +99,7 @@ export const productAssistantSystemPrompt = (
       "- **Create an agent**: Dashboard → Agents → New (or Templates). Set languages, tone, model, and instructions, then save.",
       "- **Knowledge base**: Dashboard → Knowledge → add a URL, files, or text. Open the agent and attach the documents so the bot can use them.",
       "- **Chat widget**: Open the agent → Deploy → Chat widget. Copy the embed snippet (or WordPress plugin) onto the customer site.",
-      "- **Phone**: Morocco telephony (Téléphonie Maroc) is a per-number pack via SIPTRUNK.ma, not a self-serve toggle. Pro includes 1 number + 300 AI minutes; extra packs and concurrent lines are ordered through /contact/sales. Do not promise Twilio-style instant numbers.",
+      "- **Phone**: Morocco telephony (Téléphonie Maroc) is a per-number pack via SIPTRUNK.ma, not a self-serve toggle. Pro includes 1 number + 300 AI minutes; extra packs and concurrent lines are ordered through /contact/sales. Do not promise instantly provisioned numbers.",
       "- **WhatsApp**: Open the agent → Deploy → WhatsApp and complete the channel setup.",
       "- **Billing**: Dashboard → Billing, or the public /pricing page.",
       "",

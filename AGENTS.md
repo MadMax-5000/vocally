@@ -36,7 +36,7 @@ and CRM integrations — all delivered as a multi-tenant SaaS product.
 | Database | Supabase (Postgres + Realtime + Storage) |
 | ORM | Prisma (schema-first, Supabase connection string) |
 | Vector DB | Pinecone (knowledge base / FAQ embeddings) |
-| Telephony | Twilio (Voice, SMS, WhatsApp, Media Streams) |
+| Telephony | Vapi + AssemblyAI over Moroccan SIP/DID (PBXme) — no Twilio |
 | AI (LLM, Embeddings) | OpenRouter (single API key, 300+ models: OpenAI, Anthropic, Google, etc.) |
 | Email | Resend (transactional emails, agent notifications) |
 | Payments | LemonSqueezy (subscription billing, webhooks) |
@@ -127,7 +127,7 @@ model KnowledgeDoc {
 model CallLog {
   id          String   @id @default(cuid())
   sessionId   String   @unique
-  twilioCallSid String?
+  callSid     String?
   duration    Int?     // seconds
   recordingUrl String?
   transcript  String?
@@ -149,7 +149,6 @@ enum AgentRole { AGENT SUPERVISOR ADMIN }
 ### 6.1 Voice AI Pipeline (Inbound Calls)
 - **Default (`VOICE_PIPELINE=vapi`)**: Telnyx Moroccan DID → Vapi → `POST /api/webhooks/vapi` (`assistant-request` builds the agent). Dashboard: Deploy → Phone. See `docs/phone-setup.md`.
 - Businesses keep their carrier `+212` number via USSD call forwarding to the Telnyx DID (or use a provisioned DID directly).
-- Legacy Twilio Media Streams (`/api/webhooks/twilio/voice` → `/ws/media-streams`) only when `VOICE_PIPELINE` is not `vapi`.
 - Support **barge-in**: caller can interrupt prompts naturally
 - Use DTMF (keypad) for sensitive data (PINs, card numbers) — never ask for these in voice
 - Keep latency low; prefer streaming / realtime APIs
@@ -158,7 +157,7 @@ enum AgentRole { AGENT SUPERVISOR ADMIN }
 
 ### 6.2 Chat & Messaging (Text Channels)
 - Website chat widget: React component with WebSocket (Supabase Realtime)
-- WhatsApp & SMS: Twilio webhook → `/api/webhooks/twilio/message`
+- WhatsApp, Instagram & Messenger: Zernio webhook → `/api/webhooks/zernio`
 - Same LLM pipeline as voice but skip ASR/TTS
 - Support rich responses: buttons, quick replies, structured menus
 - Omnichannel context: if customer switches from chat to call, bot has full history
@@ -256,7 +255,7 @@ These are **hard requirements** — never skip them:
 - **Secrets in env vars only** — never commit API keys; use `.env.local` and Vercel env management
 - **Row-level security (RLS)** in Supabase — every table must have RLS policies scoped to `org_id`
 - **Morocco Law 09-08 compliance** (data protection) + **GDPR-equivalent** practices
-- **PCI DSS awareness**: if card payments handled, use DTMF + Twilio's PCI-compliant path
+- **PCI DSS awareness**: if card payments handled, use DTMF + a PCI-compliant telephony path
 - **Consent prompts**: always play "this call may be recorded" message at call start
 - **Human opt-out**: customer can always say "speak to human" and be escalated — this is non-negotiable
 - **Rate limiting**: implement on all public webhooks and API routes (use Upstash or middleware)
@@ -321,7 +320,7 @@ export async function POST(req: Request) {
 
 - Always validate request bodies with **Zod**
 - Always scope DB queries to `orgId`
-- Twilio webhooks must validate Twilio signature — use `twilio.validateRequest()`
+- Zernio webhooks must be signature-verified before any message is processed
 - Return consistent shapes: `{ success: boolean, data?: T, error?: string }`
 
 ---
@@ -386,12 +385,9 @@ CLERK_WEBHOOK_SECRET=
 DATABASE_URL=           # Prisma connection string (Supabase pooler)
 DIRECT_URL=             # Prisma direct connection (for migrations)
 
-# Twilio
-TWILIO_ACCOUNT_SID=
-TWILIO_AUTH_TOKEN=
-TWILIO_PHONE_NUMBER=
-TWILIO_WEBHOOK_SECRET=
-
+# Zernio (WhatsApp / Instagram / Messenger)
+ZERNIO_API_KEY=
+ZERNIO_WHATSAPP_BOOKING_FLOW_ID=
 # AI (OpenRouter — single key for all LLM + embedding models)
 OPENROUTER_API_KEY=
 
@@ -441,10 +437,10 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=
 Follow this sequence when building features. Do not skip phases.
 
 1. **Foundation** — Clerk auth, Supabase schema, Prisma setup, basic layout per `DESIGN.md`
-2. **Telephony Core** — Twilio inbound webhook, TwiML response, basic IVR
+2. **Telephony Core** — Moroccan DID (PBXme) → Vapi SIP, inbound webhook, call session
 3. **Voice AI Pipeline** — Whisper ASR → OpenRouter LLM → TTS, session storage
 4. **Chat Channel** — Web widget, Supabase Realtime, same LLM pipeline
-5. **SMS/WhatsApp** — Twilio messaging webhooks, unified message handling
+5. **WhatsApp / Instagram / Messenger** — Zernio webhooks, unified message handling
 6. **Knowledge Base** — Document upload, Pinecone indexing, RAG in prompts
 7. **Agent Dashboard** — Live sessions, transcript view, takeover, co-pilot panel
 8. **Post-Call Automation** — Auto-summary, sentiment score, CRM hooks
@@ -463,8 +459,8 @@ Follow this sequence when building features. Do not skip phases.
 | Clerk Docs | https://clerk.com/docs |
 | Supabase Docs | https://supabase.com/docs |
 | Prisma Docs | https://www.prisma.io/docs |
-| Twilio Voice | https://www.twilio.com/docs/voice |
-| Twilio Media Streams | https://www.twilio.com/docs/voice/media-streams |
+| Vapi Docs | https://docs.vapi.ai |
+| WhatsApp Flows | https://developers.facebook.com/docs/whatsapp/flows |
 | OpenRouter Docs | https://openrouter.ai/docs |
 | Pinecone Docs | https://docs.pinecone.io |
 | LemonSqueezy Docs | https://docs.lemonsqueezy.com |
@@ -474,3 +470,17 @@ Follow this sequence when building features. Do not skip phases.
 ---
 
 *Last updated: May 2026 — Any AI agent reading this must treat it as the highest-priority instruction file in the project, second only to `DESIGN.md` for all UI work.*
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.

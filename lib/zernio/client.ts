@@ -64,6 +64,52 @@ export async function sendZernioMessage(
   });
 }
 
+export type ZernioWhatsAppFlowMessage = {
+  /** Published Flow id on the connected WhatsApp account. */
+  flowId: string;
+  /** Correlates the submission; defaults to Zernio's `<flowId>:<uuid>`. */
+  flowToken?: string;
+  flowCta: string;
+  body: string;
+  /** First screen id defined in the Flow JSON. */
+  screen?: string;
+  flowMessageVersion?: string;
+};
+
+/**
+ * Sends a published WhatsApp Flow inside an open conversation as an
+ * `interactive` message of type `flow` (Meta Cloud API shape).
+ */
+export async function sendZernioWhatsAppFlowMessage(
+  conversationId: string,
+  accountId: string,
+  flow: ZernioWhatsAppFlowMessage,
+): Promise<ZernioSendMessageResponse> {
+  return zernioFetch(`/v1/inbox/conversations/${conversationId}/messages`, {
+    method: "POST",
+    body: JSON.stringify({
+      accountId,
+      interactive: {
+        type: "flow",
+        body: { text: flow.body },
+        action: {
+          name: "flow",
+          parameters: {
+            flow_message_version: flow.flowMessageVersion ?? "3",
+            ...(flow.flowToken ? { flow_token: flow.flowToken } : {}),
+            flow_id: flow.flowId,
+            flow_cta: flow.flowCta,
+            flow_action: "navigate",
+            ...(flow.screen
+              ? { flow_action_payload: { screen: flow.screen } }
+              : {}),
+          },
+        },
+      },
+    }),
+  });
+}
+
 export async function getZernioConnectUrl(
   platform: string,
   profileId: string,

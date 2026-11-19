@@ -9,9 +9,21 @@ import type { WidgetEmbedLayout } from "@/lib/deploy/web-chat-config";
 type WidgetPageClientProps = {
   data: PublicWidgetPageData;
   layout?: WidgetEmbedLayout;
+  /** Shopify storefront domain, when this widget is embedded by the theme app extension. */
+  shop?: string;
+  /** Signed storefront context issued by the Shopify app proxy. */
+  shopCtx?: string;
+  /** Advisory page context (current product, cart summary) from the storefront. */
+  context?: string;
 };
 
-export function WidgetPageClient({ data, layout = "inline" }: WidgetPageClientProps) {
+export function WidgetPageClient({
+  data,
+  layout = "inline",
+  shop,
+  shopCtx,
+  context,
+}: WidgetPageClientProps) {
   const { settings } = data;
 
   const chatProps = {
@@ -27,6 +39,9 @@ export function WidgetPageClient({ data, layout = "inline" }: WidgetPageClientPr
     deployment: "widget" as const,
     voiceToTextEnabled: settings.voiceToTextEnabled || isProductAssistantAgent(data.agentId),
     showPoweredBy: true,
+    ...(shop ? { shop } : {}),
+    ...(shop && shopCtx ? { shopCtx } : {}),
+    ...(context ? { context } : {}),
   };
 
   if (layout === "floating") {

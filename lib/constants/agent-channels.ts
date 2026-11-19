@@ -41,13 +41,13 @@ export const CHANNEL_META: {
     iconSrc: "/svg/gmail.svg",
   },
   {
-    value: "SMS",
-    label: "SMS",
-    iconSrc: "/svg/send.svg",
-  },
-  {
     value: "HOSTAWAY",
     label: "Airbnb & Booking.com",
     iconSrc: "/svg/hostaway.svg",
+  },
+  {
+    value: "SHOPIFY",
+    label: "Shopify",
+    iconSrc: "/svg/shopify.svg",
   },
 ];

@@ -4,8 +4,8 @@ import {
   findOrCreateSession,
   resolveActiveAgent,
   getMonthlyCallMinutes,
-} from "@/lib/twilio/voice/handler";
-import { markForwardingVerified } from "@/lib/twilio/provision-number";
+} from "@/lib/voice/call-session";
+import { markForwardingVerified } from "@/lib/telephony/phone-number-import";
 import { getToolDefinitionsForAgent } from "@/lib/ai/tools/registry";
 import { prisma } from "@/lib/db/prisma";
 import { voiceBotSystemPromptV1 } from "@/lib/ai/prompts/voice-bot-v1";
@@ -13,7 +13,7 @@ import { buildDateTimeContextSection } from "@/lib/ai/prompts/datetime-context";
 import { resolveBookAppointmentAction } from "@/lib/deploy/book-appointment-action";
 import { isExternalCalendarActive, loadCalendarConnection } from "@/lib/calendar/service";
 import { resolveEscalationAction } from "@/lib/deploy/escalation-action";
-import { getHandoffPhoneNumber } from "@/server/websocket/escalate-call";
+import { getHandoffPhoneNumber } from "@/lib/telephony/handoff";
 import { logServerWarning } from "@/lib/logger";
 import { generateEmbedding } from "@/lib/ai/embeddings";
 import { similaritySearch } from "@/lib/knowledge/vector-store";
@@ -158,7 +158,7 @@ export async function handleAssistantRequest(message: {
 }) {
   const call = message.call;
   const dialedIdentities = call ? vapiDialedIdentities(call) : [];
-  const twilioNumber = dialedIdentities[0];
+  const dialedNumber = dialedIdentities[0];
   const callerNumber = call?.customer?.number;
   const vapiCallId = call?.id;
 
@@ -175,8 +175,8 @@ export async function handleAssistantRequest(message: {
   }
 
   if (!orgId) {
-    logServerWarning(`[Vapi] Could not resolve orgId for phone number: ${twilioNumber}`, {
-      twilioNumber: twilioNumber ?? "unknown",
+    logServerWarning(`[Vapi] Could not resolve orgId for phone number: ${dialedNumber}`, {
+      dialedNumber: dialedNumber ?? "unknown",
     });
     return { assistant: null };
   }
@@ -243,9 +243,9 @@ export async function handleAssistantRequest(message: {
     vapiCallId: vapiCallId ?? null,
   });
 
-  if (twilioNumber) {
+  if (dialedNumber) {
     try {
-      await markForwardingVerified(twilioNumber);
+      await markForwardingVerified(dialedNumber);
       for (const identity of dialedIdentities.slice(1)) {
         await markForwardingVerified(identity);
       }

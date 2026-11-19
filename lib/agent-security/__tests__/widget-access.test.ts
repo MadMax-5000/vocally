@@ -40,11 +40,16 @@ describe("denyIfOriginNotAllowed", () => {
 
 describe("isWidgetTokenRequired", () => {
   it("does not require a token for owner preview", () => {
-    expect(isWidgetTokenRequired("agent_1", true)).toBe(false);
+    expect(isWidgetTokenRequired("agent_1", true, "token_1")).toBe(false);
   });
 
   it("requires a token for tenant agents when the product-assistant id is unset", () => {
-    expect(isWidgetTokenRequired("agent_1", false)).toBe(true);
+    expect(isWidgetTokenRequired("agent_1", false, "token_1")).toBe(true);
+  });
+
+  it("does not require a token when the agent has none stored", () => {
+    expect(isWidgetTokenRequired("agent_1", false, null)).toBe(false);
+    expect(isWidgetTokenRequired("agent_1", false, "")).toBe(false);
   });
 });
 

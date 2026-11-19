@@ -1,0 +1,77 @@
+{
+  "version": "6.0",
+  "screens": [
+    {
+      "id": "BOOKING",
+      "title": "Pick a time",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "appointment_date": {
+          "type": "string",
+          "__example__": "2026-11-18"
+        },
+        "appointment_time": {
+          "type": "string",
+          "__example__": "15:30"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "Pick a time that works for you"
+          },
+          {
+            "type": "TextBody",
+            "text": "Choose a day and a time below. We confirm your booking right away."
+          },
+          {
+            "type": "DatePicker",
+            "name": "appointment_date",
+            "label": "Day",
+            "required": true
+          },
+          {
+            "type": "Dropdown",
+            "name": "appointment_time",
+            "label": "Time",
+            "required": true,
+            "data-source": [
+              { "id": "09:00", "title": "9:00 AM" },
+              { "id": "09:30", "title": "9:30 AM" },
+              { "id": "10:00", "title": "10:00 AM" },
+              { "id": "10:30", "title": "10:30 AM" },
+              { "id": "11:00", "title": "11:00 AM" },
+              { "id": "11:30", "title": "11:30 AM" },
+              { "id": "12:00", "title": "12:00 PM" },
+              { "id": "12:30", "title": "12:30 PM" },
+              { "id": "13:00", "title": "1:00 PM" },
+              { "id": "13:30", "title": "1:30 PM" },
+              { "id": "14:00", "title": "2:00 PM" },
+              { "id": "14:30", "title": "2:30 PM" },
+              { "id": "15:00", "title": "3:00 PM" },
+              { "id": "15:30", "title": "3:30 PM" },
+              { "id": "16:00", "title": "4:00 PM" },
+              { "id": "16:30", "title": "4:30 PM" },
+              { "id": "17:00", "title": "5:00 PM" },
+              { "id": "17:30", "title": "5:30 PM" }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Confirm booking",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "appointment_date": "${form.appointment_date}",
+                "appointment_time": "${form.appointment_time}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

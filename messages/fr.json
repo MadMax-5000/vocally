@@ -661,12 +661,11 @@
               "Informations de compte\u00a0: lors de votre inscription, nous collectons votre nom, adresse email, photo de profil et les d\u00e9tails de votre organisation via notre fournisseur d\u2019authentification, Clerk.",
               "Informations d\u2019organisation\u00a0: nom de l\u2019organisation, d\u00e9tails de facturation, type de plan et param\u00e8tres de configuration de vos agents IA.",
               "Communications clients\u00a0: tous les messages, enregistrements d\u2019appels, transcriptions et m\u00e9tadonn\u00e9es \u00e9chang\u00e9s entre vos clients finaux et les agents IA sur tous les canaux.",
-              "Donn\u00e9es d\u2019appels\u00a0: identifiants d\u2019appels Twilio, dur\u00e9e des appels, URLs d\u2019enregistrement, transcriptions, audio vocal trait\u00e9 via notre pipeline IA par OpenRouter et Vapi.",
+              "Donn\u00e9es d\u2019appels\u00a0: identifiants d\u2019appels Zernio, dur\u00e9e des appels, URLs d\u2019enregistrement, transcriptions, audio vocal trait\u00e9 via notre pipeline IA par OpenRouter et Vapi.",
               "Donn\u00e9es de prospects\u00a0: noms, adresses email, num\u00e9ros de t\u00e9l\u00e9phone, noms d\u2019entreprise et notes captur\u00e9s via les conversations des agents IA.",
               "Contenu de la base de connaissances\u00a0: documents, textes et fichiers que vous t\u00e9l\u00e9chargez pour former et configurer vos agents IA.",
               "Identifiants d\u2019int\u00e9gration\u00a0: jetons OAuth et identifiants de connexion pour les services tiers que vous connectez.",
               "Donn\u00e9es d\u2019utilisation\u00a0: analyses sur le nombre de sessions, taux de r\u00e9solution, dur\u00e9es de traitement et utilisation des fonctionnalit\u00e9s.",
-              "Donn\u00e9es d\u2019erreur\u00a0: rapports d\u2019erreur et traces de pile collect\u00e9es via Sentry en cas de plantage.",
               "Donn\u00e9es de communication\u00a0: demandes que vous envoyez \u00e0 notre \u00e9quipe d\u2019assistance par email ou chat."
             ],
             "outro": "Nous ne collectons pas les informations de carte de paiement. Tout le traitement des paiements est g\u00e9r\u00e9 par notre processeur de paiement, LemonSqueezy."
@@ -701,13 +700,12 @@
               "Clerk \u2014 Authentification et gestion d\u2019organisations multi-locataires. Clerk re\u00e7oit votre nom, email et identifiants d\u2019authentification.",
               "Supabase \u2014 H\u00e9bergement de base de donn\u00e9es (Postgres) et synchronisation en temps r\u00e9el. Toutes les donn\u00e9es applicatives sont stock\u00e9es sur l\u2019infrastructure Supabase.",
               "OpenRouter \u2014 Traitement par mod\u00e8le de langage IA, reconnaissance vocale (Whisper) et synth\u00e8se vocale. Le contenu complet des messages, transcriptions d\u2019appels et audio sont envoy\u00e9s \u00e0 OpenRouter.",
-              "Twilio \u2014 Infrastructure t\u00e9l\u00e9phonique pour les appels vocaux, SMS et WhatsApp. L\u2019audio des appels, num\u00e9ros de t\u00e9l\u00e9phone et contenu des messages sont trait\u00e9s via Twilio.",
+              "Zernio \u2014 Infrastructure t\u00e9l\u00e9phonique pour les appels vocaux, SMS et WhatsApp. L\u2019audio des appels, num\u00e9ros de t\u00e9l\u00e9phone et contenu des messages sont trait\u00e9s via Zernio.",
               "Vapi \u2014 Pipeline vocal IA pour le traitement des conversations vocales. L\u2019audio des appels, transcriptions et m\u00e9tadonn\u00e9es sont partag\u00e9s avec Vapi.",
               "Resend \u2014 Livraison d\u2019emails transactionnels et entrants. Le contenu des emails et les adresses sont trait\u00e9s par Resend.",
               "LemonSqueezy \u2014 Traitement des paiements et gestion des abonnements. Votre identifiant d\u2019organisation, identifiant utilisateur, email et nom sont partag\u00e9s.",
               "Google (API Gmail) \u2014 Int\u00e9gration email. Si vous connectez votre compte Gmail, le contenu et les m\u00e9tadonn\u00e9es de vos emails sont accessibles via l\u2019API Gmail.",
-              "Meta (Facebook/Instagram) \u2014 Int\u00e9gration Messenger et Instagram DM. Le contenu des messages et les informations de l\u2019exp\u00e9diteur sont trait\u00e9s.",
-              "Sentry \u2014 Suivi des erreurs et surveillance des performances. Les traces d\u2019erreur et donn\u00e9es de performance sont collect\u00e9es lorsqu\u2019activ\u00e9."
+              "Meta (Facebook/Instagram) \u2014 Int\u00e9gration Messenger et Instagram DM. Le contenu des messages et les informations de l\u2019exp\u00e9diteur sont trait\u00e9s."
             ],
             "outro": "Nous pouvons \u00e9galement divulguer vos informations si requis par la loi, une ordonnance judiciaire ou une r\u00e9glementation gouvernementale."
           }
@@ -769,7 +767,7 @@
               "Gestion de base de connaissances et g\u00e9n\u00e9ration augment\u00e9e par r\u00e9cup\u00e9ration (RAG).",
               "Tableau de bord des agents avec assistance IA co-pilote.",
               "Analytiques, rapports et scoring d\u2019assurance qualit\u00e9.",
-              "Int\u00e9gration avec des plateformes tierces (Gmail, Google Calendar, Facebook, Instagram, WhatsApp, Twilio, CRM).",
+              "Int\u00e9gration avec des plateformes tierces (Gmail, Google Calendar, Facebook, Instagram, WhatsApp, Zernio, CRM).",
               "API REST pour les int\u00e9grations personnalis\u00e9es."
             ],
             "outro": "Les Services sont fournis sur la base d\u2019un abonnement avec des plans \u00e0 plusieurs niveaux offrant diff\u00e9rents ensembles de fonctionnalit\u00e9s et limites d\u2019utilisation."
@@ -837,8 +835,7 @@
           }
         },
         "7": {
-          "title": "8. Services et int\u00e9grations tiers",
-          "content": "Les Services s\u2019int\u00e8grent avec des plateformes et services tiers, notamment Twilio, OpenRouter, Vapi, Google (Gmail), Meta (Facebook/Instagram), Clerk, Supabase, Resend, LemonSqueezy et Sentry. Nous ne contr\u00f4lons pas et ne sommes pas responsables des pratiques, de la disponibilit\u00e9 ou de la s\u00e9curit\u00e9 de ces services tiers. Votre utilisation des services tiers int\u00e9gr\u00e9s est soumise \u00e0 leurs conditions d\u2019utilisation et politiques de confidentialit\u00e9 respectives."
+          "title": "8. Services et int\u00e9grations tiers"
         },
         "8": {
           "title": "9. Propri\u00e9t\u00e9 intellectuelle",
@@ -906,8 +903,7 @@
             "intro": "Certains services tiers que nous int\u00e9grons peuvent d\u00e9finir leurs propres cookies\u00a0:",
             "list": [
               "Clerk\u00a0: cookies d\u2019authentification et de session n\u00e9cessaires \u00e0 la connexion utilisateur.",
-              "LemonSqueezy\u00a0: cookies sur leurs pages de paiement pour le traitement et la pr\u00e9vention de la fraude.",
-              "Sentry\u00a0: cookie de session pour le suivi des erreurs, uniquement si activ\u00e9."
+              "LemonSqueezy\u00a0: cookies sur leurs pages de paiement pour le traitement et la pr\u00e9vention de la fraude."
             ],
             "outro": "Nous ne contr\u00f4lons pas ces cookies tiers. Consultez leurs politiques de confidentialit\u00e9 pour plus d\u2019informations."
           }

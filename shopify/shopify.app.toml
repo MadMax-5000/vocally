@@ -1,0 +1,39 @@
+# Anselio Shopify app (theme app extension + Admin API).
+#
+# This file is the source of truth for the *Shopify app* — not for Anselio.
+# Fill in the real values from the Shopify Dev Dashboard, then:
+#   shopify app config link
+#   shopify app deploy
+#
+# Note: `distribution` cannot be changed after the app is created. Pilots use
+# custom distribution; a public App Store listing needs a second app.
+client_id = "REPLACE_WITH_SHOPIFY_CLIENT_ID"
+name = "Anselio AI"
+handle = "anselio"
+application_url = "https://app.anselio.com"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,read_orders,read_customers,read_legal_policies"
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = ["https://app.anselio.com/api/shopify/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled", "orders/create", "orders/fulfilled"]
+  uri = "https://app.anselio.com/api/shopify/webhooks"
+
+  # Mandatory privacy webhooks — required for public distribution, harmless for
+  # custom distribution. Shopify delivers these app-wide, not per shop.
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "https://app.anselio.com/api/shopify/webhooks"
+
+[app_proxy]
+url = "/api/shopify/proxy/config"
+prefix = "apps"
+subpath = "anselio"

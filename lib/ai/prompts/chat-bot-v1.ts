@@ -82,7 +82,11 @@ export const chatBotSystemPromptV1 = (input: ChatBotPromptInput) => {
   }
 
   if (input.bookAppointment?.enabled) {
-    sections.push(buildBookAppointmentPromptSection(input.bookAppointment));
+    sections.push(
+      buildBookAppointmentPromptSection(input.bookAppointment, {
+        interactivePicker: true,
+      }),
+    );
   }
 
   sections.push(

@@ -1,0 +1,19 @@
+{% comment %}
+  Anselio AI chat — app embed block.
+  Ships disabled; merchants activate it in the theme editor (Apps → Anselio AI chat).
+{% endcomment %}
+
+<div
+  id="anselio-chat-root"
+  data-anselio-proxy="/apps/anselio/config"
+  hidden
+></div>
+<script src="{{ 'anselio-widget.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Anselio AI chat",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}

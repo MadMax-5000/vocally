@@ -39,6 +39,7 @@ const CHANNEL_META: Record<string, { src: string; labelKey: string }> = {
   SMS: { src: "/svg/send.svg", labelKey: "channels.sms" },
   WHATSAPP: { src: "/svg/whatsapp-icon.svg", labelKey: "channels.whatsApp" },
   EMAIL: { src: "/svg/gmail.svg", labelKey: "channels.email" },
+  SHOPIFY: { src: "/svg/shopify.svg", labelKey: "channels.shopify" },
 };
 
 const CAPTURE_TYPE_LABEL_KEYS: Record<OrgLeadRow["captureType"], string> = {

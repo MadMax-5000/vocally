@@ -67,6 +67,7 @@ const CHANNEL_COLORS: Record<string, string> = {
   SMS: "#f59e0b",
   WHATSAPP: "#0891b2",
   EMAIL: "#8b5cf6",
+  SHOPIFY: "#5c8a3a",
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

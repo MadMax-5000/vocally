@@ -28,10 +28,12 @@ import {
   isCustomFormConfigured,
   resolveCustomFormAction,
 } from "@/lib/deploy/custom-form-action";
-import type { ChatFormUi } from "@/lib/chat/form-ui";
+import type { ChatUi, ChatTimeSlotPickerUi } from "@/lib/chat/ui-blocks";
 import { customFormRequestStore } from "@/lib/ai/tools/handlers/show-custom-form";
+import { bookingPickerStore } from "@/lib/ai/tools/handlers/show-booking-picker";
 import { getToolDefinitionsForAgent, getToolHandler } from "@/lib/ai/tools/registry";
 import { buildGuardrailPromptSection } from "@/lib/agent-security/guardrails";
+import { getShopifySessionStore } from "@/lib/shopify/context";
 import type { ToolCall, ToolContext } from "@/lib/ai/tools/types";
 import { dtmfRequestStore } from "@/lib/ai/tools/handlers";
 import type { DtmfRequest } from "@/lib/ai/tools/handlers";
@@ -59,7 +61,11 @@ export type ProcessMessageResult = {
   customerFacingMessage?: string;
   ticketId?: string;
   dtmfRequest?: DtmfRequest | null;
-  formRequest?: ChatFormUi | null;
+  formRequest?: ChatUi | null;
+  /** Any interactive UI block produced by this turn (form or time picker). */
+  uiRequest?: ChatUi | null;
+  /** Time-slot picker block, used by channels that send a native picker (WhatsApp). */
+  bookingPickerBlock?: ChatTimeSlotPickerUi | null;
 };
 
 const AI_FALLBACK = "I'm sorry, I'm having trouble processing your request right now. Please try again later.";
@@ -176,14 +182,21 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
   );
   const messageChannel = input.channel ?? sessionRow?.channel ?? "CHAT";
 
+  const shopifySession =
+    messageChannel === "SHOPIFY" ? await getShopifySessionStore(sessionId) : null;
+
   const toolDefinitions = getToolDefinitionsForAgent({
     allowCreateTicket: escalationConfig.allowCreateTicketTool,
     includeCollectLeads: collectLeadsAction.enabled,
     includeCustomForm:
       customFormActive && customFormAction.allowLlmTrigger,
+    includeBookingPicker:
+      bookAppointmentAction.enabled && messageChannel !== "VOICE",
     includeBookAppointment: bookAppointmentAction.enabled,
     includeListAvailableSlots: listAvailableSlots,
     includeSecureInput: messageChannel === "VOICE",
+    includeShopifyProducts: Boolean(shopifySession?.store.productsEnabled),
+    includeShopifyOrders: Boolean(shopifySession?.store.ordersEnabled),
   });
 
   let escalationPromptExtra = "";
@@ -306,6 +319,16 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
       ? bookAppointmentAction
       : undefined,
     calendarConnection,
+    ...(shopifySession
+      ? {
+          shopify: {
+            store: shopifySession.store,
+            customerId: shopifySession.customerId,
+            email: shopifySession.email,
+            lastProductHandle: shopifySession.lastProductHandle,
+          },
+        }
+      : {}),
   };
 
   try {
@@ -440,6 +463,11 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
   const formRequest = customFormRequestStore.get(sessionId) ?? null;
   if (formRequest) customFormRequestStore.delete(sessionId);
 
+  const bookingPickerBlock = bookingPickerStore.get(sessionId) ?? null;
+  if (bookingPickerBlock) bookingPickerStore.delete(sessionId);
+
+  const uiRequest: ChatUi | null = formRequest ?? bookingPickerBlock;
+
   return {
     botContent,
     sessionId,
@@ -448,5 +476,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
     ticketId,
     dtmfRequest,
     formRequest,
+    uiRequest,
+    bookingPickerBlock,
   };
 }

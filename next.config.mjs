@@ -1,23 +1,6 @@
-import { withSentryConfig } from "@sentry/nextjs";
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
-
-const hasSentrySourcemapUpload = Boolean(process.env.SENTRY_AUTH_TOKEN);
-
-const sentryOptions = {
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  silent: !process.env.CI,
-  // Source maps are memory-heavy; only generate when we can upload them.
-  sourcemaps: {
-    disable: !hasSentrySourcemapUpload,
-  },
-  widenClientFileUpload: hasSentrySourcemapUpload,
-  hideSourceMaps: true,
-  disableLogger: true,
-  automaticVercelMonitors: false,
-};
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -32,7 +15,6 @@ const nextConfig = {
     ],
     serverComponentsExternalPackages: [
       "googleapis",
-      "twilio",
       "cheerio",
       "mammoth",
       "unpdf",
@@ -41,8 +23,4 @@ const nextConfig = {
   },
 };
 
-const config = withNextIntl(nextConfig);
-
-export default process.env.NODE_ENV === "production"
-  ? withSentryConfig(config, sentryOptions)
-  : config;
+export default withNextIntl(nextConfig);

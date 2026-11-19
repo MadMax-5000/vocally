@@ -65,8 +65,8 @@ export async function POST(req: NextRequest) {
     const config = webChatChannel ? parseWebChatConfig(webChatChannel.config) : {};
 
     if (!isOwnerPreview) {
-      if (isWidgetTokenRequired(agent.id, isOwnerPreview)) {
-        if (!widgetToken || !agent.widgetToken || agent.widgetToken !== widgetToken) {
+      if (isWidgetTokenRequired(agent.id, isOwnerPreview, agent.widgetToken)) {
+        if (!widgetToken || agent.widgetToken !== widgetToken) {
           return NextResponse.json({ success: false, error: "Invalid widget token" }, { status: 401 });
         }
       }

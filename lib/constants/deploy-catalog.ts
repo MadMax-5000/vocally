@@ -41,8 +41,8 @@ export const IMPLEMENTED_DEPLOYMENT_IDS = [
   "booking-com",
   "wordpress",
   "api",
-  "sms",
   "phone",
+  "shopify",
 ] as const;
 
 export type ImplementedDeploymentId = (typeof IMPLEMENTED_DEPLOYMENT_IDS)[number];
@@ -68,14 +68,6 @@ export const INTEGRATION_DEPLOYMENTS: DeployCatalogEntry[] = [
       "Connect your agent to a WhatsApp number and let it respond to messages from your customers.",
     iconSrc: "/svg/whatsapp-icon.svg",
     channelType: "WHATSAPP",
-  },
-  {
-    id: "sms",
-    title: "SMS",
-    description:
-      "Connect your agent to an SMS number and let it respond to text messages from your customers.",
-    iconSrc: "/svg/send.svg",
-    channelType: "SMS",
   },
   {
     id: "messenger",
@@ -127,8 +119,9 @@ export const INTEGRATION_DEPLOYMENTS: DeployCatalogEntry[] = [
     id: "shopify",
     title: "Shopify",
     description:
-      "Connect your agent to Shopify and let it respond to messages from your customers.",
+      "Add your agent to a Shopify storefront. It answers shoppers with live products, policies and order status.",
     iconSrc: "/svg/shopify.svg",
+    channelType: "SHOPIFY",
   },
   {
     id: "phone",

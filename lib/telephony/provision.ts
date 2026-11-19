@@ -183,8 +183,8 @@ export async function provisionNumber(
 
   // 5. Save to DB
   try {
-    await prisma.twilioPhoneNumber.upsert({
-      where: { twilioNumber: e164 },
+    await prisma.phoneNumber.upsert({
+      where: { number: e164 },
       update: {
         orgId,
         agentId,
@@ -195,7 +195,7 @@ export async function provisionNumber(
         forwardingVerifiedAt: null,
       },
       create: {
-        twilioNumber: e164,
+        number: e164,
         orgId,
         agentId,
         isActive: true,
@@ -268,8 +268,8 @@ async function provisionAssemblyAiNumber(
   }
 
   try {
-    await prisma.twilioPhoneNumber.upsert({
-      where: { twilioNumber: e164 },
+    await prisma.phoneNumber.upsert({
+      where: { number: e164 },
       update: {
         orgId,
         agentId,
@@ -281,7 +281,7 @@ async function provisionAssemblyAiNumber(
         forwardingVerifiedAt: null,
       },
       create: {
-        twilioNumber: e164,
+        number: e164,
         orgId,
         agentId,
         isActive: true,
@@ -383,8 +383,8 @@ async function provisionAssemblyAiByoc(
         });
       }
 
-      await prisma.twilioPhoneNumber.upsert({
-        where: { twilioNumber: forwardE164 },
+      await prisma.phoneNumber.upsert({
+        where: { number: forwardE164 },
         update: {
           orgId,
           agentId,
@@ -396,7 +396,7 @@ async function provisionAssemblyAiByoc(
           forwardingVerifiedAt: null,
         },
         create: {
-          twilioNumber: forwardE164,
+          number: forwardE164,
           orgId,
           agentId,
           isActive: true,
@@ -434,8 +434,8 @@ async function provisionAssemblyAiByoc(
   await importPhoneNumber(carrierE164);
   await bindPhoneNumberAgent(carrierE164, assemblyaiAgentId);
 
-  await prisma.twilioPhoneNumber.upsert({
-    where: { twilioNumber: carrierE164 },
+  await prisma.phoneNumber.upsert({
+    where: { number: carrierE164 },
     update: {
       orgId,
       agentId,
@@ -447,7 +447,7 @@ async function provisionAssemblyAiByoc(
       forwardingVerifiedAt: null,
     },
     create: {
-      twilioNumber: carrierE164,
+      number: carrierE164,
       orgId,
       agentId,
       isActive: true,
@@ -495,8 +495,8 @@ async function provisionVapiByoc(
     });
   }
 
-  await prisma.twilioPhoneNumber.upsert({
-    where: { twilioNumber: forwardE164 },
+  await prisma.phoneNumber.upsert({
+    where: { number: forwardE164 },
     update: {
       orgId,
       agentId,
@@ -508,7 +508,7 @@ async function provisionVapiByoc(
       forwardingVerifiedAt: null,
     },
     create: {
-      twilioNumber: forwardE164,
+      number: forwardE164,
       orgId,
       agentId,
       isActive: true,
@@ -539,8 +539,8 @@ export async function releaseNumber(
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const e164 = normalizeE164(phoneNumber);
-    const mapping = await prisma.twilioPhoneNumber.findUnique({
-      where: { twilioNumber: e164 },
+    const mapping = await prisma.phoneNumber.findUnique({
+      where: { number: e164 },
       select: {
         orgId: true,
         isActive: true,
@@ -554,8 +554,8 @@ export async function releaseNumber(
     }
 
     // Deactivate in DB
-    await prisma.twilioPhoneNumber.update({
-      where: { twilioNumber: e164 },
+    await prisma.phoneNumber.update({
+      where: { number: e164 },
       data: {
         isActive: false,
         agentId: null,
@@ -600,7 +600,7 @@ export async function releaseNumber(
 // ── Count active numbers per org ───────────────────────────────────────────
 
 export async function countOrgPhoneNumbers(orgId: string): Promise<number> {
-  return prisma.twilioPhoneNumber.count({
+  return prisma.phoneNumber.count({
     where: { orgId, isActive: true },
   });
 }

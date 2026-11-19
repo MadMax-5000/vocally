@@ -30,6 +30,7 @@ import {
   chatComposerFormatDuration,
 } from "@/components/chat/ChatMessageComposer";
 import { ChatSuggestionPills } from "@/components/chat/ChatSuggestionPills";
+import { ChatTimeSlotPicker } from "@/components/chat/ChatTimeSlotPicker";
 import { ChatTypewriterQuestion } from "@/components/chat/ChatTypewriterQuestion";
 import { PoweredByAnselio } from "@/components/chat/PoweredByAnselio";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -42,6 +43,8 @@ import {
 import { useChat, type ChatMessage } from "@/hooks/useChat";
 import { useVoiceToText } from "@/hooks/useVoiceToText";
 import { getOrCreateVisitorId } from "@/lib/chat/visitor-id";
+import type { ChatTimeSlotPickerUi } from "@/lib/chat/ui-blocks";
+import { isTimeSlotPickerUi } from "@/lib/chat/ui-blocks";
 import { getVisibleCustomButtons } from "@/lib/deploy/custom-button-action";
 import type {
   ResolvedCustomButtonAction,
@@ -127,6 +130,10 @@ type ChatWidgetProps = {
   customButtonsReadOnly?: boolean;
   voiceToTextEnabled?: boolean;
   context?: string;
+  /** Shopify storefront: *.myshopify.com domain. */
+  shop?: string;
+  /** Shopify storefront: signed context issued by the app proxy. */
+  shopCtx?: string;
   /** Dock layout: the launcher bar and glass conversation card share one anchor. */
   dock?: boolean;
   /** Narrow single-pill launcher state. */
@@ -172,6 +179,8 @@ export function ChatWidget({
   customButtonsReadOnly,
   voiceToTextEnabled = false,
   context,
+  shop,
+  shopCtx,
   dock = false,
   collapsed = false,
   panelOpen,
@@ -205,6 +214,9 @@ export function ChatWidget({
     error,
     activeForm,
     formSubmitting,
+    answeredBlocks,
+    slotError,
+    submitTimeSlot,
     sendMessage,
     submitForm,
     clearMessages,
@@ -218,6 +230,8 @@ export function ChatWidget({
     initialSuggestedMessages: actionEnabled ? initialSuggestedMessages : undefined,
     deployment,
     context,
+    shop,
+    shopCtx,
   });
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -687,7 +701,7 @@ export function ChatWidget({
       >
         {glass && isEscalated ? (
           <div
-            className="rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-[12px] leading-relaxed text-white/85"
+            className="rounded-[16px] border border-[color:var(--glass-hairline)] bg-[color:var(--glass-fill)] px-3 py-2 text-[12px] leading-relaxed text-[color:var(--glass-text-soft)]"
             role="status"
           >
             {handoffBannerText}
@@ -699,7 +713,7 @@ export function ChatWidget({
             {glass ? (
               <div
                 dir="auto"
-                className="max-w-[92%] text-[14px] leading-relaxed text-white/90"
+                className="max-w-[92%] text-[14px] leading-relaxed text-[color:var(--glass-text)]"
               >
                 <ChatMarkdown content={welcomeMessage} variant="glass" />
               </div>
@@ -726,7 +740,7 @@ export function ChatWidget({
               glass ? (
                 <div
                   dir="auto"
-                  className="max-w-[85%] rounded-[18px] border border-white/10 bg-white/15 px-3.5 py-2 text-[14px] leading-relaxed text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-sm"
+                  className="max-w-[85%] rounded-[20px] border border-[color:var(--glass-hairline)] bg-[color:var(--glass-capsule)] px-3.5 py-2 text-[14px] leading-relaxed shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                 >
                   <ChatMarkdown content={msg.content} variant="userInk" />
                 </div>
@@ -746,30 +760,61 @@ export function ChatWidget({
                   <ChatMarkdown content={msg.content} variant="user" />
                 </div>
               )
-            ) : glass ? (
-              <div
-                dir="auto"
-                className="max-w-[92%] text-[14px] leading-relaxed text-white/90"
-              >
-                <ChatMarkdown
-                  content={msg.content}
-                  variant="glass"
-                  isStreaming={Boolean(msg.streaming)}
-                />
-              </div>
             ) : (
-              <div
-                dir="auto"
-                className={cn(
-                  "max-w-[85%] text-sm leading-relaxed",
-                  isDark ? "text-[#fafaf9]" : "text-ink",
+              <div className="flex min-w-0 max-w-full flex-col items-start">
+                {glass ? (
+                  <div
+                    dir="auto"
+                    className="max-w-[92%] text-[14px] leading-relaxed text-[color:var(--glass-text)]"
+                  >
+                    <ChatMarkdown
+                      content={msg.content}
+                      variant="glass"
+                      isStreaming={Boolean(msg.streaming)}
+                    />
+                  </div>
+                ) : (
+                  <div
+                    dir="auto"
+                    className={cn(
+                      "max-w-[85%] text-sm leading-relaxed",
+                      isDark ? "text-[#fafaf9]" : "text-ink",
+                    )}
+                  >
+                    <ChatMarkdown
+                      content={msg.content}
+                      variant="assistant"
+                      isStreaming={Boolean(msg.streaming)}
+                    />
+                  </div>
                 )}
-              >
-                <ChatMarkdown
-                  content={msg.content}
-                  variant="assistant"
-                  isStreaming={Boolean(msg.streaming)}
-                />
+
+                {isTimeSlotPickerUi(msg.ui) ? (
+                  <div className="mt-2 w-full max-w-[360px]">
+                    <ChatTimeSlotPicker
+                      block={msg.ui}
+                      tone="glass"
+                      disabled={
+                        isBusy ||
+                        isRecording ||
+                        isEscalated ||
+                        answeredBlocks.includes(msg.ui.blockId)
+                      }
+                      error={
+                        slotError?.blockId === msg.ui.blockId
+                          ? slotError.message
+                          : null
+                      }
+                      onSubmit={(date, time) =>
+                        submitTimeSlot(
+                          msg.ui as ChatTimeSlotPickerUi,
+                          date,
+                          time,
+                        )
+                      }
+                    />
+                  </div>
+                ) : null}
               </div>
             )}
           </div>
@@ -780,7 +825,7 @@ export function ChatWidget({
             <LoadingState
               label="Thinking"
               variant="Drive"
-              tone={glass || isDark ? "dark" : "light"}
+              tone={isDark ? "dark" : "light"}
             />
           </div>
         )}
@@ -791,7 +836,7 @@ export function ChatWidget({
               className={cn(
                 "rounded-full px-3 py-1 text-xs",
                 glass
-                  ? "border border-rose-300/20 bg-rose-500/15 text-rose-100"
+                  ? "border border-[color:var(--glass-hairline)] bg-[color:var(--glass-fill)] text-[color:var(--glass-danger)]"
                   : "bg-error/10 text-error",
               )}
             >
@@ -886,13 +931,13 @@ export function ChatWidget({
                 aria-label={agentName}
                 style={{ height: panelHeight }}
                 className={cn(
-                  "liquid-glass flex flex-col overflow-hidden rounded-[28px] text-white transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                  "liquid-glass flex flex-col overflow-hidden rounded-[28px] text-[color:var(--glass-text)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                   isPanelOpen
                     ? "translate-y-0 scale-100 opacity-100"
                     : "translate-y-2 scale-[0.985] opacity-0",
                 )}
               >
-                <header className="relative z-30 flex h-14 shrink-0 items-center px-3">
+                <header className="relative z-30 flex h-[52px] shrink-0 items-center ps-2.5 pe-2">
                   <button
                     ref={historyButtonRef}
                     type="button"
@@ -900,7 +945,7 @@ export function ChatWidget({
                     aria-haspopup="menu"
                     aria-expanded={historyOpen}
                     aria-label={`${historyLabels.title}: ${sessionTitle ?? agentName}`}
-                    className="-ms-2 flex min-w-0 flex-1 items-center gap-2.5 rounded-full px-2 py-1.5 text-start outline-none transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/30"
+                    className="flex min-w-0 flex-1 items-center gap-2.5 rounded-full px-2 py-1.5 text-start outline-none transition-colors hover:bg-[color:var(--glass-fill)] focus-visible:bg-[color:var(--glass-fill)] focus-visible:ring-2 focus-visible:ring-[color:var(--glass-hairline)]"
                   >
                     {brandLogo ? (
                       <Image
@@ -913,23 +958,23 @@ export function ChatWidget({
                     ) : (
                       <span
                         aria-hidden
-                        className="grid size-7 shrink-0 grid-cols-3 place-content-center gap-[3px] rounded-[9px] border border-white/15 bg-white/10 p-[6px] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                        className="grid size-7 shrink-0 grid-cols-3 place-content-center gap-[3px] rounded-[9px] border border-[color:var(--glass-hairline)] bg-[color:var(--glass-fill-strong)] p-[6px] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
                       >
                         {Array.from({ length: 9 }).map((_, index) => (
                           <span
                             key={index}
-                            className="size-[3px] rounded-full bg-white/80"
+                            className="size-[3px] rounded-full bg-[color:var(--glass-text)] opacity-80"
                           />
                         ))}
                       </span>
                     )}
-                    <span className="min-w-0 flex-1 truncate text-[14px] font-medium tracking-[-0.01em] text-white/95">
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium tracking-[-0.01em] text-[color:var(--glass-text)]">
                       {sessionTitle ?? agentName}
                     </span>
                     <AppIcon
                       icon={ChevronDown}
                       className={cn(
-                        "size-4 shrink-0 text-white/60 transition-transform duration-200 motion-reduce:transition-none",
+                        "size-4 shrink-0 text-[color:var(--glass-text-soft)] transition-transform duration-200 motion-reduce:transition-none",
                         historyOpen && "rotate-180",
                       )}
                       strokeWidth={2}
@@ -941,10 +986,10 @@ export function ChatWidget({
                       ref={historyPanelRef}
                       role="menu"
                       aria-label={historyLabels.title}
-                      className="absolute inset-x-3 top-[52px] z-40 overflow-hidden rounded-[18px] border border-black/5 bg-white/95 text-ink shadow-[0_18px_50px_-18px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+                      className="absolute inset-x-3 top-[52px] z-40 overflow-hidden rounded-[20px] border border-[color:var(--glass-hairline)] bg-[color:var(--glass-fill-strong)] text-[color:var(--glass-text)] shadow-[0_18px_50px_-24px_rgba(12,10,9,0.45)] backdrop-blur-2xl"
                     >
                       <div className="max-h-[320px] overflow-y-auto p-1.5">
-                        <div className="px-2.5 pb-1.5 pt-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted">
+                        <div className="px-2.5 pb-1.5 pt-1 text-[10px] font-medium uppercase tracking-[0.08em] text-[color:var(--glass-text-soft)]">
                           {historyLabels.title}
                         </div>
 
@@ -952,11 +997,11 @@ export function ChatWidget({
                           type="button"
                           role="menuitem"
                           onClick={handleNewConversation}
-                          className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[13px] font-medium text-ink outline-none transition-colors hover:bg-canvas-soft focus-visible:bg-canvas-soft"
+                          className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-[13px] font-medium text-[color:var(--glass-text)] outline-none transition-colors hover:bg-[color:var(--glass-fill)] focus-visible:bg-[color:var(--glass-fill)]"
                         >
                           <AppIcon
                             icon={PlusIcon}
-                            className="size-4 shrink-0 text-muted"
+                            className="size-4 shrink-0 text-[color:var(--glass-text-soft)]"
                             strokeWidth={2}
                           />
                           <span className="truncate">
@@ -964,16 +1009,16 @@ export function ChatWidget({
                           </span>
                         </button>
 
-                        <div className="my-1 h-px bg-hairline" />
+                        <div className="my-1 h-px bg-[color:var(--glass-hairline)]" />
 
                         {historyLoading ? (
-                          <div className="px-2.5 py-2 text-[11px] text-muted">
+                          <div className="px-2.5 py-2 text-[11px] text-[color:var(--glass-text-soft)]">
                             {historyLabels.loading}
                           </div>
                         ) : null}
 
                         {historyError ? (
-                          <div className="px-2.5 py-2 text-[11px] text-error">
+                          <div className="px-2.5 py-2 text-[11px] text-[color:var(--glass-danger)]">
                             {historyError}
                           </div>
                         ) : null}
@@ -981,7 +1026,7 @@ export function ChatWidget({
                         {!historyLoading &&
                         !historyError &&
                         historySessions.length === 0 ? (
-                          <div className="px-2.5 py-3 text-[11px] leading-relaxed text-muted">
+                          <div className="px-2.5 py-3 text-[11px] leading-relaxed text-[color:var(--glass-text-soft)]">
                             {historyLabels.empty}
                           </div>
                         ) : null}
@@ -996,16 +1041,16 @@ export function ChatWidget({
                             }
                             onClick={() => void handleSelectConversation(item)}
                             className={cn(
-                              "flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-start text-[13px] outline-none transition-colors hover:bg-canvas-soft focus-visible:bg-canvas-soft",
+                              "flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-start text-[13px] outline-none transition-colors hover:bg-[color:var(--glass-fill)] focus-visible:bg-[color:var(--glass-fill)]",
                               item.id === sessionId
-                                ? "bg-canvas-soft text-ink"
-                                : "text-ink/85",
+                                ? "bg-[color:var(--glass-fill)] text-[color:var(--glass-text)]"
+                                : "text-[color:var(--glass-text-soft)]",
                             )}
                           >
                             <span className="min-w-0 flex-1 truncate">
                               {item.title ?? historyLabels.newConversation}
                             </span>
-                            <span className="shrink-0 text-[10px] tabular-nums text-muted">
+                            <span className="shrink-0 text-[10px] tabular-nums text-[color:var(--glass-text-soft)]">
                               {formatConversationTime(item.updatedAt)}
                             </span>
                           </button>
@@ -1018,8 +1063,8 @@ export function ChatWidget({
                 {renderTranscript(true)}
 
                 {activeForm && !isEscalated ? (
-                  <div className="relative z-10 shrink-0 border-t border-white/10 px-4 py-3">
-                    <div className="rounded-2xl bg-white/95 p-3 text-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)]">
+                  <div className="relative z-10 shrink-0 px-4 pb-4">
+                    <div className="rounded-[20px] border border-[color:var(--glass-hairline)] bg-white/85 p-3 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_-18px_rgba(12,10,9,0.5)] backdrop-blur-xl">
                       <ChatInlineForm
                         form={activeForm}
                         disabled={isBusy || isRecording || formSubmitting}
@@ -1039,7 +1084,7 @@ export function ChatWidget({
                       })
                     }
                     aria-label="Scroll to latest message"
-                    className="absolute bottom-3 left-1/2 z-20 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-white/40 bg-white/90 text-ink shadow-[0_6px_16px_rgba(0,0,0,0.25)] backdrop-blur-md transition-colors hover:bg-white"
+                    className="absolute bottom-3 left-1/2 z-20 flex size-7 -translate-x-1/2 items-center justify-center rounded-full border border-[color:var(--glass-hairline)] bg-white/75 text-ink shadow-[0_6px_18px_-8px_rgba(12,10,9,0.45)] backdrop-blur-xl transition-colors hover:bg-white/95"
                   >
                     <AppIcon icon={ChevronDown} className="size-4" strokeWidth={2} />
                   </button>

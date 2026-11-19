@@ -1,6 +1,6 @@
 import type { SessionStatus } from "@prisma/client";
 
-import type { ChatFormUi } from "@/lib/chat/form-ui";
+import type { ChatUi } from "@/lib/chat/ui-blocks";
 
 export type ChatStreamUserMessage = {
   id: string;
@@ -14,7 +14,7 @@ export type ChatStreamBotMessage = {
   role: "BOT";
   content: string;
   createdAt: string;
-  ui?: ChatFormUi;
+  ui?: ChatUi;
 };
 
 export type ChatStreamEscalation = {
@@ -36,7 +36,7 @@ export type ChatStreamEvent =
   | {
       type: "done";
       message: ChatStreamBotMessage;
-      ui?: ChatFormUi;
+      ui?: ChatUi;
       sessionStatus?: SessionStatus;
       escalation?: ChatStreamEscalation;
     }

@@ -42,8 +42,8 @@ async function findLineForAgent(
   orgId: string,
   agentId: string | null,
   phoneNumberId?: string,
-): Promise<{ id: string; twilioNumber: string } | null> {
-  return prisma.twilioPhoneNumber.findFirst({
+): Promise<{ id: string; number: string } | null> {
+  return prisma.phoneNumber.findFirst({
     where: {
       orgId,
       ...(phoneNumberId ? { id: phoneNumberId } : {}),
@@ -51,18 +51,18 @@ async function findLineForAgent(
       isActive: true,
     },
     orderBy: { createdAt: "desc" },
-    select: { id: true, twilioNumber: true },
+    select: { id: true, number: true },
   });
 }
 
 async function loadLineContext(phoneNumber: {
   id: string;
-  twilioNumber: string;
+  number: string;
 }) {
-  const row = await prisma.twilioPhoneNumber.findUnique({
+  const row = await prisma.phoneNumber.findUnique({
     where: { id: phoneNumber.id },
     select: {
-      twilioNumber: true,
+      number: true,
       customerNumber: true,
       forwardingVerifiedAt: true,
       org: { select: { name: true } },
@@ -178,7 +178,7 @@ export async function recordLineHealth(params: {
     if (!context) return false;
 
     await notifyLineState({
-      number: context.twilioNumber,
+      number: context.number,
       customerNumber: context.customerNumber,
       orgName: context.org.name,
       agentName: context.agent?.name ?? null,
@@ -204,14 +204,14 @@ export async function runPhoneHealthCheck(): Promise<{
   checked: number;
   alerted: number;
 }> {
-  const numbers = await prisma.twilioPhoneNumber.findMany({
+  const numbers = await prisma.phoneNumber.findMany({
     where: {
       isActive: true,
       forwardingVerifiedAt: { not: null },
     },
     select: {
       id: true,
-      twilioNumber: true,
+      number: true,
       orgId: true,
       agentId: true,
       forwardingVerifiedAt: true,

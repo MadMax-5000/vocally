@@ -5,7 +5,9 @@ import { authorizeWebChatRequest } from "@/lib/agent-security/web-chat-access";
 import {
   handleAgentChatMessage,
   createAgentChatSseStream,
+  type ShopifyChatBinding,
 } from "@/lib/api/agent-chat-handler";
+import { buildShopifyStorefrontContext } from "@/lib/shopify/context";
 
 const chatRequestSchema = z.object({
   agentId: z.string().min(1),
@@ -16,6 +18,10 @@ const chatRequestSchema = z.object({
   deployment: z.enum(["widget", "help"]).optional(),
   context: z.string().max(500).optional(),
   stream: z.boolean().optional(),
+  /** Storefront requests: the *.myshopify.com domain. */
+  shop: z.string().max(120).optional(),
+  /** Storefront requests: short-lived signed context issued by the app proxy. */
+  shopCtx: z.string().max(6000).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -38,6 +44,8 @@ export async function POST(req: NextRequest) {
       deployment = "widget",
       context,
       stream: wantStream = false,
+      shop,
+      shopCtx,
     } = parsed.data;
 
     const access = await authorizeWebChatRequest({
@@ -45,6 +53,8 @@ export async function POST(req: NextRequest) {
       agentId,
       widgetToken,
       deployment,
+      shop,
+      widgetContext: shopCtx,
     });
     if (!access.ok) {
       return NextResponse.json(
@@ -55,6 +65,31 @@ export async function POST(req: NextRequest) {
 
     const { orgId } = access;
 
+    let channel: "SHOPIFY" | undefined;
+    let extraContext: string | undefined;
+    let shopifyBinding: ShopifyChatBinding | undefined;
+
+    if (access.shopify) {
+      if (!visitorId) {
+        return NextResponse.json(
+          { success: false, error: "Missing visitor id" },
+          { status: 400 },
+        );
+      }
+
+      const { store, ctx } = access.shopify;
+      channel = "SHOPIFY";
+      extraContext = buildShopifyStorefrontContext({ store, ctx });
+      shopifyBinding = {
+        storeId: store.id,
+        visitorId,
+        customerId: ctx.customerId ?? null,
+        email: ctx.email ?? null,
+        cartToken: null,
+        productHandle: ctx.productHandle ?? null,
+      };
+    }
+
     if (wantStream) {
       const streamed = await createAgentChatSseStream({
         orgId,
@@ -64,6 +99,9 @@ export async function POST(req: NextRequest) {
         visitorId,
         deployment,
         context,
+        channel,
+        extraContext,
+        shopify: shopifyBinding,
       });
 
       if (!streamed.ok) {
@@ -91,6 +129,9 @@ export async function POST(req: NextRequest) {
       visitorId,
       deployment,
       context,
+      channel,
+      extraContext,
+      shopify: shopifyBinding,
     });
 
     if (!result.ok) {
@@ -101,7 +142,7 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json({ success: true, data: result.data });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
   }
 }

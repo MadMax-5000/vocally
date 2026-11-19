@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { ChatFormUi } from "@/lib/chat/form-ui";
+import type { ChatTimeSlotPickerUi, ChatUi } from "@/lib/chat/ui-blocks";
 import { pullChatSseEvents } from "@/lib/chat/sse";
 import type { ChatStreamEvent } from "@/lib/chat/stream-events";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
@@ -27,7 +28,7 @@ export type ChatMessage = {
   role: "USER" | "BOT" | "AGENT" | "SYSTEM";
   content: string;
   createdAt: string;
-  ui?: ChatFormUi;
+  ui?: ChatUi;
   streaming?: boolean;
 };
 
@@ -45,6 +46,10 @@ export type UseChatOptions = {
   onAudioReady?: (base64: string) => void;
   deployment?: ChatDeployment;
   context?: string;
+  /** Shopify storefront: *.myshopify.com domain. */
+  shop?: string;
+  /** Shopify storefront: signed context issued by the app proxy. */
+  shopCtx?: string;
 };
 
 export type LoadConversationInput = {
@@ -84,6 +89,8 @@ export function useChat({
   onAudioReady,
   deployment = "widget",
   context,
+  shop,
+  shopCtx,
 }: UseChatOptions) {
   const resolvedInitialSuggested =
     initialSuggestedMessages ?? EMPTY_SUGGESTED_MESSAGES;
@@ -111,6 +118,12 @@ export function useChat({
   const [activeForm, setActiveForm] = useState<ChatFormUi | null>(null);
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  /** UI blocks the visitor already answered; pickers lock once booked. */
+  const [answeredBlocks, setAnsweredBlocks] = useState<string[]>([]);
+  const [slotError, setSlotError] = useState<{
+    blockId: string;
+    message: string;
+  } | null>(null);
 
   useEffect(() => {
     setSuggestedMessages(resolvedInitialSuggested);
@@ -202,6 +215,8 @@ export function useChat({
     abortRef.current?.abort();
     abortRef.current = null;
     sessionIdRef.current = null;
+    setAnsweredBlocks([]);
+    setSlotError(null);
     setMessages([]);
     setSessionId(null);
     setSessionTitle(null);
@@ -220,6 +235,8 @@ export function useChat({
     abortRef.current?.abort();
     abortRef.current = null;
     sessionIdRef.current = input.sessionId;
+    setAnsweredBlocks([]);
+    setSlotError(null);
     setSessionId(input.sessionId);
     setSessionTitle(input.title ?? null);
     setMessages(input.messages);
@@ -303,6 +320,8 @@ export function useChat({
             stream: true,
             ...(deployment === "help" ? { deployment: "help" as const } : {}),
             ...(context ? { context } : {}),
+            ...(shop ? { shop } : {}),
+            ...(shop && shopCtx ? { shopCtx } : {}),
           }),
           signal: abort.signal,
         });
@@ -572,6 +591,108 @@ export function useChat({
     ],
   );
 
+  const submitTimeSlot = useCallback(
+    async (
+      block: ChatTimeSlotPickerUi,
+      date: string,
+      time: string,
+    ): Promise<boolean> => {
+      if (!sessionIdRef.current) {
+        setError("Start a conversation before picking a time");
+        return false;
+      }
+      if (answeredBlocks.includes(block.blockId) || isEscalated) return false;
+
+      setSlotError(null);
+
+      try {
+        const res = await fetch("/api/chat/ui-block", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            agentId,
+            ...(widgetToken ? { widgetToken } : {}),
+            sessionId: sessionIdRef.current,
+            blockId: block.blockId,
+            action: "select_time_slot",
+            date,
+            time,
+          }),
+        });
+
+        const json = await res.json();
+        if (!json.success) {
+          throw new Error(json.error ?? "Could not book that time");
+        }
+
+        setAnsweredBlocks((prev) =>
+          prev.includes(block.blockId) ? prev : [...prev, block.blockId],
+        );
+        if (json.data.sessionStatus) {
+          setSessionStatus(json.data.sessionStatus);
+        }
+
+        setMessages((prev) => {
+          let next = [...prev];
+          const system = json.data.systemMessage;
+          if (system && !next.some((m) => m.id === system.id)) {
+            next = [
+              ...next,
+              {
+                id: system.id,
+                role: "SYSTEM" as const,
+                content: system.content,
+                createdAt: system.createdAt,
+              },
+            ];
+          }
+          const user = json.data.userMessage;
+          if (!next.some((m) => m.id === user.id)) {
+            next = [
+              ...next,
+              {
+                id: user.id,
+                role: "USER" as const,
+                content: user.content,
+                createdAt: user.createdAt,
+              },
+            ];
+          }
+          const bot = json.data.message;
+          if (!next.some((m) => m.id === bot.id)) {
+            next = [
+              ...next,
+              {
+                id: bot.id,
+                role: "BOT" as const,
+                content: bot.content,
+                createdAt: bot.createdAt,
+                ...(bot.ui ? { ui: bot.ui as ChatUi } : {}),
+              },
+            ];
+          }
+          return next;
+        });
+
+        const followUpUi = json.data.message?.ui ?? json.data.ui;
+        if (followUpUi?.type === "form") {
+          setActiveForm(followUpUi);
+          setFormSubmitted(false);
+        }
+
+        return true;
+      } catch (err) {
+        setSlotError({
+          blockId: block.blockId,
+          message:
+            err instanceof Error ? err.message : "Could not book that time",
+        });
+        return false;
+      }
+    },
+    [agentId, widgetToken, answeredBlocks, isEscalated],
+  );
+
   const sendVoiceMessage = useCallback(
     async (audioBlob: Blob) => {
       if (isProcessingVoice) return;
@@ -667,6 +788,9 @@ export function useChat({
     formSubmitted,
     sendMessage,
     submitForm,
+    submitTimeSlot,
+    answeredBlocks,
+    slotError,
     sendVoiceMessage,
     clearMessages,
     loadConversation,

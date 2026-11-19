@@ -2,11 +2,11 @@ import { prisma } from "@/lib/db/prisma";
 import { summarizeSession } from "@/lib/ai/summarize-session";
 import { maybeRedactPii } from "@/lib/agent-security/pii";
 import { logServerWarning } from "@/lib/logger";
-import { markForwardingVerified } from "@/lib/twilio/provision-number";
+import { markForwardingVerified } from "@/lib/telephony/phone-number-import";
 import {
   findOrCreateSession,
   resolveVoiceNumber,
-} from "@/lib/twilio/voice/handler";
+} from "@/lib/voice/call-session";
 import { normalizeE164 } from "@/lib/telephony/e164";
 
 import { getSession } from "./client";

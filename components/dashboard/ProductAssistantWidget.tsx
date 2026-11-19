@@ -41,7 +41,7 @@ export function ProductAssistantWidget() {
         ? [
             t("suggestions.createAgent"),
             t("suggestions.plans"),
-            t("suggestions.connectTwilio"),
+            t("suggestions.connectWhatsApp"),
             t("suggestions.deployWidget"),
             t("suggestions.knowledgeBase"),
           ]

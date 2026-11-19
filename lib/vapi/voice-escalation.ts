@@ -9,7 +9,7 @@ import {
 } from "@/lib/deploy/escalation-action";
 import { prisma } from "@/lib/db/prisma";
 import { logServerError } from "@/lib/logger";
-import { getHandoffPhoneNumber } from "@/server/websocket/escalate-call";
+import { getHandoffPhoneNumber } from "@/lib/telephony/handoff";
 
 import { executeVapiTransfer } from "./transfer-call";
 

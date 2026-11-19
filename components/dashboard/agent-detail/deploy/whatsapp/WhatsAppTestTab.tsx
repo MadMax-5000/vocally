@@ -71,7 +71,7 @@ export function WhatsAppTestTab({ agentName, settings }: WhatsAppTestTabProps) {
             ),
             agent: (chunks) => <span className="text-ink">{chunks}</span>,
             agentName,
-            phoneNumber: connection?.twilioNumber ?? t("messaging.connectedNumber"),
+            phoneNumber: connection?.handle ?? t("messaging.connectedNumber"),
           })}
         </p>
       </section>

@@ -1,6 +1,6 @@
 # Phone channel setup (Morocco)
 
-Anselio does **not** resell Moroccan DIDs. Twilio, Telnyx, DIDWW, and similar shops
+Anselio does **not** resell Moroccan DIDs. Telnyx, DIDWW, and similar shops
 do not sell a legal self-serve `+212`. Inbound voice is:
 
     caller → IAM / Orange / Inwi → last mile → SIP → Vapi (AR/Darija) or AssemblyAI (EN/FR)
@@ -202,7 +202,7 @@ If any provider is exhausted, calls to that language path will fail silently
 ## What not to do
 
 - Do not enable `PHONE_BYOC_TRY_PBXME` for customer self-serve DID buy.
-- Do not forward Moroccan numbers to a foreign Twilio DID.
+- Do not forward Moroccan numbers to a foreign carrier DID.
 - Do not put two paying offices on one SIM.
 - Do not promise AssemblyAI Darija speech — it can transcribe Arabic; it cannot
   speak Arabic yet. Keep Vapi for AR/Darija.

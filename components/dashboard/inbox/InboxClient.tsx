@@ -51,9 +51,10 @@ const CHANNEL_META: Record<string, { src: string; labelKey: string }> = {
   SMS: { src: "/svg/send.svg", labelKey: "channels.sms" },
   WHATSAPP: { src: "/svg/whatsapp-icon.svg", labelKey: "channels.whatsApp" },
   EMAIL: { src: "/svg/gmail.svg", labelKey: "channels.email" },
+  SHOPIFY: { src: "/svg/shopify.svg", labelKey: "channels.shopify" },
 };
 
-const CHANNELS = ["VOICE", "CHAT", "SMS", "WHATSAPP", "EMAIL"] as const;
+const CHANNELS = ["VOICE", "CHAT", "SMS", "WHATSAPP", "EMAIL", "SHOPIFY"] as const;
 
 const USER_NONE = "__USER_NONE__";
 const AGENT_AI = "__AGENT_AI__";

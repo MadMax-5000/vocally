@@ -218,6 +218,25 @@ export const SHOW_CUSTOM_FORM: ToolDefinition = {
   },
 };
 
+export const SHOW_BOOKING_PICKER: ToolDefinition = {
+  type: "function",
+  function: {
+    name: "show_booking_picker",
+    description:
+      "Show an interactive calendar and time-slot picker so the customer can choose an appointment time with one tap. Use this instead of asking for a date and time in text when the customer wants to book and has not already chosen a specific open slot. Never combine it with book_appointment.",
+    parameters: {
+      type: "object",
+      properties: {
+        reason: {
+          type: "string",
+          description:
+            "Brief internal note on why the picker is being shown (not shown to the customer)",
+        },
+      },
+    },
+  },
+};
+
 export const ALL_TOOL_DEFINITIONS: ToolDefinition[] = [
   CREATE_TICKET,
 ];

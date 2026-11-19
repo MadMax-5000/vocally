@@ -54,12 +54,6 @@ export const ANALYTICS_ENABLED: Record<PlanId, boolean> = {
   ENTERPRISE: true,
 };
 
-export const SMS_ENABLED: Record<PlanId, boolean> = {
-  STARTER: false,
-  PRO: true,
-  ENTERPRISE: true,
-};
-
 export const EMAIL_CHANNEL_ENABLED: Record<PlanId, boolean> = {
   STARTER: true,
   PRO: true,

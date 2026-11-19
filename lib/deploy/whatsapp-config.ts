@@ -1,7 +1,4 @@
-import { getAppOrigin } from "@/lib/app-url";
 import { z } from "zod";
-
-export { getAppOrigin };
 
 /** E.164 phone number (with leading +). */
 export const e164PhoneSchema = z
@@ -12,15 +9,8 @@ export const e164PhoneSchema = z
     message: "Enter a valid phone number in E.164 format (e.g. +14155238886)",
   });
 
-export function normalizeWhatsappSenderId(phone: string): string {
-  const trimmed = phone.trim();
-  const withoutPrefix = trimmed.replace(/^whatsapp:/i, "").replace(/\s/g, "");
-  const e164 = withoutPrefix.startsWith("+") ? withoutPrefix : `+${withoutPrefix}`;
-  return `whatsapp:${e164}`;
-}
-
-export function formatWhatsappDisplay(twilioNumber: string): string {
-  return twilioNumber.replace(/^whatsapp:/i, "");
+export function formatWhatsappDisplay(phone: string): string {
+  return phone.replace(/^whatsapp:/i, "");
 }
 
 export function maskPhoneForDisplay(phone: string): string {
@@ -29,37 +19,9 @@ export function maskPhoneForDisplay(phone: string): string {
   return `${display.slice(0, 4)}···${display.slice(-3)}`;
 }
 
-export function getWhatsappWebhookUrl(): string {
-  return `${getAppOrigin()}/api/webhooks/twilio/message`;
-}
-
-export function isTwilioPlatformConfigured(): boolean {
-  return Boolean(
-    process.env.TWILIO_ACCOUNT_SID?.trim() && process.env.TWILIO_AUTH_TOKEN?.trim(),
-  );
-}
-
-export function isWhatsappEmbeddedSignupConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_META_APP_ID?.trim() &&
-      process.env.NEXT_PUBLIC_META_EMBEDDED_SIGNUP_CONFIG_ID?.trim(),
-  );
-}
-
-export function isWhatsappSandboxMode(): boolean {
-  return process.env.WHATSAPP_SANDBOX_MODE === "true";
-}
-
-export function isWhatsappConnectAvailable(): boolean {
-  return isWhatsappSandboxMode() || isWhatsappEmbeddedSignupConfigured();
-}
-
-export function getSuggestedWhatsappNumber(): string | null {
-  const num = process.env.TWILIO_WHATSAPP_NUMBER?.trim();
-  if (!num) return null;
-  return formatWhatsappDisplay(
-    num.startsWith("whatsapp:") ? num : `whatsapp:${num}`,
-  );
+/** WhatsApp is delivered through Zernio; the API key is the only platform requirement. */
+export function isZernioConfigured(): boolean {
+  return Boolean(process.env.ZERNIO_API_KEY?.trim());
 }
 
 export type WhatsAppReadinessInput = {
@@ -78,12 +40,4 @@ export function isWhatsAppReady(input: WhatsAppReadinessInput): boolean {
     input.agentPublic &&
     input.mappingActive
   );
-}
-
-export function isLegacyWhatsappConnection(connection: {
-  twilioSenderSid: string | null;
-  status: string;
-} | null): boolean {
-  if (!connection) return false;
-  return !connection.twilioSenderSid && connection.status === "PENDING";
 }
