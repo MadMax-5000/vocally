@@ -40,7 +40,9 @@ model Organization {
   agentTestRuns        AgentTestRun[]
   zernioProfileId      String?
   zernioChannels       ZernioChannel[]
-  hostawayConnections  HostawayConnection[]
+  repullAccounts       RepullAccount[]
+  repullConnectSessions RepullConnectSession[]
+  repullAgentSettings  RepullAgentSettings[]
   shopifyStores        ShopifyStore[]
 }
 
@@ -118,7 +120,9 @@ model Agent {
   agentLeads          AgentLead[]
   formSubmissions     FormSubmission[]
   zernioChannels      ZernioChannel[]
-  hostawayConnection  HostawayConnection?
+  repullAccounts      RepullAccount[]
+  repullConnectSessions RepullConnectSession[]
+  repullAgentSettings RepullAgentSettings?
   shopifyStore        ShopifyStore?
   testQuestions       AgentTestQuestion[]
   testRuns            AgentTestRun[]
@@ -364,7 +368,7 @@ model Session {
   agentLeads           AgentLead[]
   formSubmissions      FormSubmission[]
   tickets              Ticket[]
-  hostawayConversation HostawayConversation?
+  repullConversation   RepullConversation?
   shopifyConversation  ShopifyConversation?
 
   @@index([orgId])
@@ -424,73 +428,147 @@ model ZernioChannel {
   @@index([accountId])
 }
 
-/// Hostaway public API connection for one Anselio agent. Credentials and tokens are encrypted at rest.
-model HostawayConnection {
+/// A Repull-connected OTA account (Airbnb host or Booking.com property) linked to one Anselio agent.
+/// Repull is the provider-agnostic OTA messaging layer; credentials stay in the Repull workspace.
+model RepullAccount {
   id      String       @id @default(cuid())
   orgId   String
   org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
-  agentId String       @unique
+  agentId String
   agent   Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
 
-  /// Hostaway account ID (client_id for the OAuth2 client-credentials grant).
-  accountId            String    @unique
-  apiKeyEnc            String
-  accessTokenEnc       String?
-  accessTokenExpiresAt DateTime?
+  /// Normalized Repull provider: airbnb | booking | booking_extranet.
+  provider          String
+  /// The platform's own account id (Airbnb host id, Booking.com hotel/account id).
+  externalAccountId String
+  /// Repull connection record id (X-Account-Id), stored as a string.
+  connectionId      String?
+  /// active | inactive | error | pending | disconnected | needs_permissions.
+  status            String  @default("active")
+  /// read_only | messaging | full_access.
+  accessType        String?
+  displayName       String?
+  pictureUrl        String?
+  /// Booking.com only: the hotel id this account covers.
+  hotelId           String?
+  /// Set when Repull asks the host to fix something (e.g. Booking.com room mapping).
+  actionReason      String?
+  actionMessage     String?
+  fixUrl            String?
 
-  /// Unified webhook registered for this connection (basic-auth protected).
-  webhookId           String?
-  webhookLogin        String
-  webhookPasswordEnc  String
-  webhookRegisteredAt DateTime?
+  connectedAt DateTime  @default(now())
+  lastError   String?
+  lastErrorAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 
-  autoReplyEnabled Boolean @default(true)
-  /// Property team inbox for escalations. Falls back to Anselio tickets when empty.
-  escalationEmail  String?
+  conversations RepullConversation[]
 
-  lastConnectedAt DateTime  @default(now())
-  lastError       String?
-  lastErrorAt     DateTime?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-
-  conversations HostawayConversation[]
-
+  @@unique([provider, externalAccountId])
   @@index([orgId])
+  @@index([agentId])
 }
 
-/// Maps a Hostaway conversation to the Anselio session that holds its history.
-model HostawayConversation {
-  id             String             @id @default(cuid())
-  connectionId   String
-  connection     HostawayConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+/// Maps a Repull conversation (thread) to the Anselio session that holds its history.
+model RepullConversation {
+  id             String        @id @default(cuid())
+  accountId      String
+  account        RepullAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
   conversationId String
-  sessionId      String             @unique
-  session        Session            @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId      String        @unique
+  session        Session       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 
-  reservationId   String?
-  listingMapId    String?
-  guestName       String?
-  channelName     String?
-  /// Cached property details injected into the AI prompt (never door codes or Wi-Fi passwords).
-  propertyContext String? @db.Text
+  reservationId    String?
+  listingId        String?
+  guestName        String?
+  guestId          String?
+  externalThreadId String?
+  /// Cached property + reservation details injected into the AI prompt (never door codes or Wi-Fi passwords).
+  propertyContext  String? @db.Text
 
   lastInboundAt  DateTime?
   lastOutboundAt DateTime?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  @@unique([connectionId, conversationId])
+  @@unique([accountId, conversationId])
   @@index([sessionId])
 }
 
-/// Dedupes Hostaway webhook retries so we never reply twice or double-charge the LLM.
-model HostawayMessageDedupe {
+/// Dedupes Repull webhook retries so we never reply twice or double-charge the LLM.
+model RepullMessageDedupe {
   id         String   @id @default(cuid())
   messageKey String   @unique
   createdAt  DateTime @default(now())
 
   @@index([createdAt])
+}
+
+/// Dedupes Repull event deliveries (connect, account and message status events).
+model RepullEventDedupe {
+  id        String   @id @default(cuid())
+  eventId   String   @unique
+  eventType String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Correlates a hosted Repull Connect session with the Anselio org/agent that started it.
+model RepullConnectSession {
+  id      String       @id @default(cuid())
+  orgId   String
+  org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId String
+  agent   Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  /// Opaque `state` echoed back by Repull on redirect and in connect.session.completed.
+  state           String    @unique
+  /// Repull session id (cs_…).
+  repullSessionId String?   @unique
+  /// Provider scope requested from the picker: airbnb | booking | ota.
+  providerScope   String
+  /// pending | completed | cancelled | expired.
+  status          String    @default("pending")
+  provider        String?
+  externalAccountId String?
+  connectionId    String?
+  completedAt     DateTime?
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([orgId])
+  @@index([agentId])
+}
+
+/// Per-agent OTA messaging settings shared across all of the agent's connected accounts.
+model RepullAgentSettings {
+  id      String       @id @default(cuid())
+  orgId   String
+  org     Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId String       @unique
+  agent   Agent        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  autoReplyEnabled Boolean @default(true)
+  /// Property team inbox for escalations. Falls back to Anselio tickets when empty.
+  escalationEmail  String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([orgId])
+}
+
+/// Singleton row holding the Repull webhook subscription and its encrypted signing secret.
+model RepullWebhookConfig {
+  id           String    @id @default("default")
+  webhookId    String?
+  /// Encrypted signing secret (AES-256-GCM). REPULL_WEBHOOK_SECRET overrides when set.
+  secretEnc    String?
+  registeredAt DateTime?
+  lastError    String?
+  lastErrorAt  DateTime?
+  updatedAt    DateTime  @updatedAt
 }
 
 /// One Shopify store connected to one Anselio agent. OAuth tokens are encrypted at rest.
@@ -679,6 +757,8 @@ enum Channel {
   MESSENGER
   HOSTAWAY
   SHOPIFY
+  AIRBNB
+  BOOKING_COM
 }
 
 enum SessionStatus {
@@ -757,6 +837,8 @@ enum AgentChannelType {
   SMS
   HOSTAWAY
   SHOPIFY
+  AIRBNB
+  BOOKING_COM
 }
 
 enum SupportedLanguage {

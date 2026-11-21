@@ -4,6 +4,7 @@ import { CONVERSATION_OVERAGE_MAD_PER_100 } from "@/lib/billing/overage";
 import {
   EMAIL_CHANNEL_ENABLED,
   MAX_AGENTS,
+  OTA_MESSAGING_ENABLED,
   MAX_CALL_MINUTES,
   MAX_CONVERSATIONS,
   MAX_PHONE_NUMBERS,
@@ -49,6 +50,12 @@ describe("Anselio Morocco pricing", () => {
     expect(MAX_SMS_SEGMENTS.PRO).toBe(100);
     expect(EMAIL_CHANNEL_ENABLED.STARTER).toBe(true);
     expect(EMAIL_CHANNEL_ENABLED.PRO).toBe(true);
+  });
+
+  it("includes Airbnb and Booking.com messaging on every plan", () => {
+    expect(OTA_MESSAGING_ENABLED.STARTER).toBe(true);
+    expect(OTA_MESSAGING_ENABLED.PRO).toBe(true);
+    expect(OTA_MESSAGING_ENABLED.ENTERPRISE).toBe(true);
   });
 
   it("keeps voice overage on the telephony packs only, above COGS", () => {

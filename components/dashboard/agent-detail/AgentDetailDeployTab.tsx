@@ -88,23 +88,10 @@ export function AgentDetailDeployTab({ agent }: Props) {
   function handleIntegrationToggle(id: string, enabled: boolean) {
     if (!isDeploymentImplemented(id)) return;
 
-    // Airbnb and Booking.com share one Hostaway channel, so keep their
-    // switches in sync instead of showing conflicting states.
-    const entry = INTEGRATION_DEPLOYMENTS.find((d) => d.id === id);
-    const affectedIds = entry?.channelType
-      ? INTEGRATION_DEPLOYMENTS.filter(
-          (d) => d.channelType === entry.channelType,
-        ).map((d) => d.id)
-      : [id];
-    const previous = Object.fromEntries(
-      affectedIds.map((key) => [key, integrationEnabled[key]]),
-    );
+    // Each deployment maps to its own agent channel, so toggles stay independent.
+    const previous = integrationEnabled[id];
 
-    setIntegrationEnabled((prev) => {
-      const next = { ...prev };
-      for (const key of affectedIds) next[key] = enabled;
-      return next;
-    });
+    setIntegrationEnabled((prev) => ({ ...prev, [id]: enabled }));
 
     startTransition(async () => {
       const result = await updateAgentDeployment(agent.id, {
@@ -112,7 +99,7 @@ export function AgentDetailDeployTab({ agent }: Props) {
         integrationEnabled: enabled,
       });
       if (!result.success) {
-        setIntegrationEnabled((prev) => ({ ...prev, ...previous }));
+        setIntegrationEnabled((prev) => ({ ...prev, [id]: previous }));
         toast.error(result.error ?? t("failedUpdate"));
         return;
       }

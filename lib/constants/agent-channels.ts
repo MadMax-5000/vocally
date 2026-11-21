@@ -41,9 +41,14 @@ export const CHANNEL_META: {
     iconSrc: "/svg/gmail.svg",
   },
   {
-    value: "HOSTAWAY",
-    label: "Airbnb & Booking.com",
-    iconSrc: "/svg/hostaway.svg",
+    value: "AIRBNB",
+    label: "Airbnb",
+    iconSrc: "/svg/airbnb.svg",
+  },
+  {
+    value: "BOOKING_COM",
+    label: "Booking.com",
+    iconSrc: "/svg/booking-com.svg",
   },
   {
     value: "SHOPIFY",

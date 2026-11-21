@@ -89,17 +89,17 @@ export const INTEGRATION_DEPLOYMENTS: DeployCatalogEntry[] = [
     id: "airbnb",
     title: "Airbnb",
     description:
-      "Reply to Airbnb guest messages automatically. Requires Airbnb connected in Hostaway.",
+      "Reply to Airbnb guest messages automatically. Connect your Airbnb account securely in a few clicks.",
     iconSrc: "/svg/airbnb.svg",
-    channelType: "HOSTAWAY",
+    channelType: "AIRBNB",
   },
   {
     id: "booking-com",
     title: "Booking.com",
     description:
-      "Reply to Booking.com guest messages automatically. Requires Booking.com connected in Hostaway.",
+      "Reply to Booking.com guest messages automatically. Connect your Booking.com property securely in a few clicks.",
     iconSrc: "/svg/booking-com.svg",
-    channelType: "HOSTAWAY",
+    channelType: "BOOKING_COM",
   },
   {
     id: "wordpress",

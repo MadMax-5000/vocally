@@ -1,9 +1,9 @@
-import { HostawayDeployPage } from "@/components/dashboard/agent-detail/deploy/HostawayDeployPage";
+import { RepullDeployPage } from "@/components/dashboard/agent-detail/deploy/RepullDeployPage";
 
 export default async function DeployBookingPage({
   params,
 }: {
   params: { agentId: string };
 }) {
-  return <HostawayDeployPage agentId={params.agentId} channel="booking-com" />;
+  return <RepullDeployPage agentId={params.agentId} channel="booking-com" />;
 }

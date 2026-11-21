@@ -5,17 +5,17 @@ import {
   INTEGRATION_DEPLOYMENTS,
 } from "../deploy-catalog";
 
-describe("Hostaway deployment cards", () => {
+describe("OTA deployment cards", () => {
   it("shows Airbnb and Booking.com as separate cards", () => {
     expect(getDeployCatalogEntry("airbnb")).toMatchObject({
       title: "Airbnb",
       iconSrc: "/svg/airbnb.svg",
-      channelType: "HOSTAWAY",
+      channelType: "AIRBNB",
     });
     expect(getDeployCatalogEntry("booking-com")).toMatchObject({
       title: "Booking.com",
       iconSrc: "/svg/booking-com.svg",
-      channelType: "HOSTAWAY",
+      channelType: "BOOKING_COM",
     });
   });
 

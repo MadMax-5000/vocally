@@ -66,6 +66,13 @@ export const QA_SCORING_ENABLED: Record<PlanId, boolean> = {
   ENTERPRISE: true,
 };
 
+/** Airbnb + Booking.com guest messaging via Repull. Included on every plan. */
+export const OTA_MESSAGING_ENABLED: Record<PlanId, boolean> = {
+  STARTER: true,
+  PRO: true,
+  ENTERPRISE: true,
+};
+
 /**
  * AI voice minutes included in the plan. Pro ships 300 with its number;
  * extra packs add 300 each (sales-led).
@@ -93,6 +100,7 @@ export const PLAN_META: Record<PlanId, PlanMeta> = {
       { text: "Up to 2 AI agents", included: true },
       { text: "Website chat + help page", included: true },
       { text: "WhatsApp, Instagram, Messenger", included: true },
+      { text: "Airbnb + Booking.com messaging", included: true },
       { text: "Email channel", included: true },
       { text: "Knowledge base (50 MB)", included: true },
       { text: "Inbox and lead capture", included: true },
