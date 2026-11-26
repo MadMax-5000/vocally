@@ -1,0 +1,36 @@
+{
+  "dashboard": {
+    "reservations": {
+      "title": "Réservations",
+      "description": "Demandes de séjour recueillies par votre agent IA. Confirmez ou refusez chacune avec le client.",
+      "all": "Toutes",
+      "loading": "Chargement des réservations…",
+      "count": "{count, plural, one {# demande} other {# demandes}}",
+      "nights": "{count, plural, one {# nuit} other {# nuits}}",
+      "statusUpdated": "Réservation mise à jour",
+      "status": {
+        "PENDING": "En attente",
+        "CONFIRMED": "Confirmée",
+        "DECLINED": "Refusée",
+        "CANCELLED": "Annulée",
+        "EXPIRED": "Expirée"
+      },
+      "fields": {
+        "reference": "Référence",
+        "guest": "Client",
+        "stay": "Séjour",
+        "guests": "Personnes",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "actions": {
+        "confirm": "Confirmer",
+        "decline": "Refuser"
+      },
+      "empty": {
+        "title": "Aucune demande de réservation",
+        "description": "Lorsqu’un client demande à réserver sur WhatsApp ou Instagram, la demande apparaît ici."
+      }
+    }
+  }
+}

@@ -38,6 +38,10 @@ import type { ToolCall, ToolContext } from "@/lib/ai/tools/types";
 import { dtmfRequestStore } from "@/lib/ai/tools/handlers";
 import type { DtmfRequest } from "@/lib/ai/tools/handlers";
 import type { Channel } from "@prisma/client";
+import {
+  buildVerticalPromptSection,
+  resolveVerticalPreset,
+} from "@/lib/verticals";
 
 export type ProcessStreamEvent =
   | { type: "status"; phase: "thinking" | "tools" }
@@ -181,6 +185,8 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
     calendarConnection,
   );
   const messageChannel = input.channel ?? sessionRow?.channel ?? "CHAT";
+  const vertical = resolveVerticalPreset(agent.agentType);
+  const verticalPrompt = buildVerticalPromptSection(vertical);
 
   const shopifySession =
     messageChannel === "SHOPIFY" ? await getShopifySessionStore(sessionId) : null;
@@ -191,9 +197,14 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
     includeCustomForm:
       customFormActive && customFormAction.allowLlmTrigger,
     includeBookingPicker:
-      bookAppointmentAction.enabled && messageChannel !== "VOICE",
-    includeBookAppointment: bookAppointmentAction.enabled,
-    includeListAvailableSlots: listAvailableSlots,
+      bookAppointmentAction.enabled &&
+      messageChannel !== "VOICE" &&
+      vertical.bookingKind !== "STAY_REQUEST",
+    includeBookAppointment:
+      bookAppointmentAction.enabled && vertical.bookingKind !== "STAY_REQUEST",
+    includeListAvailableSlots:
+      listAvailableSlots && vertical.bookingKind !== "STAY_REQUEST",
+    includeReservationRequest: vertical.bookingKind === "STAY_REQUEST",
     includeSecureInput: messageChannel === "VOICE",
     includeShopifyProducts: Boolean(shopifySession?.store.productsEnabled),
     includeShopifyOrders: Boolean(shopifySession?.store.ordersEnabled),
@@ -287,6 +298,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
           bookAppointment: bookAppointmentAction.enabled
             ? bookAppointmentAction
             : undefined,
+          verticalPrompt,
         });
 
   const llmMessages: LLMMessage[] = history

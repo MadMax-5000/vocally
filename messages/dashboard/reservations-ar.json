@@ -1,0 +1,36 @@
+{
+  "dashboard": {
+    "reservations": {
+      "title": "الحجوزات",
+      "description": "طلبات الإقامة التي جمعها وكيلك الذكي. أكّد أو ارفض كل طلب مع العميل.",
+      "all": "الكل",
+      "loading": "جارٍ تحميل الحجوزات…",
+      "count": "{count, plural, one {# طلب} other {# طلبات}}",
+      "nights": "{count, plural, one {# ليلة} other {# ليالٍ}}",
+      "statusUpdated": "تم تحديث الحجز",
+      "status": {
+        "PENDING": "قيد الانتظار",
+        "CONFIRMED": "مؤكد",
+        "DECLINED": "مرفوض",
+        "CANCELLED": "ملغى",
+        "EXPIRED": "منتهي"
+      },
+      "fields": {
+        "reference": "المرجع",
+        "guest": "الضيف",
+        "stay": "الإقامة",
+        "guests": "الضيوف",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "actions": {
+        "confirm": "تأكيد",
+        "decline": "رفض"
+      },
+      "empty": {
+        "title": "لا توجد طلبات حجز بعد",
+        "description": "عندما يطلب ضيف الحجز عبر واتساب أو إنستغرام، يظهر الطلب هنا."
+      }
+    }
+  }
+}

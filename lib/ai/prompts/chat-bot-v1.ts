@@ -22,6 +22,8 @@ export type ChatBotPromptInput = {
   collectLeads?: ResolvedCollectLeadsAction;
   customForm?: ResolvedCustomFormAction;
   bookAppointment?: ResolvedBookAppointmentAction;
+  /** Category-specific booking rules (hotel stay request, property viewing…). */
+  verticalPrompt?: string;
   dateTimeContext?: string;
 };
 
@@ -87,6 +89,10 @@ export const chatBotSystemPromptV1 = (input: ChatBotPromptInput) => {
         interactivePicker: true,
       }),
     );
+  }
+
+  if (input.verticalPrompt) {
+    sections.push(input.verticalPrompt);
   }
 
   sections.push(

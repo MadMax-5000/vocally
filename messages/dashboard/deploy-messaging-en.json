@@ -18,6 +18,13 @@
             "messages": {"title": "Messages", "welcome": {"label": "Welcome message", "description": "Prepended to the first reply in a new conversation.", "placeholder": "Thanks for messaging us on WhatsApp!"}, "away": {"label": "Away message", "description": "Sent automatically outside business hours."}},
             "businessHours": {"title": "Business hours", "description": "When disabled, the agent replies 24/7.", "timezone": "Timezone", "to": "to", "days": {"monday": "Monday", "tuesday": "Tuesday", "wednesday": "Wednesday", "thursday": "Thursday", "friday": "Friday", "saturday": "Saturday", "sunday": "Sunday"}},
             "profile": {"title": "Profile", "about": {"label": "About", "description": "Short line shown on your WhatsApp profile."}, "description": "Description"},
+            "alerts": {
+              "title": "Handoff alerts",
+              "description": "Where the owner is notified when a guest needs a human. WhatsApp is sent first; email always goes out in parallel.",
+              "whatsapp": {"label": "Owner WhatsApp number", "description": "E.164 number that receives the notification. Use the owner's personal number — not the number the bot runs on."},
+              "email": {"label": "Owner email", "description": "Backup channel. Receives the full context and a link to the conversation."},
+              "language": {"label": "Alert language", "description": "Language of the notification copy.", "french": "French", "arabic": "Arabic", "english": "English"}
+            },
             "handoff": {"title": "Human handoff", "description": "Allow customers to request a live agent on WhatsApp."}
           },
           "connect": {

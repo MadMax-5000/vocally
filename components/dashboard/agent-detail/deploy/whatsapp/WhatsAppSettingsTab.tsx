@@ -17,6 +17,7 @@ import {
 import {
   getWhatsappSettings,
   updateWhatsappSettings,
+  type HandoffAlertSettings,
 } from "@/lib/actions/whatsapp-settings";
 import type { WhatsappChannelConfig } from "@/lib/deploy/whatsapp-channel-config";
 import { cn } from "@/lib/utils";
@@ -39,6 +40,7 @@ const DAYS = [
 export function WhatsAppSettingsTab({ agentId, whatsappEnabled }: Props) {
   const t = useTranslations("dashboard.deploy.messaging.whatsapp.settings");
   const [config, setConfig] = useState<WhatsappChannelConfig | null>(null);
+  const [alerts, setAlerts] = useState<HandoffAlertSettings | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
@@ -49,6 +51,7 @@ export function WhatsAppSettingsTab({ agentId, whatsappEnabled }: Props) {
       const result = await getWhatsappSettings(agentId);
       if (result.success) {
         setConfig(result.data);
+        setAlerts(result.alerts);
       }
       setIsLoading(false);
     }
@@ -60,7 +63,11 @@ export function WhatsAppSettingsTab({ agentId, whatsappEnabled }: Props) {
   const handleSave = useCallback(async () => {
     if (!config) return;
     setIsSaving(true);
-    const result = await updateWhatsappSettings(agentId, config);
+    const result = await updateWhatsappSettings(
+      agentId,
+      config,
+      alerts ?? undefined,
+    );
     setIsSaving(false);
     if (result.success) {
       setHasChanges(false);
@@ -68,7 +75,7 @@ export function WhatsAppSettingsTab({ agentId, whatsappEnabled }: Props) {
     } else {
       toast.error(result.error ?? t("failedToSave"));
     }
-  }, [agentId, config, t]);
+  }, [agentId, alerts, config, t]);
 
   if (!whatsappEnabled) {
     return (
@@ -256,6 +263,64 @@ export function WhatsAppSettingsTab({ agentId, whatsappEnabled }: Props) {
               maxLength={512}
               className={chatWidgetFieldTextareaClass}
             />
+          </ChatWidgetSettingRow>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-hairline bg-surface-card p-4">
+        <h2 className="text-title-sm font-medium text-ink">{t("alerts.title")}</h2>
+        <p className="mt-0.5 text-caption text-muted">{t("alerts.description")}</p>
+        <div className="mt-4 space-y-4">
+          <ChatWidgetSettingRow
+            label={t("alerts.whatsapp.label")}
+            description={t("alerts.whatsapp.description")}
+          >
+            <input
+              value={alerts?.whatsapp ?? ""}
+              onChange={(e) => {
+                setAlerts((a) => (a ? { ...a, whatsapp: e.target.value } : a));
+                markChanged();
+              }}
+              inputMode="tel"
+              placeholder="+212600000000"
+              className={chatWidgetFieldInputClass}
+            />
+          </ChatWidgetSettingRow>
+          <ChatWidgetSettingRow
+            label={t("alerts.email.label")}
+            description={t("alerts.email.description")}
+          >
+            <input
+              value={alerts?.email ?? ""}
+              onChange={(e) => {
+                setAlerts((a) => (a ? { ...a, email: e.target.value } : a));
+                markChanged();
+              }}
+              inputMode="email"
+              placeholder="owner@hotel.com"
+              className={chatWidgetFieldInputClass}
+            />
+          </ChatWidgetSettingRow>
+          <ChatWidgetSettingRow
+            label={t("alerts.language.label")}
+            description={t("alerts.language.description")}
+          >
+            <select
+              value={alerts?.language ?? "fr"}
+              onChange={(e) => {
+                setAlerts((a) =>
+                  a
+                    ? { ...a, language: e.target.value as HandoffAlertSettings["language"] }
+                    : a,
+                );
+                markChanged();
+              }}
+              className={chatWidgetFieldInputClass}
+            >
+              <option value="fr">{t("alerts.language.french")}</option>
+              <option value="ar">{t("alerts.language.arabic")}</option>
+              <option value="en">{t("alerts.language.english")}</option>
+            </select>
           </ChatWidgetSettingRow>
         </div>
       </section>

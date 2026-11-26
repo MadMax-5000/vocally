@@ -16,10 +16,26 @@ function revalidateWhatsAppDeploy(agentId: string) {
   revalidatePath(`/dashboard/agents/${agentId}/deploy/whatsapp`);
 }
 
+export type HandoffAlertSettings = {
+  whatsapp: string;
+  email: string;
+  language: "en" | "fr" | "ar";
+};
+
+function parseAlertLanguage(value: string | null | undefined): "en" | "fr" | "ar" {
+  if (value === "en" || value === "ar") return value;
+  return "fr";
+}
+
 export async function getWhatsappSettings(
   agentId: string,
 ): Promise<
-  | { success: true; data: WhatsappChannelConfig; agentName: string }
+  | {
+      success: true;
+      data: WhatsappChannelConfig;
+      agentName: string;
+      alerts: HandoffAlertSettings;
+    }
   | { success: false; error: string }
 > {
   try {
@@ -28,7 +44,14 @@ export async function getWhatsappSettings(
 
     const agent = await prisma.agent.findFirst({
       where: { id: agentId, orgId },
-      select: { id: true, name: true, handoffEnabled: true },
+      select: {
+        id: true,
+        name: true,
+        handoffEnabled: true,
+        handoffAlertWhatsapp: true,
+        handoffAlertEmail: true,
+        handoffAlertLanguage: true,
+      },
     });
     if (!agent) return { success: false, error: "Agent not found" };
 
@@ -42,7 +65,16 @@ export async function getWhatsappSettings(
       config.handoffEnabled = agent.handoffEnabled;
     }
 
-    return { success: true, agentName: agent.name, data: config };
+    return {
+      success: true,
+      agentName: agent.name,
+      data: config,
+      alerts: {
+        whatsapp: agent.handoffAlertWhatsapp ?? process.env.HANDOFF_ALERT_WHATSAPP ?? "",
+        email: agent.handoffAlertEmail ?? process.env.HANDOFF_ALERT_EMAIL ?? "",
+        language: parseAlertLanguage(agent.handoffAlertLanguage),
+      },
+    };
   } catch {
     return { success: false, error: "Could not load WhatsApp settings" };
   }
@@ -51,6 +83,7 @@ export async function getWhatsappSettings(
 export async function updateWhatsappSettings(
   agentId: string,
   input: Partial<WhatsappChannelConfig>,
+  alerts?: HandoffAlertSettings,
 ): Promise<{ success: true } | { success: false; error: string }> {
   try {
     const orgId = await getOrgPrismaId();
@@ -85,6 +118,25 @@ export async function updateWhatsappSettings(
       },
       update: { config: merged as Prisma.InputJsonValue, enabled: true },
     });
+
+    if (alerts) {
+      const whatsapp = alerts.whatsapp.trim();
+      const email = alerts.email.trim();
+      if (whatsapp && !/^\+?[0-9\s().-]{6,20}$/.test(whatsapp)) {
+        return { success: false, error: "Alert WhatsApp number looks invalid" };
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return { success: false, error: "Alert email looks invalid" };
+      }
+      await prisma.agent.update({
+        where: { id: agentId },
+        data: {
+          handoffAlertWhatsapp: whatsapp || null,
+          handoffAlertEmail: email || null,
+          handoffAlertLanguage: alerts.language,
+        },
+      });
+    }
 
     revalidateWhatsAppDeploy(agentId);
     return { success: true };

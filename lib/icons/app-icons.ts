@@ -10,6 +10,7 @@ export { default as Bell } from "@hugeicons/core-free-icons/Notification01Icon";
 export { default as BookOpenIcon } from "@hugeicons/core-free-icons/BookOpen01Icon";
 export { default as Braces } from "@hugeicons/core-free-icons/FirstBracketIcon";
 export { default as BriefcaseIcon } from "@hugeicons/core-free-icons/Briefcase01Icon";
+export { default as CalendarIcon } from "@hugeicons/core-free-icons/Calendar03Icon";
 export { default as XIcon } from "@hugeicons/core-free-icons/Cancel01Icon";
 export { default as ChartIcon } from "@hugeicons/core-free-icons/ChartIcon";
 export { default as CheckCircle } from "@hugeicons/core-free-icons/CheckmarkCircle01Icon";

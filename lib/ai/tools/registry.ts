@@ -2,6 +2,7 @@ import {
   ALL_TOOL_DEFINITIONS,
   BOOK_APPOINTMENT,
   CHECK_ORDER_STATUS,
+  CREATE_RESERVATION_REQUEST,
   CREATE_TICKET,
   LIST_AVAILABLE_SLOTS,
   LOOKUP_ACCOUNT,
@@ -19,6 +20,7 @@ import {
   handleRequestSecureInput,
 } from "./handlers";
 import { handleListAvailableSlots } from "./handlers/list-available-slots";
+import { handleCreateReservationRequest } from "./handlers/create-reservation-request";
 import { handleSaveLead } from "./handlers/save-lead";
 import { handleShowCustomForm } from "./handlers/show-custom-form";
 import { handleShowBookingPicker } from "./handlers/show-booking-picker";
@@ -73,6 +75,10 @@ const registry: Record<string, ToolEntry> = {
     definition: SHOW_BOOKING_PICKER,
     handler: handleShowBookingPicker,
   },
+  create_reservation_request: {
+    definition: CREATE_RESERVATION_REQUEST,
+    handler: handleCreateReservationRequest,
+  },
   shopify_search_products: {
     definition: SHOPIFY_SEARCH_PRODUCTS,
     handler: handleShopifySearchProducts,
@@ -106,6 +112,8 @@ export function getToolDefinitionsForAgent(options?: {
   includeBookingPicker?: boolean;
   includeBookAppointment?: boolean;
   includeListAvailableSlots?: boolean;
+  /** Hotel / stay vertical: collect a reservation request. */
+  includeReservationRequest?: boolean;
   includeSecureInput?: boolean;
   /** Enable mock order/account tools (for demo only). */
   includeMockTooling?: boolean;
@@ -146,6 +154,10 @@ export function getToolDefinitionsForAgent(options?: {
 
   if (options?.includeSecureInput) {
     tools = [...tools, REQUEST_SECURE_INPUT];
+  }
+
+  if (options?.includeReservationRequest) {
+    tools = [...tools, CREATE_RESERVATION_REQUEST];
   }
 
   if (options?.includeShopifyProducts) {

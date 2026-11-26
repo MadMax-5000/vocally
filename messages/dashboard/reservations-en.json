@@ -1,0 +1,36 @@
+{
+  "dashboard": {
+    "reservations": {
+      "title": "Reservations",
+      "description": "Stay requests collected by your AI agent. Confirm or decline each one with the guest.",
+      "all": "All",
+      "loading": "Loading reservations…",
+      "count": "{count, plural, one {# request} other {# requests}}",
+      "nights": "{count, plural, one {# night} other {# nights}}",
+      "statusUpdated": "Reservation updated",
+      "status": {
+        "PENDING": "Pending",
+        "CONFIRMED": "Confirmed",
+        "DECLINED": "Declined",
+        "CANCELLED": "Cancelled",
+        "EXPIRED": "Expired"
+      },
+      "fields": {
+        "reference": "Reference",
+        "guest": "Guest",
+        "stay": "Stay",
+        "guests": "Guests",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "actions": {
+        "confirm": "Confirm",
+        "decline": "Decline"
+      },
+      "empty": {
+        "title": "No reservation requests yet",
+        "description": "When a guest asks to book on WhatsApp or Instagram, the request appears here."
+      }
+    }
+  }
+}

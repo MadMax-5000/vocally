@@ -237,6 +237,58 @@ export const SHOW_BOOKING_PICKER: ToolDefinition = {
   },
 };
 
+export const CREATE_RESERVATION_REQUEST: ToolDefinition = {
+  type: "function",
+  function: {
+    name: "create_reservation_request",
+    description:
+      "Record a hotel stay request for the human team to confirm. Use only after the guest has confirmed the summary of arrival date, departure date and guest counts. This does NOT confirm a booking and does not check availability — never say the stay is confirmed, available or that a price is guaranteed. Returns a reference code and a Booking.com link to share.",
+    parameters: {
+      type: "object",
+      properties: {
+        checkIn: {
+          type: "string",
+          description: "Arrival date as YYYY-MM-DD (convert from what the guest said).",
+        },
+        checkOut: {
+          type: "string",
+          description: "Departure date as YYYY-MM-DD.",
+        },
+        adults: {
+          type: "integer",
+          description: "Number of adults (default 2 when the guest did not specify).",
+        },
+        children: {
+          type: "integer",
+          description: "Number of children, 0 when none.",
+        },
+        roomType: {
+          type: "string",
+          description: "Room preference mentioned by the guest, if any.",
+        },
+        guestName: {
+          type: "string",
+          description: "Guest full name.",
+        },
+        guestEmail: {
+          type: "string",
+          description: "Guest email address, if the guest provided one.",
+        },
+        guestPhone: {
+          type: "string",
+          description:
+            "Guest phone number. Leave empty on WhatsApp — the messaging handle is used automatically.",
+        },
+        notes: {
+          type: "string",
+          description: "Any other request from the guest (late arrival, cot, etc.).",
+        },
+      },
+      required: ["checkIn", "checkOut", "adults", "guestName"],
+    },
+  },
+};
+
 export const ALL_TOOL_DEFINITIONS: ToolDefinition[] = [
   CREATE_TICKET,
 ];

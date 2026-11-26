@@ -12,6 +12,7 @@ import { SidebarAgentsSection } from "@/components/dashboard/sidebar/SidebarAgen
 import {
   BarChart2Icon,
   BriefcaseIcon,
+  CalendarIcon,
   CreditCard,
   Inbox,
   Radio,
@@ -53,8 +54,9 @@ function SidebarNavIcon({ icon }: { icon: SidebarIcon }) {
   )
 }
 
-const operationsItems: { key: "inbox" | "leads" | "live" | "analytics"; url: string; icon: IconSvgElement }[] = [
+const operationsItems: { key: "inbox" | "reservations" | "leads" | "live" | "analytics"; url: string; icon: IconSvgElement }[] = [
   { key: "inbox", url: "/dashboard/inbox", icon: Inbox },
+  { key: "reservations", url: "/dashboard/reservations", icon: CalendarIcon },
   { key: "leads", url: "/dashboard/leads", icon: BriefcaseIcon },
   { key: "live", url: "/dashboard/live", icon: Radio },
   { key: "analytics", url: "/dashboard/analytics", icon: BarChart2Icon },

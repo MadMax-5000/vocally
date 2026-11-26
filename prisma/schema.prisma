@@ -44,6 +44,8 @@ model Organization {
   repullConnectSessions RepullConnectSession[]
   repullAgentSettings  RepullAgentSettings[]
   shopifyStores        ShopifyStore[]
+  bookingRequests      BookingRequest[]
+  alertDeliveries      AlertDelivery[]
 }
 
 model KnowledgeFolder {
@@ -82,6 +84,12 @@ model Agent {
   websiteUrl     String?
   welcomeMessage String?         @db.Text
   handoffEnabled Boolean         @default(true)
+  /// Owner number that receives "client needs human touch" WhatsApp alerts (E.164).
+  handoffAlertWhatsapp String?
+  /// Secondary alert channel; the owner always gets an email copy.
+  handoffAlertEmail    String?
+  /// Alert copy locale: en | fr | ar.
+  handoffAlertLanguage String?   @default("fr")
   status         AgentStatus     @default(ACTIVE)
   visibility     AgentVisibility @default(PRIVATE)
 
@@ -124,6 +132,7 @@ model Agent {
   repullConnectSessions RepullConnectSession[]
   repullAgentSettings RepullAgentSettings?
   shopifyStore        ShopifyStore?
+  bookingRequests     BookingRequest[]
   testQuestions       AgentTestQuestion[]
   testRuns            AgentTestRun[]
   createdAt           DateTime             @default(now())
@@ -350,6 +359,8 @@ model Session {
   agent                Agent?                @relation(fields: [agentId], references: [id], onDelete: SetNull)
   /// Random, client-generated visitor key scoped to the widget agent.
   visitorId            String?
+  /// Messaging handle of the customer (WhatsApp phone, IG username) for deep links.
+  customerHandle       String?
   /// Short AI-generated conversation name shown in the widget history menu.
   title                String?
   messages             Message[]
@@ -370,6 +381,7 @@ model Session {
   tickets              Ticket[]
   repullConversation   RepullConversation?
   shopifyConversation  ShopifyConversation?
+  bookingRequests      BookingRequest[]
 
   @@index([orgId])
   @@index([agentId, visitorId, updatedAt])
@@ -1017,6 +1029,81 @@ enum AppointmentStatus {
   CONFIRMED
   CANCELLED
   COMPLETED
+}
+
+enum BookingVertical {
+  STAY
+  APPOINTMENT
+  VIEWING
+}
+
+enum BookingRequestStatus {
+  PENDING
+  CONFIRMED
+  DECLINED
+  CANCELLED
+  EXPIRED
+}
+
+/// A stay / viewing request collected by the AI. This is intentionally not a
+/// confirmed reservation: a human team member confirms it in the PMS or by
+/// replying to the guest.
+model BookingRequest {
+  id        String   @id @default(cuid())
+  orgId     String
+  org       Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId   String
+  agent     Agent    @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  sessionId String?
+  session   Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  vertical BookingVertical      @default(STAY)
+  status   BookingRequestStatus @default(PENDING)
+  /// Human-friendly reference shared with the guest, e.g. STAY-7F3K.
+  reference String @unique
+
+  checkIn   DateTime?
+  checkOut  DateTime?
+  nights    Int?
+  adults    Int?
+  children  Int?
+  roomType  String?
+  boardType String?
+
+  guestName  String
+  guestPhone String?
+  guestEmail String?
+  notes      String? @db.Text
+
+  source Channel
+
+  notifiedAt DateTime?
+  decidedAt  DateTime?
+  decidedBy  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orgId, status, createdAt])
+  @@index([agentId, createdAt])
+}
+
+/// Audit trail for every handoff / booking notification we attempted.
+model AlertDelivery {
+  id         String   @id @default(cuid())
+  orgId      String
+  org        Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  sessionId  String?
+  kind       String   @default("handoff")
+  channel    String
+  status     String
+  providerId String?
+  error      String?  @db.Text
+  attempts   Int      @default(1)
+  createdAt  DateTime @default(now())
+
+  @@index([orgId, createdAt])
+  @@index([sessionId, channel, createdAt])
 }
 
 model Ticket {

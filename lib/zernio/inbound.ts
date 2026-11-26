@@ -1,10 +1,16 @@
 import type { Channel } from "@prisma/client";
 
+import {
+  deliverAlert,
+  formatHandoffAlert,
+  resolveAlertSettings,
+  wasRecentlyAlerted,
+} from "@/lib/alerts";
 import { processMessage } from "@/lib/ai/process-message";
 import { bookSlotFromPicker } from "@/lib/booking/slot-booking";
 import { formatBookingBlockAsText } from "@/lib/chat/booking-block";
 import { prisma } from "@/lib/db/prisma";
-import { logServerError } from "@/lib/logger";
+import { logServerError, logServerWarning } from "@/lib/logger";
 import {
   sendZernioMessage,
   sendZernioWhatsAppFlowMessage,
@@ -26,10 +32,42 @@ const PLATFORM_TO_CHANNEL: Partial<Record<ZernioPlatform, Channel>> = {
 /** WhatsApp caps interactive body text at 1024 characters. */
 const MAX_FLOW_BODY = 1024;
 
+/** Statuses where a human owns the conversation and the bot must stay silent. */
+const HUMAN_OWNED_STATUSES = ["HUMAN", "ESCALATED"] as const;
+
+/**
+ * After a day without resolution the bot resumes on a fresh session instead of
+ * staying muted forever (staff often reply from the WhatsApp app, not the inbox).
+ */
+const HANDOFF_IDLE_RESET_MS = 24 * 60 * 60 * 1000;
+
 function truncate(value: string, max: number): string {
   const trimmed = value.trim();
   if (trimmed.length <= max) return trimmed;
   return `${trimmed.slice(0, max - 1)}…`;
+}
+
+function resolveCustomerHandle(payload: ZernioWebhookPayload): string | null {
+  const { conversation, message } = payload;
+  const platform = message.platform;
+  const candidates = [
+    conversation.participantId,
+    conversation.participantUsername,
+    message.sender.username,
+    message.sender.id,
+  ]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value));
+
+  if (platform === "whatsapp") {
+    // Prefer a value that looks like a phone number so the wa.me deep link works.
+    const phone = candidates.find(
+      (value) => value.replace(/[^\d]/g, "").length >= 8,
+    );
+    return phone ?? candidates[0] ?? null;
+  }
+
+  return candidates[0] ?? null;
 }
 
 export async function handleZernioInbound(payload: ZernioWebhookPayload) {
@@ -55,6 +93,9 @@ export async function handleZernioInbound(payload: ZernioWebhookPayload) {
         select: {
           id: true,
           orgId: true,
+          handoffAlertWhatsapp: true,
+          handoffAlertEmail: true,
+          handoffAlertLanguage: true,
           channels: { select: { channel: true, enabled: true } },
         },
       },
@@ -68,15 +109,26 @@ export async function handleZernioInbound(payload: ZernioWebhookPayload) {
   );
   if (!agentChannel?.enabled) return;
 
+  const customerHandle = resolveCustomerHandle(payload);
+
   const session = await findOrCreateSession({
     orgId: agent.orgId,
     agentId: agent.id,
     channelType,
     customerId: conversationId,
     customerName: payload.conversation.participantName ?? undefined,
+    customerHandle,
   });
 
+  const humanOwned = (HUMAN_OWNED_STATUSES as readonly string[]).includes(
+    session.status,
+  );
+
   if (flowSubmission) {
+    if (humanOwned) {
+      await storeUserMessage(session.id, `[flow submission] ${JSON.stringify(flowSubmission)}`);
+      return;
+    }
     await handleFlowSubmission({
       orgId: agent.orgId,
       agentId: agent.id,
@@ -108,13 +160,74 @@ export async function handleZernioInbound(payload: ZernioWebhookPayload) {
     },
   });
 
-  const result = await processMessage({
-    orgId: agent.orgId,
-    agentId: agent.id,
-    sessionId: session.id,
-    message: text,
-    channel: channelType,
-  });
+  // Human owns this thread (or it was escalated): keep the transcript current,
+  // stay silent, and re-ping the owner at most once every 15 minutes.
+  if (humanOwned) {
+    if (!(await wasRecentlyAlerted(session.id))) {
+      const settings = resolveAlertSettings(agent);
+      const alert = formatHandoffAlert({
+        channel: channelType,
+        handle: customerHandle,
+        reason: session.escalatedReason ?? "waiting_for_human",
+        lastMessage: text,
+        sessionId: session.id,
+        language: settings.language,
+      });
+      await deliverAlert({
+        orgId: agent.orgId,
+        agentId: agent.id,
+        sessionId: session.id,
+        kind: "handoff",
+        settings,
+        ...alert,
+      });
+    }
+    return;
+  }
+
+  let result: Awaited<ReturnType<typeof processMessage>>;
+  try {
+    result = await processMessage({
+      orgId: agent.orgId,
+      agentId: agent.id,
+      sessionId: session.id,
+      message: text,
+      channel: channelType,
+    });
+  } catch (err) {
+    logServerError("zernio_process_message_failed", {
+      platform,
+      error: err instanceof Error ? err.message : String(err),
+    });
+    await prisma.message.create({
+      data: {
+        sessionId: session.id,
+        role: "BOT",
+        content: "I'm sorry, I'm having trouble processing your request right now.",
+      },
+    });
+    return;
+  }
+
+  if (result.escalation) {
+    await handleEscalation({
+      orgId: agent.orgId,
+      agentId: agent.id,
+      sessionId: session.id,
+      conversationId,
+      accountId,
+      platform,
+      channelType,
+      customerHandle,
+      guestMessage:
+        [result.botContent, result.customerFacingMessage]
+          .filter((part): part is string => Boolean(part?.trim()))
+          .join("\n\n") || result.customerFacingMessage || "",
+      reason: result.escalation.trigger ?? "user_requested",
+      settings: resolveAlertSettings(agent),
+    });
+    return;
+  }
 
   await prisma.message.create({
     data: {
@@ -158,6 +271,72 @@ export async function handleZernioInbound(payload: ZernioWebhookPayload) {
   } catch {
     logServerError("zernio_send_failed", { platform });
   }
+}
+
+async function storeUserMessage(sessionId: string, content: string) {
+  await prisma.message.create({
+    data: { sessionId, role: "USER", content },
+  });
+}
+
+async function handleEscalation(params: {
+  orgId: string;
+  agentId: string;
+  sessionId: string;
+  conversationId: string;
+  accountId: string;
+  platform: ZernioPlatform;
+  channelType: Channel;
+  customerHandle: string | null;
+  guestMessage: string;
+  reason: string;
+  settings: ReturnType<typeof resolveAlertSettings>;
+}) {
+  const { sessionId, conversationId, accountId, platform, channelType } = params;
+
+  if (params.guestMessage.trim()) {
+    await prisma.message.create({
+      data: { sessionId, role: "BOT", content: params.guestMessage },
+    });
+    try {
+      await sendZernioMessage(conversationId, accountId, params.guestMessage);
+    } catch {
+      logServerError("zernio_escalation_message_failed", { platform });
+    }
+  }
+
+  await prisma.message.create({
+    data: {
+      sessionId,
+      role: "SYSTEM",
+      content: `Handoff triggered (${params.reason}). AI paused; owner notified.`,
+    },
+  });
+
+  if (await wasRecentlyAlerted(sessionId)) return;
+
+  const alert = formatHandoffAlert({
+    channel: channelType,
+    handle: params.customerHandle,
+    reason: params.reason,
+    lastMessage: params.guestMessage || null,
+    sessionId,
+    language: params.settings.language,
+  });
+
+  await deliverAlert({
+    orgId: params.orgId,
+    agentId: params.agentId,
+    sessionId,
+    kind: "handoff",
+    settings: params.settings,
+    ...alert,
+  });
+
+  logServerWarning("zernio_handoff_completed", {
+    platform,
+    channel: channelType,
+  });
 }
 
 async function handleFlowSubmission(params: {
@@ -224,12 +403,14 @@ async function findOrCreateSession({
   channelType,
   customerId,
   customerName,
+  customerHandle,
 }: {
   orgId: string;
   agentId: string;
   channelType: Channel;
   customerId: string;
   customerName?: string;
+  customerHandle: string | null;
 }) {
   const existing = await prisma.session.findFirst({
     where: {
@@ -237,11 +418,33 @@ async function findOrCreateSession({
       agentId,
       channel: channelType,
       customerId,
-      status: { in: ["ACTIVE", "WAITING", "BOT"] },
+      status: {
+        in: ["ACTIVE", "WAITING", "BOT", "HUMAN", "ESCALATED"],
+      },
     },
     orderBy: { startedAt: "desc" },
   });
-  if (existing) return existing;
+  if (existing) {
+    const humanOwned = (HUMAN_OWNED_STATUSES as readonly string[]).includes(
+      existing.status,
+    );
+    const handoffStartedAt =
+      existing.status === "ESCALATED" ? existing.escalatedAt : existing.claimedAt;
+    const handoffExpired =
+      humanOwned &&
+      (!handoffStartedAt ||
+        Date.now() - handoffStartedAt.getTime() > HANDOFF_IDLE_RESET_MS);
+
+    if (!handoffExpired) {
+      if (customerHandle && existing.customerHandle !== customerHandle) {
+        await prisma.session.update({
+          where: { id: existing.id },
+          data: { customerHandle },
+        });
+      }
+      return existing;
+    }
+  }
 
   return prisma.session.create({
     data: {
@@ -249,6 +452,7 @@ async function findOrCreateSession({
       agentId,
       channel: channelType,
       customerId,
+      customerHandle,
       status: "ACTIVE",
     },
   });
