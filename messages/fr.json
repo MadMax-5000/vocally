@@ -63,11 +63,15 @@
   },
   "landing": {
     "hero": {
-      "titleLine1": "Conversations entrantes.",
+      "titleLine1": "Ne dites plus",
       "titleLine2Prefix": "",
-      "titleAccent": "Réservations sortantes.",
+      "titleAccent": "« nous reviendrons vers vous »",
       "titleAfterAccent": "",
-      "subtitle": "Des agents IA qui répondent à chaque question et prennent les rendez-vous, sur tous les canaux, 24/7.",
+      "subtitle": "Les agents IA d'Anselio gèrent chaque conversation client sur WhatsApp, Instagram, les appels, l'e-mail et votre site. Ils répondent, capturent le contact et fixent la prochaine étape.",
+      "cta": "Commencez vos 30 jours offerts",
+      "proof1": "Sécurisé",
+      "proof2": "Disponible 24h/24",
+      "proof3": "Aucun lead perdu",
       "getDemo": "Réserver une démo"
     },
     "rotatingWords": {

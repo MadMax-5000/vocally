@@ -8,8 +8,11 @@ type MarketingHeaderProps = {
   center?: React.ReactNode;
   megaMenu?: React.ReactNode;
   sticky?: boolean;
-  /** `overlay` sits transparently on top of the hero photograph. */
-  tone?: "default" | "overlay";
+  /**
+   * `overlay` sits transparently on top of a dark hero (white logo/links).
+   * `light` sits transparently on top of a light hero (ink logo/links).
+   */
+  tone?: "default" | "overlay" | "light";
 };
 
 export function MarketingHeader({
@@ -20,11 +23,12 @@ export function MarketingHeader({
   tone = "default",
 }: MarketingHeaderProps) {
   const overlay = tone === "overlay";
+  const floating = overlay || tone === "light";
 
   return (
     <header
       className={cn(
-        overlay
+        floating
           ? "absolute inset-x-0 top-0 z-50 bg-transparent"
           : ["relative bg-surface-card", sticky ? "sticky top-0 z-50" : ""].filter(Boolean).join(" "),
       )}
@@ -33,7 +37,7 @@ export function MarketingHeader({
         <div
           className={cn(
             "relative flex items-center justify-between gap-4",
-            overlay ? "py-5" : "py-2.5",
+            floating ? "py-5" : "py-2.5",
           )}
         >
           <div className="flex h-full shrink-0 items-center">

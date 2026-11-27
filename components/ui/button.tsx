@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md font-inter font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hairline-strong focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full font-inter text-[13.5px] font-medium leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hairline-strong focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -16,15 +16,15 @@ const buttonVariants = cva(
         ghost: "bg-transparent text-ink hover:bg-surface-strong",
         destructive: "bg-semantic-error/10 text-semantic-error hover:bg-semantic-error/20",
         link: "text-ink underline-offset-4 hover:underline",
-        icon: "bg-transparent text-ink hover:bg-surface-strong rounded-md",
+        icon: "bg-transparent text-ink hover:bg-surface-strong",
       },
       size: {
-        default: "h-8 px-3 py-1 text-button",
-        xs: "h-7 px-2.5 text-body-sm gap-1.5",
-        sm: "h-7 px-3 text-body-sm",
-        lg: "h-10 px-5 text-button",
-        icon: "h-8 w-8",
-        "icon-sm": "h-7 w-7",
+        default: "px-5 py-[11px]",
+        xs: "px-4 py-[9px] gap-1.5",
+        sm: "px-4 py-[10px]",
+        lg: "px-5 py-[11px]",
+        icon: "h-9 w-9 p-0",
+        "icon-sm": "h-8 w-8 p-0",
       },
     },
     defaultVariants: {

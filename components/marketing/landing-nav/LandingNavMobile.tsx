@@ -22,7 +22,11 @@ const navLinks = [
   { id: "solutions", href: "/#solutions", labelKey: "labels.solutions" },
 ] as const;
 
-export function LandingNavMobile({ tone = "default" }: { tone?: "default" | "overlay" }) {
+export function LandingNavMobile({
+  tone = "default",
+}: {
+  tone?: "default" | "overlay" | "light";
+}) {
   const t = useTranslations("landing.nav");
   const tc = useTranslations("common");
   const [open, setOpen] = useState(false);
@@ -68,9 +72,7 @@ export function LandingNavMobile({ tone = "default" }: { tone?: "default" | "ove
         </nav>
 
         <div className="mt-6">
-          <BookDemoLink className="inline-flex py-2 text-[15px] font-medium text-primary transition-colors hover:text-primary-active">
-            {tc("bookDemo")}
-          </BookDemoLink>
+          <BookDemoLink className="pill-accent">{tc("bookDemo")}</BookDemoLink>
         </div>
       </SheetContent>
     </Sheet>

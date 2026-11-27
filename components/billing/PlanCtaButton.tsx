@@ -17,7 +17,7 @@ type PlanCtaButtonProps = {
 
 function buttonClassName(variant: "pro" | "default", disabled: boolean, compact: boolean): string {
   const width = compact ? "inline-flex w-auto" : "block w-full";
-  const base = `${width} rounded-md px-4 py-2.5 text-center text-button tracking-wide transition-colors`;
+  const base = `${width} rounded-full px-5 py-[11px] text-center text-[13.5px] font-medium leading-none transition-colors`;
   const disabledStyles = disabled ? "cursor-not-allowed opacity-50" : "";
 
   if (variant === "pro") {

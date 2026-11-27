@@ -11,7 +11,11 @@ export const landingNavLinks = [
   { id: "solutions", href: "/#solutions", labelKey: "labels.solutions" },
 ] as const;
 
-export function LandingNavDesktop({ tone = "default" }: { tone?: "default" | "overlay" }) {
+export function LandingNavDesktop({
+  tone = "default",
+}: {
+  tone?: "default" | "overlay" | "light";
+}) {
   const t = useTranslations("landing.nav");
   const overlay = tone === "overlay";
 

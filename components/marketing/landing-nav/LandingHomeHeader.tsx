@@ -8,9 +8,9 @@ import { LandingNavMobile } from "./LandingNavMobile";
 export function LandingHomeHeader() {
   return (
     <>
-      <MarketingHeader tone="overlay" center={<LandingNavDesktop tone="overlay" />}>
-        <LandingNavMobile tone="overlay" />
-        <HeaderAuth tone="overlay" />
+      <MarketingHeader tone="light" center={<LandingNavDesktop tone="light" />}>
+        <LandingNavMobile tone="light" />
+        <HeaderAuth tone="light" />
       </MarketingHeader>
       <FloatingGlassNav />
     </>

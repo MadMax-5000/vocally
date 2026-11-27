@@ -8,14 +8,18 @@ import { BookDemoLink } from "@/components/marketing/BookDemoLink";
 import { cn } from "@/lib/utils";
 
 type HeaderAuthProps = {
-  /** `overlay` = transparent header sitting on the hero photograph. */
-  tone?: "default" | "overlay";
+  /**
+   * `overlay` = transparent header over a dark hero.
+   * `light` = transparent header over a light hero (keeps the default ink styling).
+   */
+  tone?: "default" | "overlay" | "light";
 };
 
 export function HeaderAuth({ tone = "default" }: HeaderAuthProps) {
   const { isLoaded } = useAuth();
   const t = useTranslations("common");
   const overlay = tone === "overlay";
+  const light = tone === "light";
 
   if (!isLoaded) {
     return (
@@ -42,6 +46,13 @@ export function HeaderAuth({ tone = "default" }: HeaderAuthProps) {
               {t("tryFree")}
             </Link>
           </>
+        ) : light ? (
+          <>
+            <Link href="/sign-in" className="pill-dark">
+              {t("signIn")}
+            </Link>
+            <BookDemoLink className="pill-accent">{t("bookDemo")}</BookDemoLink>
+          </>
         ) : (
           <>
             <Link href="/sign-in" className="btn-outline">
@@ -52,7 +63,10 @@ export function HeaderAuth({ tone = "default" }: HeaderAuthProps) {
         )}
       </SignedOut>
       <SignedIn>
-        <Link href="/dashboard" className={overlay ? "btn-white" : "btn-outline"}>
+        <Link
+          href="/dashboard"
+          className={overlay ? "btn-white" : light ? "pill-dark" : "btn-outline"}
+        >
           {t("dashboard")}
         </Link>
         <UserButton

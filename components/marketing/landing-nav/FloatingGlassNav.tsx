@@ -65,21 +65,13 @@ export function FloatingGlassNav() {
         </nav>
 
         <SignedOut>
-          <BookDemoLink className="text-[14px] font-medium text-white/80 transition-colors hover:text-white">
-            {tc("bookDemo")}
-          </BookDemoLink>
-          <Link
-            href="/sign-up"
-            className="inline-flex h-9 items-center justify-center rounded-full bg-white px-5 text-[14px] font-medium text-ink transition-opacity hover:opacity-90"
-          >
+          <BookDemoLink className="pill-accent">{tc("bookDemo")}</BookDemoLink>
+          <Link href="/sign-up" className="pill-light">
             {tc("tryFree")}
           </Link>
         </SignedOut>
         <SignedIn>
-          <Link
-            href="/dashboard"
-            className="inline-flex h-9 items-center justify-center rounded-full bg-white px-5 text-[14px] font-medium text-ink transition-opacity hover:opacity-90"
-          >
+          <Link href="/dashboard" className="pill-light">
             {tc("dashboard")}
           </Link>
           <UserButton

@@ -63,11 +63,15 @@
   },
   "landing": {
     "hero": {
-      "titleLine1": "Conversations in.",
+      "titleLine1": "Never say",
       "titleLine2Prefix": "",
-      "titleAccent": "Bookings out.",
-      "titleAfterAccent": "",
-      "subtitle": "AI agents that answer every question and book meetings, on every channel, 24/7.",
+      "titleAccent": "\"we'll get back to you\"",
+      "titleAfterAccent": "again.",
+      "subtitle": "Anselio's AI agents handle every customer conversation on WhatsApp, Instagram, calls, email and your website. They answer, capture the lead, and book the next step.",
+      "cta": "Start your free 30-day",
+      "proof1": "Secured",
+      "proof2": "Live 24/7",
+      "proof3": "No missed leads",
       "getDemo": "Book a demo"
     },
     "rotatingWords": {

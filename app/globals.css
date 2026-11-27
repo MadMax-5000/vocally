@@ -343,9 +343,18 @@
 }
 
 @layer components {
-  .btn-primary {
-    @apply inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 py-1 text-button text-white transition-colors;
+  /* Canonical button recipe — the hero CTA's pill geometry, shared by every button. */
+  .btn-primary,
+  .btn-outline,
+  .btn-white {
+    @apply inline-flex items-center justify-center rounded-full px-5 text-[13.5px] font-medium leading-none transition-colors;
+    padding-top: 11px;
+    padding-bottom: 11px;
     font-family: var(--font-inter);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white;
   }
 
   .btn-primary:hover {
@@ -357,8 +366,7 @@
   }
 
   .btn-outline {
-    @apply inline-flex h-8 items-center justify-center rounded-md border border-hairline-strong bg-transparent px-3 py-1 text-button text-ink transition;
-    font-family: var(--font-inter);
+    @apply border border-hairline-strong bg-transparent text-ink;
   }
 
   .btn-outline:hover {
@@ -367,12 +375,107 @@
 
   /* Overlay/dark-surface CTA — solid white pill. */
   .btn-white {
-    @apply inline-flex h-9 items-center justify-center rounded-full bg-white px-5 text-[15px] font-medium text-ink transition-colors;
-    font-family: var(--font-inter);
+    @apply bg-white text-ink;
   }
 
   .btn-white:hover {
     @apply bg-white/90;
+  }
+
+  /* Black pill CTA with a soft orange underglow peeking out below. */
+  .cta-glow {
+    @apply relative inline-block;
+    isolation: isolate;
+  }
+
+  .cta-glow::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -6px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(
+      90deg,
+      #ffd9a8,
+      #ffb36b,
+      #ff8a4c,
+      #ff5a36,
+      #ff8a4c,
+      #ffd9a8
+    );
+    filter: blur(9px);
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.3s ease, filter 0.3s ease, bottom 0.3s ease;
+  }
+
+  .cta-glow:hover::before,
+  .cta-glow:focus-within::before {
+    opacity: 1;
+    filter: blur(12px);
+    bottom: -9px;
+  }
+
+  /* One pill recipe for every CTA on the site — the hero "Start your free 30-day" button. */
+  .cta-glow__link,
+  .pill-dark,
+  .pill-accent,
+  .pill-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: var(--font-inter);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .cta-glow__link,
+  .pill-dark {
+    background: #111;
+    color: #fff;
+  }
+
+  .cta-glow__link:hover,
+  .pill-dark:hover {
+    transform: translateY(-1px);
+    background: #000;
+  }
+
+  .pill-accent {
+    background: #ff5a36;
+    color: #fff;
+  }
+
+  .pill-accent:hover {
+    transform: translateY(-1px);
+    background: #e84a2c;
+  }
+
+  .pill-light {
+    background: #fff;
+    color: #0c0a09;
+  }
+
+  .pill-light:hover {
+    transform: translateY(-1px);
+    background: #f4f2ec;
+  }
+
+  .cta-glow__link:focus-visible,
+  .pill-dark:focus-visible,
+  .pill-accent:focus-visible,
+  .pill-light:focus-visible {
+    outline: 2px solid #0c0a09;
+    outline-offset: 3px;
   }
 }
 
