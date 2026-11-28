@@ -649,10 +649,10 @@
     "semantic_hash": "badfdb9f47c9875de08aad8c98235203"
   },
   "app/widget/[agentId]/WidgetPageClient.tsx": {
-    "mtime": 1794424849.4317515,
-    "seen": 1794692621.7136018,
-    "ast_hash": "da2ed8dac895e2cb43598e08c5ae287f",
-    "semantic_hash": "da2ed8dac895e2cb43598e08c5ae287f"
+    "mtime": 1795893357.1474142,
+    "seen": 1795893448.649053,
+    "ast_hash": "46f1bb944cfe85825c860c9fdbab3de3",
+    "semantic_hash": ""
   },
   "app/widget/[agentId]/page.tsx": {
     "mtime": 1794424827.7910607,
@@ -1237,9 +1237,9 @@
     "semantic_hash": "56f2fd4553aac1b65f6c1322cea51600"
   },
   "components/dashboard/agent-detail/deploy/chat-widget/ChatWidgetPreviewPanel.tsx": {
-    "mtime": 1795889536.0846896,
-    "seen": 1795889736.0412314,
-    "ast_hash": "13c770207202c9ca24d2424121f0f408",
+    "mtime": 1795893257.2007146,
+    "seen": 1795893448.65007,
+    "ast_hash": "d748251382ebcc0f265f157fadaa1892",
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/chat-widget/ChatWidgetSettingRow.tsx": {
@@ -5037,12 +5037,6 @@
     "ast_hash": "c13c0f5fef5563f3e59b3c61c4843559",
     "semantic_hash": ""
   },
-  "components/dashboard/agent-detail/deploy/chat-widget/PreviewSiteBackdrop.tsx": {
-    "mtime": 1795891644.4994178,
-    "seen": 1795891705.5831516,
-    "ast_hash": "7e8d20930560058f419ca5705c24f6f5",
-    "semantic_hash": ""
-  },
   "components/marketing/hero/DotMatrixHands.tsx": {
     "mtime": 1795783829.814128,
     "seen": 1795889736.0412314,
@@ -5053,6 +5047,12 @@
     "mtime": 1795890728.0074742,
     "seen": 1795890915.6509564,
     "ast_hash": "210ed1f9b00397eff6632eb22cd31f17",
+    "semantic_hash": ""
+  },
+  "components/chat/MockSiteFrame.tsx": {
+    "mtime": 1795893243.873832,
+    "seen": 1795893448.649053,
+    "ast_hash": "9a652741be7182f85467778439ff2c3c",
     "semantic_hash": ""
   },
   "package-lock.json": {

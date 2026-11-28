@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { ChatWidgetFloating } from "@/components/chat/ChatWidgetFloating";
+import { MockSiteFrame } from "@/components/chat/MockSiteFrame";
 import type {
   ResolvedCustomButtonAction,
   ResolvedSuggestedMessagesAction,
@@ -12,7 +13,6 @@ import type {
 import { cn } from "@/lib/utils";
 
 import type { ChatWidgetDraft } from "./chat-widget-draft";
-import { PreviewSiteBackdrop } from "./PreviewSiteBackdrop";
 
 type PreviewViewport = "desktop" | "mobile";
 type PreviewMode = "inline" | "floating";
@@ -107,7 +107,7 @@ export function ChatWidgetPreviewPanel({
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pb-6">
-        <PreviewSiteBackdrop
+        <MockSiteFrame
           url={t("previewUrl")}
           label={t("yourWebsite")}
           mode={previewMode === "floating" ? "floating" : "inline"}
@@ -134,7 +134,7 @@ export function ChatWidgetPreviewPanel({
               )}
             />
           )}
-        </PreviewSiteBackdrop>
+        </MockSiteFrame>
       </div>
     </div>
   );

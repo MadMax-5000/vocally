@@ -463,10 +463,10 @@
     "semantic_hash": "87fa2de6e4905b983e8a71b30cd64e07"
   },
   "app/api/cron/supabase-keep-alive/route.ts": {
-    "mtime": 1791882653.6550841,
-    "seen": 1794692621.7050257,
-    "ast_hash": "762a6c9206332d014a4ceb20ec16cc2f",
-    "semantic_hash": "762a6c9206332d014a4ceb20ec16cc2f"
+    "mtime": 1795890728.0145688,
+    "seen": 1795890915.6489604,
+    "ast_hash": "929d2c95924c7bdd52eba80040bdcbfa",
+    "semantic_hash": ""
   },
   "app/api/oauth/calendly/callback/route.ts": {
     "mtime": 1788268088.7515197,
@@ -2209,10 +2209,10 @@
     "semantic_hash": "d963ff8d6c89377fed079c577592a5c2"
   },
   "lib/__tests__/app-url.test.ts": {
-    "mtime": 1788268141.8332877,
-    "seen": 1794692621.8144474,
-    "ast_hash": "1381447138259fb2c5f47acc558be7b1",
-    "semantic_hash": "1381447138259fb2c5f47acc558be7b1"
+    "mtime": 1795890688.470703,
+    "seen": 1795890915.6499314,
+    "ast_hash": "fe6a4db0551f1f4a5c19d4ceb1de9152",
+    "semantic_hash": ""
   },
   "lib/actions/__tests__/zernio-profile.test.ts": {
     "mtime": 1788209314.7659822,
@@ -2689,10 +2689,10 @@
     "semantic_hash": ""
   },
   "lib/app-url.ts": {
-    "mtime": 1788268022.3769994,
-    "seen": 1794692621.854933,
-    "ast_hash": "fe5ff2004b9774c043ee720e599b279a",
-    "semantic_hash": "fe5ff2004b9774c043ee720e599b279a"
+    "mtime": 1795890661.9739516,
+    "seen": 1795890915.6499314,
+    "ast_hash": "ad88cd44323167bdedb6646bfcf3a5c3",
+    "semantic_hash": ""
   },
   "lib/assemblyai/__tests__/pipeline.test.ts": {
     "mtime": 1795421651.4253638,
@@ -3253,9 +3253,9 @@
     "semantic_hash": "e479bc87f7f6d7c6cb84ce956cf1feed"
   },
   "lib/env/validation.ts": {
-    "mtime": 1794927264.397135,
-    "seen": 1795289070.7974687,
-    "ast_hash": "991dc5364605ff01ad7babb77a46c6e3",
+    "mtime": 1795890670.669671,
+    "seen": 1795890915.6499314,
+    "ast_hash": "c475d9e29d2e96cd0c60476ca4782525",
     "semantic_hash": ""
   },
   "lib/errors/codes.ts": {
@@ -4077,12 +4077,6 @@
     "ast_hash": "addba9ab449a81891a74a0d12d2e4e13",
     "semantic_hash": "addba9ab449a81891a74a0d12d2e4e13"
   },
-  "vercel.json": {
-    "mtime": 1795033307.619624,
-    "seen": 1795289070.7974687,
-    "ast_hash": "503101702c69419f804813e34cc8f0c1",
-    "semantic_hash": ""
-  },
   "vitest.config.ts": {
     "mtime": 1778596705.819049,
     "seen": 1794692621.9639947,
@@ -4372,9 +4366,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1794927998.8623297,
-    "seen": 1795289070.7974687,
-    "ast_hash": "44fc028369c95f3723c2d036bf815b02",
+    "mtime": 1795890701.97925,
+    "seen": 1795890915.6509564,
+    "ast_hash": "c607b1896dbe8ea062c34e3fd12937db",
     "semantic_hash": ""
   },
   "DESIGN.md": {
@@ -4396,15 +4390,15 @@
     "semantic_hash": ""
   },
   "docs/calendar-deploy.md": {
-    "mtime": 1788268154.7696662,
-    "seen": 1795289070.7974687,
-    "ast_hash": "09c5344d50fda3fc7f77c6de4adb92ba",
+    "mtime": 1795890701.97925,
+    "seen": 1795890915.6509564,
+    "ast_hash": "683a14f0eb3261be989093b5a48062e0",
     "semantic_hash": ""
   },
   "docs/gmail-deploy.md": {
-    "mtime": 1788268141.1734319,
-    "seen": 1795289070.7974687,
-    "ast_hash": "88aeaad64ae2f253d414fd45022d19c1",
+    "mtime": 1795890710.2954068,
+    "seen": 1795890915.6509564,
+    "ast_hash": "80a8d8dd932e84390fbc4af39a8940b2",
     "semantic_hash": ""
   },
   "docs/phone-setup.md": {
@@ -4414,15 +4408,15 @@
     "semantic_hash": ""
   },
   "docs/repull-setup.md": {
-    "mtime": 1795288533.558121,
-    "seen": 1795289070.7974687,
-    "ast_hash": "fc66f4833e8777d6f393004829e9e4e3",
+    "mtime": 1795890701.9801927,
+    "seen": 1795890915.6509564,
+    "ast_hash": "a49fb88f8e6cd2d63893a7c4e53daf9b",
     "semantic_hash": ""
   },
   "docs/shopify-setup.md": {
-    "mtime": 1794494089.835408,
-    "seen": 1795289070.7974687,
-    "ast_hash": "7f238b0efd907d91f1b1af2172300bbf",
+    "mtime": 1795890701.981195,
+    "seen": 1795890915.6509564,
+    "ast_hash": "48562276eae25a73bfde3fc195acce7c",
     "semantic_hash": ""
   },
   "docs/whatsapp-setup.md": {
@@ -5044,15 +5038,21 @@
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/chat-widget/PreviewSiteBackdrop.tsx": {
-    "mtime": 1795889653.1455064,
-    "seen": 1795889736.0412314,
-    "ast_hash": "b91f66cc6f7acf997fa697e1520360fa",
+    "mtime": 1795891644.4994178,
+    "seen": 1795891705.5831516,
+    "ast_hash": "7e8d20930560058f419ca5705c24f6f5",
     "semantic_hash": ""
   },
   "components/marketing/hero/DotMatrixHands.tsx": {
     "mtime": 1795783829.814128,
     "seen": 1795889736.0412314,
     "ast_hash": "8dcbe06ee2df76f0445d30239efb35a3",
+    "semantic_hash": ""
+  },
+  "docs/cron.md": {
+    "mtime": 1795890728.0074742,
+    "seen": 1795890915.6509564,
+    "ast_hash": "210ed1f9b00397eff6632eb22cd31f17",
     "semantic_hash": ""
   },
   "package-lock.json": {

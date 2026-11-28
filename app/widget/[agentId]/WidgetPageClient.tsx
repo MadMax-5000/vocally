@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { ChatWidgetFloating } from "@/components/chat/ChatWidgetFloating";
+import { MockSiteFrame } from "@/components/chat/MockSiteFrame";
 import { isProductAssistantAgent } from "@/lib/ai/product-assistant-agent";
 import type { PublicWidgetPageData } from "@/lib/deploy/load-widget-settings";
 import type { WidgetEmbedLayout } from "@/lib/deploy/web-chat-config";
@@ -17,6 +20,22 @@ type WidgetPageClientProps = {
   context?: string;
 };
 
+/**
+ * The widget page is normally loaded inside a small transparent iframe on the
+ * customer's site. Opened top-level (dashboard "open preview", demo recording),
+ * there is no page around it — so we give it the ghost site to float over.
+ * Compared after mount to keep the server and client trees identical.
+ */
+function useIsTopLevel(): boolean {
+  const [isTopLevel, setIsTopLevel] = useState(false);
+
+  useEffect(() => {
+    setIsTopLevel(window.self === window.top);
+  }, []);
+
+  return isTopLevel;
+}
+
 export function WidgetPageClient({
   data,
   layout = "inline",
@@ -25,6 +44,7 @@ export function WidgetPageClient({
   context,
 }: WidgetPageClientProps) {
   const { settings } = data;
+  const isTopLevel = useIsTopLevel();
 
   const chatProps = {
     agentId: data.agentId,
@@ -45,6 +65,20 @@ export function WidgetPageClient({
   };
 
   if (layout === "floating") {
+    if (isTopLevel) {
+      return (
+        <MockSiteFrame variant="page" mode="floating">
+          <ChatWidgetFloating
+            {...chatProps}
+            bubbleColor={settings.bubbleColor}
+            autoShowWelcomePopup={settings.autoShowWelcomePopup}
+            autoShowWelcomePopupMobile={settings.autoShowWelcomePopupMobile}
+            welcomePopupDelaySec={settings.welcomePopupDelaySec}
+          />
+        </MockSiteFrame>
+      );
+    }
+
     return (
       <div className="h-dvh w-full overflow-hidden bg-transparent">
         <style>{`html,body{background:transparent !important}`}</style>
