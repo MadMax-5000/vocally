@@ -12,6 +12,7 @@ import type {
 import { cn } from "@/lib/utils";
 
 import type { ChatWidgetDraft } from "./chat-widget-draft";
+import { PreviewSiteBackdrop } from "./PreviewSiteBackdrop";
 
 type PreviewViewport = "desktop" | "mobile";
 type PreviewMode = "inline" | "floating";
@@ -106,11 +107,10 @@ export function ChatWidgetPreviewPanel({
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-6 pb-6">
-        <div
-          className={cn(
-            "relative flex min-h-0 flex-1 rounded-xl bg-canvas-soft/80",
-            previewMode === "floating" ? "overflow-hidden p-0" : "items-center justify-center p-6",
-          )}
+        <PreviewSiteBackdrop
+          url={t("previewUrl")}
+          label={t("yourWebsite")}
+          mode={previewMode === "floating" ? "floating" : "inline"}
         >
           {previewMode === "floating" ? (
             <ChatWidgetFloating
@@ -134,7 +134,7 @@ export function ChatWidgetPreviewPanel({
               )}
             />
           )}
-        </div>
+        </PreviewSiteBackdrop>
       </div>
     </div>
   );

@@ -98,6 +98,8 @@
       },
       "generic": {
         "preview": "Preview",
+        "yourWebsite": "Your website",
+        "previewUrl": "yourbusiness.com",
         "connected": "Connected",
         "active": "Active",
         "disconnect": "Disconnect",
