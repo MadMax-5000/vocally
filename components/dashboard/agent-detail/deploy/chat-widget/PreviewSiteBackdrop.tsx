@@ -46,9 +46,9 @@ export function PreviewSiteBackdrop({
           aria-hidden
           className="relative flex h-8 shrink-0 items-center gap-1.5 border-b border-hairline-soft bg-canvas-soft/50 px-3"
         >
-          <span className="size-2 shrink-0 rounded-full bg-hairline-strong" />
-          <span className="size-2 shrink-0 rounded-full bg-hairline-strong" />
-          <span className="size-2 shrink-0 rounded-full bg-hairline-strong" />
+          <span className="size-2 shrink-0 rounded-full bg-[#ff5f57]" />
+          <span className="size-2 shrink-0 rounded-full bg-[#febc2e]" />
+          <span className="size-2 shrink-0 rounded-full bg-[#28c840]" />
           <div
             dir="ltr"
             className="absolute left-1/2 top-1/2 flex h-5 max-w-[62%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-surface-card px-3"

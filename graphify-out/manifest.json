@@ -5038,9 +5038,9 @@
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/chat-widget/PreviewSiteBackdrop.tsx": {
-    "mtime": 1795889653.1455064,
-    "seen": 1795889736.0412314,
-    "ast_hash": "b91f66cc6f7acf997fa697e1520360fa",
+    "mtime": 1795891644.4994178,
+    "seen": 1795891705.5831516,
+    "ast_hash": "7e8d20930560058f419ca5705c24f6f5",
     "semantic_hash": ""
   },
   "components/marketing/hero/DotMatrixHands.tsx": {
