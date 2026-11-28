@@ -61,7 +61,7 @@ export function validateEnv(): void {
     );
   }
 
-  if (process.env.VERCEL_ENV === "production") {
+  if (process.env.NODE_ENV === "production") {
     const localhostKeys = [
       "NEXT_PUBLIC_APP_URL",
       "GOOGLE_OAUTH_REDIRECT_URI",
@@ -77,7 +77,7 @@ export function validateEnv(): void {
       const details = localhostKeys.map((key) => `  • ${key}=${process.env[key]}`).join("\n");
       throw new Error(
         `Production environment points at localhost. OAuth and embeds will redirect to localhost:3000.\n${details}\n\n` +
-          `Set these to https://anselio.com (and matching callback paths) in Vercel Production, then redeploy.\n` +
+          `Set these to https://anselio.com (and matching callback paths) in production, then rebuild and redeploy.\n` +
           `NEXT_PUBLIC_* changes are inlined at build time — a redeploy is required.`,
       );
     }
@@ -92,7 +92,7 @@ export function assertPhoneDeployEnv(): void {
   const missing = PHONE_DEPLOY_VARS.filter((v) => !process.env[v.key]?.trim());
   if (missing.length === 0) {
     const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
-    if (appUrl && isLocalhostUrl(appUrl) && process.env.VERCEL_ENV === "production") {
+    if (appUrl && isLocalhostUrl(appUrl) && process.env.NODE_ENV === "production") {
       throw new Error(
         "Phone deploy is not configured:\n  • NEXT_PUBLIC_APP_URL must be https://anselio.com in production (not localhost)\n\nSee docs/phone-setup.md.",
       );
@@ -114,7 +114,7 @@ function assertAssemblyAiSecretAndAppUrl(context: string): void {
     );
   }
   const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
-  if (appUrl && isLocalhostUrl(appUrl) && process.env.VERCEL_ENV === "production") {
+  if (appUrl && isLocalhostUrl(appUrl) && process.env.NODE_ENV === "production") {
     throw new Error(
       `${context}:\n  • NEXT_PUBLIC_APP_URL must be https://anselio.com in production (not localhost)\n\nSee docs/phone-setup.md.`,
     );

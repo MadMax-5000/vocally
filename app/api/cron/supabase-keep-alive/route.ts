@@ -8,7 +8,7 @@ import { logServerError } from "@/lib/logger";
  *
  * Supabase pauses free projects after 7 days without sufficient *database*
  * activity (see https://supabase.com/docs/guides/platform/free-project-pausing).
- * Hitting this endpoint via Vercel Cron runs a real SQL query every day so the
+ * Hitting this endpoint from an external scheduler runs a real SQL query every day so the
  * project is never considered inactive. Note: merely fetching the project URL
  * or opening a connection does NOT count — an actual query must succeed.
  */

@@ -31,7 +31,7 @@ TOKEN_ENCRYPTION_KEY=...          # already required; encrypts the webhook secre
 # REPULL_WEBHOOK_SECRET=           # optional override, mainly for local dev
 ```
 
-`REPULL_API_KEY` is a live secret. Keep it in `.env.local` / Vercel environment settings and never
+`REPULL_API_KEY` is a live secret. Keep it in `.env.local` / your host's environment settings and never
 commit it. All calls go to `https://api.repull.dev` with `Authorization: Bearer <key>`.
 
 The webhook URL is derived from `NEXT_PUBLIC_APP_URL`:

@@ -252,7 +252,7 @@ These are **hard requirements** — never skip them:
 - **PII Sanitization**: strip names, phone numbers, account numbers from logs and GA events
 - **DTMF for sensitive input**: never ask for PINs or card numbers verbally — route to keypad input
 - **Encrypt at rest**: use Supabase's built-in encryption; never store raw recordings in public buckets
-- **Secrets in env vars only** — never commit API keys; use `.env.local` and Vercel env management
+- **Secrets in env vars only** — never commit API keys; use `.env.local` and your host's environment settings
 - **Row-level security (RLS)** in Supabase — every table must have RLS policies scoped to `org_id`
 - **Morocco Law 09-08 compliance** (data protection) + **GDPR-equivalent** practices
 - **PCI DSS awareness**: if card payments handled, use DTMF + a PCI-compliant telephony path

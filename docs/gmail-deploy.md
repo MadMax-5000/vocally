@@ -20,7 +20,7 @@ Per-agent Gmail OAuth for inbound AI email (Pub/Sub push) and outbound replies v
 ```bash
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
-# Optional; defaults to NEXT_PUBLIC_APP_URL or VERCEL_URL + /api/oauth/google/callback
+# Optional; defaults to NEXT_PUBLIC_APP_URL + /api/oauth/google/callback
 GOOGLE_OAUTH_REDIRECT_URI=
 GOOGLE_PUBSUB_TOPIC=projects/<project-id>/topics/gmail-agent-inbound
 # At least 16 characters; used to encrypt OAuth refresh tokens at rest
@@ -29,19 +29,13 @@ TOKEN_ENCRYPTION_KEY=
 CRON_SECRET=
 ```
 
-`NEXT_PUBLIC_APP_URL` should be your public app origin (e.g. `https://anselio.com`). Never set it to `http://localhost:3000` in Vercel Production — that value is baked into the client bundle at build time.
+`NEXT_PUBLIC_APP_URL` should be your public app origin (e.g. `https://anselio.com`). Never set it to `http://localhost:3000` in production - that value is baked into the client bundle at build time.
 
 ## Renewing mailbox watch
 
 Gmail `users.watch` expires after ~7 days. A daily cron hits `/api/cron/gmail-renew-watch` with header `Authorization: Bearer <CRON_SECRET>`.
 
-On Vercel, add to `vercel.json`:
-
-```json
-{
-  "crons": [{ "path": "/api/cron/gmail-renew-watch", "schedule": "0 6 * * *" }]
-}
-```
+Schedule it with any external scheduler (system crontab, cron-job.org, a managed cron service). See [cron.md](./cron.md) for all cron endpoints and their schedules.
 
 ## Production OAuth verification
 

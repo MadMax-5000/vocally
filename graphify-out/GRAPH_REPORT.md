@@ -1,44 +1,44 @@
 # Graph Report - Vocally  (2026-11-28)
 
 ## Corpus Check
-- 747 files · ~334,983 words
+- 746 files · ~335,092 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 33 file(s) not represented in the graph (top: .woff2 8, .ttf 7, (none) 3)
 
 ## Summary
-- 4246 nodes · 13462 edges · 174 communities (154 shown, 20 thin omitted)
+- 4241 nodes · 13457 edges · 187 communities (161 shown, 26 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 60 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bc1d4f77`
+- Built from commit: `c3c88b39`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - logServerWarning
-- next-intl
+- AppIcon
 - cn
-- getOrgPrismaId
-- Button
+- useRouter
+- LiveMonitorClient.tsx
 - ChatWidget.tsx
 - phone-connection.ts
-- ChatWidgetSettingRow
+- pricing/page.tsx
 - DeployChatWidgetManage.tsx
-- AgentDetailAgentTab.tsx
-- email-inbound-addresses.ts
-- vitest
+- WidgetEmbedSnippetSection.tsx
+- cn
+- registry.ts
 - ConversationDetailSheet.tsx
 - model-registry.ts
 - create-reservation-request.ts
 - assemblyai/client.ts
-- AgentDetailAgentTab.tsx
+- next-intl
 - brand.ts
 - getOrgPrismaId
-- server/index.ts
+- logServerError
 - sync-agent.ts
 - calendar/connect.ts
-- agents.ts
+- ResolutionChart.tsx
 - dependencies
 - DeployHelpPageManage.tsx
 - web-chat-config.ts
@@ -46,8 +46,8 @@
 - collect-leads-action.ts
 - actions/knowledge.ts
 - ai-facts.ts
-- agent-detail-types.ts
-- CollectLeadsActionSheet.tsx
+- CustomButtonsEditor.tsx
+- Input
 - repull/connect.ts
 - DotMatrixHands
 - ChatWidget
@@ -57,20 +57,20 @@
 - AgentDetailTabs.tsx
 - AnselioLogo.tsx
 - shopify.ts
-- inbound.test.ts
-- package.json
+- repull/inbound.ts
+- dependencies
 - run-question.ts
-- process-message.ts
-- tts.ts
 - calendar/service.ts
 - useChat.ts
-- useRouter
-- AgentDetailTabs.tsx
+- calendar/service.ts
+- useChat.ts
+- AgentStackedCard.tsx
+- llm.ts
 - updateAgentDeployment
 - loadDeployAgent
-- chat/transcribe/route.ts
-- collect-leads-action.ts
-- DeployChatWidgetManage.tsx
+- web-chat-access.ts
+- vitest
+- plan-features.ts
 - pbxme/client.ts
 - hostaway/client.ts
 - DeployEmailManage.tsx
@@ -82,7 +82,7 @@
 - repull/client.ts
 - AgentDetailAgentTab.tsx
 - repull.ts
-- AppIcon
+- react
 - ThreeWaysSection.tsx
 - vapi-sip.ts
 - twilio/client.ts
@@ -90,13 +90,13 @@
 - sms-connection.ts
 - components.json
 - parseWebChatConfig
-- assemblyai/tools.ts
+- process-message.ts
 - NewAgentWizard.tsx
 - MockCard
-- repull/inbound.ts
+- repull/context.ts
 - list-org-leads.ts
-- logServerError
-- migrate-suggested-messages.ts
+- push/route.ts
+- oauth-state.ts
 - ChatWidgetFloating.tsx
 - gmail-connection.ts
 - retention.ts
@@ -106,25 +106,25 @@
 - book-appointment-action.ts
 - sessions.ts
 - SuccessRateChart.tsx
-- save-lead.ts
+- custom-form-action.ts
 - zernio/client.ts
 - run-question.ts
 - compilerOptions
 - shopify/callback/route.ts
 - DeployMessengerManage.tsx
 - deploy-catalog.ts
-- chunkText
+- package.json
 - with
 - whatsapp/service.ts
 - AgentVariablesSheet.tsx
 - AgentDetailAnalyticsTab.tsx
-- stt.ts
-- processMessage
+- AgentDetailTabs.tsx
+- save-lead.ts
 - webhook-payload.ts
 - DeployWhatsAppManage.tsx
-- InstagramConfigTabs.tsx
+- DeployInstagramManage.tsx
 - zernio/inbound.ts
-- summarize-session.ts
+- KnowledgeBaseClient.tsx
 - storage.ts
 - AgentDetailSecurityTab
 - llm.ts
@@ -132,21 +132,21 @@
 - verify-ai-visibility.mjs
 - AgentDetailAnalyticsTab.tsx
 - signature.ts
-- useRouter
+- CustomFormActionSheet.tsx
 - middleware.ts
 - channels.ts
 - api-config.ts
 - prisma.ts
-- denyIfOriginNotAllowed
-- ChatTimeSlotPicker.tsx
-- phone-connection.ts
+- InboxClient.tsx
+- brand.ts
+- actions/knowledge.ts
 - mcp.json
 - zernio/inbound.ts
 - HostawayDeployPage.tsx
-- repull/client.ts
+- webhook-config.ts
 - agent-tests.ts
 - ChatVisual.tsx
-- HelpPageShell.tsx
+- shopify/callback/route.ts
 - audit-dashboard-i18n.mjs
 - voice-catalog.ts
 - [[...sign-in]]/page.tsx
@@ -156,13 +156,13 @@
 - next.config.mjs
 - seed-product-assistant.ts
 - DeployEmailManage.tsx
-- zod
+- DeployEmailManage.tsx
 - InstagramConfigTabs.tsx
-- AgentLifecycle.tsx
-- DocActionsSelect
+- health-check.ts
+- chart.tsx
 - stats-bold.tsx
-- @radix-ui/react-dialog
-- pipeline.ts
+- HelpPageShell.tsx
+- HeroVoiceSpheres.tsx
 - oauth-state.ts
 - stats-bold.tsx
 - @radix-ui/react-popover
@@ -172,12 +172,25 @@
 - @hugeicons/react
 - tailwindcss
 - remark-gfm
+- PhoneDiagnosticsCard.tsx
 - @hugeicons/react
-- cmdk
-- geist
-- DeployApiManage
+- AgentDetailKnowledgeTab.tsx
+- loading-state.tsx
+- middleware.ts
+- AgentTestsPanel.tsx
 - pipeline.ts
-- remark-gfm
+- assemblyai/tools.ts
+- PhoneCallPreviewPanel.tsx
+- StartStep.tsx
+- widget-session-access.ts
+- webhooks/route.ts
+- ChatWidgetSuggestedMessages
+- detect-currency.ts
+- @hugeicons/core-free-icons
+- mammoth
+- @radix-ui/react-dropdown-menu
+- react-markdown
+- svix
 - unpdf
 
 ## God Nodes (most connected - your core abstractions)
@@ -193,133 +206,133 @@
 10. `prisma` - 95 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `onSubmit()` --calls--> `uploadKnowledgeFiles()`  [EXTRACTED]
+  components/dashboard/agent-detail/AgentDetailKnowledgeTab.tsx → lib/actions/knowledge.ts
+- `onSubmit()` --calls--> `createKnowledgeText()`  [EXTRACTED]
+  components/dashboard/agent-detail/AgentDetailKnowledgeTab.tsx → lib/actions/knowledge.ts
+- `onSubmit()` --calls--> `uploadKnowledgeFiles()`  [EXTRACTED]
+  components/dashboard/knowledge/KnowledgeBaseClient.tsx → lib/actions/knowledge.ts
+- `onSubmit()` --calls--> `createKnowledgeText()`  [EXTRACTED]
+  components/dashboard/knowledge/KnowledgeBaseClient.tsx → lib/actions/knowledge.ts
 - `OnboardingPage()` --calls--> `AnselioLogo()`  [EXTRACTED]
   app/[locale]/onboarding/page.tsx → components/brand/AnselioLogo.tsx
-- `handleApiToggle()` --calls--> `updateAgentDeployment()`  [EXTRACTED]
-  components/dashboard/agent-detail/deploy/DeployApiManage.tsx → lib/actions/agents.ts
-- `CardDescription` --calls--> `cn()`  [EXTRACTED]
-  components/ui/card.tsx → lib/utils.ts
-- `CardFooter` --calls--> `cn()`  [EXTRACTED]
-  components/ui/card.tsx → lib/utils.ts
-- `CardTitle` --calls--> `cn()`  [EXTRACTED]
-  components/ui/card.tsx → lib/utils.ts
 
 ## Import Cycles
 - 2-file cycle: `lib/deploy/suggested-messages-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts`
 - 2-file cycle: `lib/deploy/custom-form-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/custom-form-action.ts`
-- 2-file cycle: `lib/deploy/custom-button-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/custom-button-action.ts`
 - 2-file cycle: `lib/deploy/escalation-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/escalation-action.ts`
-- 3-file cycle: `lib/deploy/book-appointment-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/book-appointment-action.ts`
-- 3-file cycle: `lib/deploy/collect-leads-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/collect-leads-action.ts`
-- 3-file cycle: `lib/deploy/custom-button-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/custom-button-action.ts`
+- 2-file cycle: `lib/deploy/custom-button-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/custom-button-action.ts`
 - 3-file cycle: `lib/deploy/custom-form-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/custom-form-action.ts`
 - 3-file cycle: `lib/deploy/escalation-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/escalation-action.ts`
+- 3-file cycle: `lib/deploy/collect-leads-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/collect-leads-action.ts`
+- 3-file cycle: `lib/deploy/custom-button-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/custom-button-action.ts`
+- 3-file cycle: `lib/deploy/book-appointment-action.ts -> lib/deploy/web-chat-config.ts -> lib/deploy/suggested-messages-action.ts -> lib/deploy/book-appointment-action.ts`
 
-## Communities (174 total, 20 thin omitted)
+## Communities (187 total, 26 thin omitted)
 
 ### Community 0 - "logServerWarning"
-Cohesion: 0.12
-Nodes (33): register(), importByocNumberToVapi(), removeByocNumberFromVapi(), ASSEMBLYAI_BYOC_VARS, ASSEMBLYAI_PHONE_VARS, assertAssemblyAiByocEnv(), assertAssemblyAiPhoneEnv(), assertAssemblyAiSecretAndAppUrl() (+25 more)
+Cohesion: 0.13
+Nodes (29): register(), ASSEMBLYAI_BYOC_VARS, ASSEMBLYAI_PHONE_VARS, assertAssemblyAiByocEnv(), assertAssemblyAiPhoneEnv(), assertAssemblyAiSecretAndAppUrl(), assertPhoneDeployEnv(), CRITICAL_VARS (+21 more)
 
-### Community 1 - "next-intl"
-Cohesion: 0.06
-Nodes (57): AgentDetailError(), AgentNotFound(), AgentDetailSecurityTab(), handleHostnamesBlur(), handleRateLimitBlur(), handleRetention(), handleRotateToken(), handleVisibility() (+49 more)
+### Community 1 - "AppIcon"
+Cohesion: 0.10
+Nodes (28): ApiConfigTabId, ApiConfigTabs(), ApiConfigTabsProps, ApiExamplesTab(), ApiManageHeader(), ApiManageHeaderProps, ChatWidgetManageHeader(), ChatWidgetManageHeaderProps (+20 more)
 
 ### Community 2 - "cn"
-Cohesion: 0.07
-Nodes (65): Bubble(), InstagramDmPreviewPanel(), InstagramDmPreviewPanelProps, PreviewViewport, AppSidebar(), operationsItems, SidebarBrand(), SidebarIcon (+57 more)
+Cohesion: 0.08
+Nodes (48): AppSidebar(), operationsItems, SidebarBrand(), SidebarIcon, SidebarNavIcon(), workspaceItems, DashboardRouteLayout(), FULLSCREEN_DASHBOARD_PATHS (+40 more)
 
-### Community 3 - "getOrgPrismaId"
-Cohesion: 0.12
-Nodes (30): buildBookAppointmentActionDraft(), draftsEqual(), validateBookAppointmentDraft(), BookAppointmentActionSheet(), handleCalendarIdChange(), handleDisconnect(), handleSave(), BookAppointmentActionSheetProps (+22 more)
+### Community 3 - "useRouter"
+Cohesion: 0.08
+Nodes (55): isActionImplemented(), ActionSheetEmpty(), ActionSheetEnableRow(), ActionSheetField(), ActionSheetSection(), ActionSheetShell(), ActionSheetToggleRow(), buildBookAppointmentActionDraft() (+47 more)
 
-### Community 4 - "Button"
-Cohesion: 0.04
-Nodes (82): CompleteStep(), KnowledgePage(), ReservationsPage(), AddDocumentMenuContent(), AgentDetailKnowledgeTab(), attachIds(), onSelectOrgDoc(), AttachedDocRow (+74 more)
+### Community 4 - "LiveMonitorClient.tsx"
+Cohesion: 0.11
+Nodes (33): LiveMonitorPage(), ReservationsPage(), KnowledgeBaseClient(), LeadsClient(), CHANNEL_META, ChannelBadge(), formatDuration(), formatTime() (+25 more)
 
 ### Community 5 - "ChatWidget.tsx"
 Cohesion: 0.07
-Nodes (40): ChatCustomButtonsRow(), ChatCustomButtonsRowProps, ChatComposerVoiceSlot, ChatMessageComposer(), ChatMessageComposerProps, formatDuration(), ChatSuggestionPills(), ChatSuggestionPillsLayout (+32 more)
+Nodes (48): ChatCustomButtonsRow(), ChatCustomButtonsRowProps, ChatFloating(), ChatFloatingProps, formatDuration(), buildComponents(), ChatMarkdown(), ChatMarkdownProps (+40 more)
 
 ### Community 6 - "phone-connection.ts"
-Cohesion: 0.10
-Nodes (37): PhoneDiagnosticsCard(), PhoneDiagnosticsCardProps, STATUS_ROW, CARRIER_USSD, LastMode, PhoneNumbersTab(), PhoneNumbersTabProps, connectCarrierByoc() (+29 more)
+Cohesion: 0.14
+Nodes (29): CARRIER_USSD, LastMode, PhoneNumbersTab(), PhoneNumbersTabProps, connectCarrierByoc(), disconnectPhoneNumber(), disconnectPhoneNumberV2(), ensureVapiSipUri() (+21 more)
 
-### Community 7 - "ChatWidgetSettingRow"
-Cohesion: 0.07
-Nodes (53): buildCtaLabels(), PAID_CARD_PLANS, PricingPage(), buttonClassName(), PlanCtaButton(), PlanCtaButtonProps, PlanCtaInlineButton(), PAID_PLANS (+45 more)
+### Community 7 - "pricing/page.tsx"
+Cohesion: 0.13
+Nodes (24): buildCtaLabels(), PAID_CARD_PLANS, PricingPage(), buttonClassName(), PlanCtaButton(), PlanCtaButtonProps, PlanCtaInlineButton(), BillingView() (+16 more)
 
 ### Community 8 - "DeployChatWidgetManage.tsx"
-Cohesion: 0.13
-Nodes (21): DeployChatWidgetPage(), buildChatWidgetDraft(), ChatWidgetDraft, draftsEqual(), draftToSavePayload(), ChatWidgetConfigTabId, ChatWidgetConfigTabs(), ChatWidgetConfigTabsProps (+13 more)
+Cohesion: 0.09
+Nodes (31): DeployWordPressPage(), buildChatWidgetDraft(), ChatWidgetDraft, draftsEqual(), draftToSavePayload(), ChatWidgetConfigTabId, ChatWidgetConfigTabs(), ChatWidgetConfigTabsProps (+23 more)
 
-### Community 9 - "AgentDetailAgentTab.tsx"
-Cohesion: 0.07
-Nodes (27): ApiConfigTabs(), ApiConfigTabsProps, ApiExamplesTab(), ApiExamplesTabProps, LANGUAGES, ApiSetupTab(), ApiSetupTabProps, StatusPill() (+19 more)
+### Community 9 - "WidgetEmbedSnippetSection.tsx"
+Cohesion: 0.15
+Nodes (15): HelpPageEmbedSection(), WidgetEmbedFromAgentProps, WidgetEmbedSnippetSection(), WidgetEmbedSnippetSectionProps, WordPressEmbedTab(), WordPressEmbedTabProps, buildHelpEmbedUrl(), buildHelpPageUrl() (+7 more)
 
-### Community 10 - "email-inbound-addresses.ts"
-Cohesion: 0.22
-Nodes (10): assertAgentBelongsToOrg(), createOrgEmailAddress(), createSchema, deleteOrgEmailAddress(), EmailInboundAgentOption, emailSchema, getEmailInboundSettings(), OrgEmailRow (+2 more)
+### Community 10 - "cn"
+Cohesion: 0.06
+Nodes (39): ChatWidgetLauncherPreview(), ChatWidgetLauncherPreviewProps, PreviewSiteBackdrop(), ChecklistItem(), WhatsAppTestTabProps, UserAvatarMenu(), FaqItem, FaqList() (+31 more)
 
-### Community 11 - "vitest"
-Cohesion: 0.07
-Nodes (48): AgentPersonalityInput, buildAgentPersonalityPromptSection(), TONE_LABELS, TYPE_LABELS, BuildBookAppointmentPromptOptions, buildBookAppointmentPromptSection(), ChatBotPromptInput, chatBotSystemPromptV1() (+40 more)
+### Community 11 - "registry.ts"
+Cohesion: 0.09
+Nodes (32): baseInput, ALL_TOOL_DEFINITIONS, BOOK_APPOINTMENT, CHECK_ORDER_STATUS, CREATE_RESERVATION_REQUEST, CREATE_TICKET, LIST_AVAILABLE_SLOTS, LOOKUP_ACCOUNT (+24 more)
 
 ### Community 12 - "ConversationDetailSheet.tsx"
 Cohesion: 0.12
 Nodes (24): AVATAR_PALETTE, CHANNEL_META, ChannelIcon(), ChatMessagesView(), ConversationDetailSheet(), handleClaim(), handleSaveSummary(), handleSend() (+16 more)
 
 ### Community 13 - "model-registry.ts"
-Cohesion: 0.15
-Nodes (20): saveLlm(), updateAgentLlmSettings(), DEFAULT_LLM_MODEL, isKnownLlmModelId(), isModelAllowedForPlan(), LEGACY_LLM_MODEL_ALIASES, LLM_MODELS, LLM_PRICE_CEILING_USD_PER_MILLION (+12 more)
+Cohesion: 0.14
+Nodes (21): saveLlm(), updateAgentLlmSettings(), DEFAULT_LLM_MODEL, isKnownLlmModelId(), isModelAllowedForPlan(), LEGACY_LLM_MODEL_ALIASES, LLM_MODELS, LLM_PRICE_CEILING_USD_PER_MILLION (+13 more)
 
 ### Community 14 - "create-reservation-request.ts"
 Cohesion: 0.10
 Nodes (27): createWithUniqueReference(), handleCreateReservationRequest(), stringArg(), CLINIC, GENERIC, HOTEL, PRESETS, REAL_ESTATE (+19 more)
 
 ### Community 15 - "assemblyai/client.ts"
-Cohesion: 0.14
-Nodes (28): AssemblyAiAgentPayload, AssemblyAiAgentRecord, AssemblyAiSessionArtifact, AssemblyAiSessionRecord, AssemblyAiWebhookSubscription, authHeaders(), bindPhoneNumberAgent(), createAgent() (+20 more)
+Cohesion: 0.11
+Nodes (33): extractBearer(), GET(), handleToolRequest(), POST(), timingSafeEqualString(), AssemblyAiAgentPayload, AssemblyAiAgentRecord, AssemblyAiSessionArtifact (+25 more)
 
-### Community 16 - "AgentDetailAgentTab.tsx"
-Cohesion: 0.07
-Nodes (49): AboutPage(), AUDIENCE_ITEMS, CAPABILITY_ITEMS, COMPLIANCE_ITEMS, generateMetadata(), STEP_ITEMS, ComparePage(), CRITERIA (+41 more)
+### Community 16 - "next-intl"
+Cohesion: 0.05
+Nodes (63): AboutPage(), AUDIENCE_ITEMS, CAPABILITY_ITEMS, COMPLIANCE_ITEMS, STEP_ITEMS, ComparePage(), CRITERIA, FIT_ITEMS (+55 more)
 
 ### Community 17 - "brand.ts"
-Cohesion: 0.06
-Nodes (40): NewAgentPage(), ensureOrgDocsLoaded(), agentVariableUpsertSchema, agentVoiceSchema, AttachedAgentKnowledgeRow, collectLeadsFieldsSchema, CreateAgentFromOnboardingInput, createAgentFromOnboardingSchema (+32 more)
+Cohesion: 0.05
+Nodes (40): agentDetailInclude, AgentAppointmentListItem, AgentLeadListItem, agentVariableUpsertSchema, agentVoiceSchema, AttachedAgentKnowledgeRow, collectLeadsFieldsSchema, CreateAgentFromOnboardingInput (+32 more)
 
 ### Community 18 - "getOrgPrismaId"
-Cohesion: 0.18
-Nodes (17): actionsRedirect(), GET(), actionsRedirect(), GET(), GET(), GET(), GET(), absoluteUrl() (+9 more)
+Cohesion: 0.13
+Nodes (29): actionsRedirect(), GET(), GET(), actionsRedirect(), GET(), GET(), GET(), GET() (+21 more)
 
-### Community 19 - "server/index.ts"
-Cohesion: 0.25
-Nodes (5): dotenv@^17.4.2, dotenv, app, handle, PORT
+### Community 19 - "logServerError"
+Cohesion: 0.12
+Nodes (20): GET(), GET(), GET(), handleCalendarIdChange(), handleDisconnect(), AgentCalendarConnectionView, disconnectCalendar(), getAgentCalendarConnection() (+12 more)
 
 ### Community 20 - "sync-agent.ts"
-Cohesion: 0.11
-Nodes (29): prependRecordingConsent(), recordingConsentLine(), AgentGuardrailSettings, buildGuardrailPromptSection(), buildDateTimeContextSection(), resolvePromptTimeZone(), getToolDefinitionsForAgent(), listKnowledgeKeyterms() (+21 more)
+Cohesion: 0.12
+Nodes (27): prependRecordingConsent(), recordingConsentLine(), AgentGuardrailSettings, buildGuardrailPromptSection(), getToolDefinitionsForAgent(), isAssemblyAiConfigured(), listKnowledgeKeyterms(), buildAssemblyAiAgentPayload() (+19 more)
 
 ### Community 21 - "calendar/connect.ts"
-Cohesion: 0.11
-Nodes (34): GET(), calendlyFetch(), getCalendlyUserMe(), getValidCalendlyAccessToken(), buildCalendlyAuthUrl(), CalendlyTokenResponse, decryptCalendlyToken(), encryptCalendlyToken() (+26 more)
+Cohesion: 0.14
+Nodes (28): buildCalendlyAuthUrl(), CalendlyTokenResponse, exchangeCalendlyCode(), getCalendlyOAuthRedirectUri(), getClientId(), getClientSecret(), postToken(), refreshCalendlyAccessToken() (+20 more)
 
-### Community 22 - "agents.ts"
-Cohesion: 0.10
-Nodes (26): DashboardLayout(), metadata, HomePage(), DeferredProductAssistantWidget(), ProductAssistantWidget, FinalCtaSection(), conversations, InboxPreview() (+18 more)
+### Community 22 - "ResolutionChart.tsx"
+Cohesion: 0.24
+Nodes (10): monthLabel(), Props, ResolutionChart(), Sample, SERIES, smoothPath(), TICKS, useReducedMotion() (+2 more)
 
 ### Community 23 - "dependencies"
 Cohesion: 0.12
 Nodes (23): "WhatsappPhoneNumber", WhatsappPhoneNumber_orgId_idx, WhatsappPhoneNumber_twilioNumber_idx, WhatsappPhoneNumber_twilioNumber_key, "AgentLead", AgentLead_agentId_createdAt_idx, AgentLead_agentId_sessionId_key, AgentLead_orgId_idx (+15 more)
 
 ### Community 24 - "DeployHelpPageManage.tsx"
-Cohesion: 0.09
-Nodes (28): DeployHelpPagePage(), HelpPageFrameProps, HelpPagePreviewFrame(), HelpPageShell(), HelpPageShellProps, LogoMark(), NavLinkItem(), DeployHelpPageManage() (+20 more)
+Cohesion: 0.24
+Nodes (14): HelpPagePreviewFrame(), DeployHelpPageManage(), Props, buildHelpPageDraft(), draftsEqual(), draftToSavePayload(), HelpPageDraft, HelpPageConfigTabId (+6 more)
 
 ### Community 25 - "web-chat-config.ts"
-Cohesion: 0.17
-Nodes (21): metadata, parseWidgetLayout(), WidgetPage(), WidgetPageClient(), WidgetPageClientProps, loadPublicWidgetPageData(), PublicWidgetPageData, getWebChatWidgetConfig() (+13 more)
+Cohesion: 0.11
+Nodes (30): metadata, parseWidgetLayout(), WidgetPage(), WidgetPageClient(), WidgetPageClientProps, ChatSuggestionPillsLayout, ChatSuggestionPillsProps, CollectLeadsActionConfig (+22 more)
 
 ### Community 27 - "collect-leads-action.ts"
 Cohesion: 0.08
@@ -330,28 +343,28 @@ Cohesion: 0.11
 Nodes (29): applyTokenSet(), canRefresh(), exchangeAuthorizationCode(), forceRefreshShopifyAccessToken(), getShopifyAccessToken(), isAccessTokenFresh(), postTokenRequest(), refreshShopifyAccessToken() (+21 more)
 
 ### Community 29 - "ai-facts.ts"
-Cohesion: 0.08
-Nodes (38): GET(), revalidate, GET(), revalidate, defaultLocale, Locale, locales, routing (+30 more)
-
-### Community 30 - "agent-detail-types.ts"
-Cohesion: 0.14
-Nodes (22): ActionSheetEmpty(), ActionSheetShell(), buildCustomButtonActionDraft(), buttonsEqual(), CustomButtonActionDraft, draftsEqual(), validateCustomButtonDraft(), CustomButtonActionSheet() (+14 more)
-
-### Community 31 - "CollectLeadsActionSheet.tsx"
 Cohesion: 0.11
-Nodes (36): ChatInlineForm(), handleSubmit(), validate(), ChatInlineFormProps, buildEscalationsActionDraft(), draftsEqual(), EscalationsActionDraft, TRIGGER_FIELD_MAP (+28 more)
+Nodes (27): GET(), revalidate, GET(), revalidate, LocaleLayout(), Locale, locales, ANSELIO_FACT_SHEET (+19 more)
+
+### Community 30 - "CustomButtonsEditor.tsx"
+Cohesion: 0.15
+Nodes (16): actionSheetInputClass, buildCustomButtonActionDraft(), buttonsEqual(), CustomButtonActionDraft, draftsEqual(), validateCustomButtonDraft(), CustomButtonActionSheet(), handleSave() (+8 more)
+
+### Community 31 - "Input"
+Cohesion: 0.07
+Nodes (48): ChatInlineForm(), handleSubmit(), validate(), ChatInlineFormProps, emptyFormField(), newFieldId(), CustomFormFieldsEditor(), addField() (+40 more)
 
 ### Community 32 - "repull/connect.ts"
-Cohesion: 0.14
-Nodes (22): dynamic, POST(), runtime, listRepullConnections(), normalizeRepullProvider(), AccountInput, completeRepullConnectSession(), handleRepullAccountDisconnectedEvent() (+14 more)
+Cohesion: 0.11
+Nodes (28): deployPath(), dynamic, GET(), redirectToDeploy(), runtime, dynamic, POST(), runtime (+20 more)
 
 ### Community 33 - "DotMatrixHands"
 Cohesion: 0.18
 Nodes (14): DotMatrixHands(), drawHand(), frame(), onVisibility(), paint(), play(), resize(), stop() (+6 more)
 
 ### Community 34 - "ChatWidget"
-Cohesion: 0.17
-Nodes (14): buildComponents(), ChatMarkdown(), ChatMarkdownProps, ChatMarkdownVariant, linkProps(), rootClassForVariant(), ChatWidgetFloating(), ChatWidgetFloatingProps (+6 more)
+Cohesion: 0.28
+Nodes (8): ChatWidgetFloating(), ChatWidgetFloatingProps, ChatWidgetLauncherSize, ChatWidgetProps, DockStage, getStoredPopupDismissed(), LAUNCHER_MAX_WIDTH, setStoredPopupDismissed()
 
 ### Community 35 - "shopify/tools.ts"
 Cohesion: 0.11
@@ -359,15 +372,15 @@ Nodes (28): fetchProductByHandle(), listCustomerOrders(), OrdersQueryResult, Pro
 
 ### Community 36 - "KnowledgeBaseClient.tsx"
 Cohesion: 0.09
-Nodes (25): fontVariables, geist, instrumentSerif, inter, metadata, RootLayout(), metadata, metadata (+17 more)
+Nodes (26): fontVariables, geist, instrumentSerif, inter, metadata, RootLayout(), metadata, metadata (+18 more)
 
 ### Community 37 - "alerts/index.ts"
-Cohesion: 0.13
-Nodes (23): AlertLanguage, buildDashboardConversationLink(), buildWhatsAppChatLink(), normalizeWhatsAppNumber(), parseLanguage(), resolveAlertSettings(), ResolvedAlertSettings, alertCopy() (+15 more)
+Cohesion: 0.11
+Nodes (25): AlertLanguage, buildDashboardConversationLink(), buildWhatsAppChatLink(), normalizeWhatsAppNumber(), parseLanguage(), resolveAlertSettings(), ResolvedAlertSettings, alertCopy() (+17 more)
 
 ### Community 38 - "AgentDetailTabs.tsx"
-Cohesion: 0.16
-Nodes (25): GET(), parseLabelIds(), getGmailClientByEmail(), getGmailClientForAgent(), getGmailConnectionForAgent(), connectGmailForAgent(), disconnectGmailForAgent(), getDefaultLabelIds() (+17 more)
+Cohesion: 0.17
+Nodes (24): parseLabelIds(), getGmailClientByEmail(), getGmailClientForAgent(), getGmailConnectionForAgent(), connectGmailForAgent(), disconnectGmailForAgent(), getDefaultLabelIds(), DEFAULT_WATCH_LABEL_IDS (+16 more)
 
 ### Community 39 - "AnselioLogo.tsx"
 Cohesion: 0.36
@@ -377,117 +390,117 @@ Nodes (5): SignInPage(), SignUpPage(), AuthPageShell(), AuthPageShellProps, auth
 Cohesion: 0.14
 Nodes (30): DeployShopifyPage(), DeployShopifyManage(), handleConnect(), handleDisconnect(), handleRefreshPolicies(), handleToggle(), connectSchema, disconnectShopify() (+22 more)
 
-### Community 41 - "inbound.test.ts"
-Cohesion: 0.15
-Nodes (12): companySizeSchema, POST(), salesContactSchema, getResendClient(), sendEmail(), resetRepullSendRateLimitForTests(), sendsByAccount, tryConsumeRepullSendSlot() (+4 more)
+### Community 41 - "repull/inbound.ts"
+Cohesion: 0.14
+Nodes (24): getApiKey(), getRepullConversation(), getRepullProperty(), getRepullReservation(), listRepullConversationMessages(), repullRequest(), sendRepullConversationMessage(), handleRepullInbound() (+16 more)
 
-### Community 42 - "package.json"
-Cohesion: 0.04
-Nodes (73): dependencies, @clerk/localizations@^4.12.0, @clerk/nextjs@^6.33.0, cmdk@^1.1.1, date-fns@^4.1.0, @deepgram/sdk@^5.2.0, framer-motion@^12.38.0, geist@^1.7.2 (+65 more)
+### Community 42 - "dependencies"
+Cohesion: 0.05
+Nodes (37): dependencies, class-variance-authority@^0.7.1, @clerk/nextjs@^6.33.0, cmdk@^1.1.1, date-fns@^4.1.0, framer-motion@^12.38.0, geist@^1.7.2, googleapis@^172.0.0 (+29 more)
 
 ### Community 43 - "run-question.ts"
 Cohesion: 0.22
 Nodes (14): loadKnowledgeContext(), RunAgentTestQuestionResult, embed(), EMBEDDING_DIMENSIONS, EmbeddingResult, generateEmbedding(), getApiKey(), retrieveKnowledgeContext() (+6 more)
 
-### Community 44 - "process-message.ts"
-Cohesion: 0.12
-Nodes (25): buildTranscript(), generateDynamicSuggestedMessages(), GenerateSuggestedMessagesInput, normalizeSuggestions(), parseSuggestionsFromContent(), suggestionsResponseSchema, buildChatBody(), callLLM() (+17 more)
+### Community 44 - "calendar/service.ts"
+Cohesion: 0.10
+Nodes (31): baseAction, mockAgentFindFirst, mockBookExternalSlot, mockCreate, CalendlyAvailableTime, CalendlyAvailableTimesResponse, CalendlyEventType, CalendlyEventTypesResponse (+23 more)
 
-### Community 45 - "tts.ts"
-Cohesion: 0.09
-Nodes (31): ChatFloating(), ChatFloatingProps, formatDuration(), AudioPlayerState, useAudioPlayer(), AudioRecorderState, getSupportedMimeType(), useAudioRecorder() (+23 more)
+### Community 45 - "useChat.ts"
+Cohesion: 0.08
+Nodes (27): ChatTimeSlotPicker(), ChatTimeSlotPickerProps, formatDayLabel(), formatTimeLabel(), formatWeekday(), utcDate(), blobToBase64(), ChatDeployment (+19 more)
 
 ### Community 46 - "calendar/service.ts"
-Cohesion: 0.07
-Nodes (68): handleBookAppointment(), handleListAvailableSlots(), parseYmd(), bookingPickerStore, handleShowBookingPicker(), baseAction, mockAgentFindFirst, mockBookExternalSlot (+60 more)
+Cohesion: 0.10
+Nodes (45): buildDateTimeContextSection(), resolvePromptTimeZone(), handleBookAppointment(), handleListAvailableSlots(), parseYmd(), handleShowBookingPicker(), bookSlotFromPicker(), BookSlotFromPickerInput (+37 more)
 
 ### Community 47 - "useChat.ts"
-Cohesion: 0.19
-Nodes (15): POST(), requestSchema, getApiKey(), resolveAgentVoice(), splitText(), synthesizeSpeech(), synthesizeSpeechLong(), DEFAULT_VOICE_CONFIG (+7 more)
+Cohesion: 0.12
+Nodes (25): POST(), requestSchema, POST(), requestSchema, POST(), requestSchema, getApiKey(), normalizeFormat() (+17 more)
 
-### Community 48 - "useRouter"
-Cohesion: 0.09
-Nodes (31): AgentMoreActionsMenu(), AgentMoreActionsMenuProps, copyShareableLink(), copyToClipboard(), AgentActionsMenu(), AgentActionsMenuProps, AgentAvatarWithStatus(), AgentCardData (+23 more)
+### Community 48 - "AgentStackedCard.tsx"
+Cohesion: 0.14
+Nodes (19): AgentsPage(), AgentMoreActionsMenu(), AgentMoreActionsMenuProps, copyShareableLink(), copyToClipboard(), AgentEmptyState(), AgentActionsMenu(), AgentActionsMenuProps (+11 more)
 
-### Community 49 - "AgentDetailTabs.tsx"
-Cohesion: 0.07
-Nodes (45): AgentDetailPage(), AgentDetailTabId, AgentDetailPreviewTab(), Props, AgentDetailShell(), AgentDetailShellProps, isValidTab(), replaceTabInUrl() (+37 more)
+### Community 49 - "llm.ts"
+Cohesion: 0.05
+Nodes (53): AgentTestsPanel(), rowFromPersisted(), statusFromRun(), addAgentTestQuestion(), AgentTestQuestionRow, deleteAgentTestQuestion(), listAgentTestQuestions(), promptSchema (+45 more)
 
 ### Community 50 - "updateAgentDeployment"
-Cohesion: 0.15
-Nodes (23): GET(), NO_STORE_HEADERS, runtime, CustomerRef, customerRefs(), POST(), redactCustomer(), runtime (+15 more)
+Cohesion: 0.21
+Nodes (17): GET(), NO_STORE_HEADERS, runtime, getAgentChannel(), fetchCustomerEmail(), markShopifyWidgetSeen(), contextSecret(), hmacBase64() (+9 more)
 
 ### Community 51 - "loadDeployAgent"
-Cohesion: 0.18
-Nodes (12): DeployApiPage(), DeployInstagramPage(), DeployMessengerPage(), DashboardPage(), redirect, ensureAgentApiToken(), getAIAgentById(), loadDeployAgent() (+4 more)
+Cohesion: 0.11
+Nodes (21): DeployApiPage(), DeployChatWidgetPage(), DeployHelpPagePage(), DeployInstagramPage(), DeployMessengerPage(), AgentDetailPage(), DashboardPage(), DeployApiManage() (+13 more)
 
-### Community 52 - "chat/transcribe/route.ts"
-Cohesion: 0.24
-Nodes (13): POST(), transcribeRequestSchema, ConversationRetentionDays, MAX_CHAT_RATE_LIMIT_PER_MINUTE, MIN_CHAT_RATE_LIMIT_PER_MINUTE, ORIGIN_NOT_ALLOWED_ERROR, RATE_LIMIT_EXCEEDED_ERROR, isWidgetTokenRequired() (+5 more)
-
-### Community 53 - "collect-leads-action.ts"
-Cohesion: 0.14
-Nodes (23): buildCollectLeadsActionDraft(), CollectLeadsActionDraft, draftsEqual(), CollectLeadsActionSheet(), handleSave(), CollectLeadsActionSheetProps, formatLeadLabel(), formatRelativeTime() (+15 more)
-
-### Community 54 - "DeployChatWidgetManage.tsx"
+### Community 52 - "web-chat-access.ts"
 Cohesion: 0.10
-Nodes (28): DeployWordPressPage(), DeployWordPressManage(), handleWordPressToggle(), Props, HelpPageEmbedSection(), messagesByLocale, useDeploySitesMessages(), WordPressConfigTabId (+20 more)
+Nodes (34): GET(), querySchema, GET(), paramsSchema, querySchema, POST(), transcribeRequestSchema, POST() (+26 more)
+
+### Community 53 - "vitest"
+Cohesion: 0.13
+Nodes (22): AgentPersonalityInput, buildAgentPersonalityPromptSection(), TONE_LABELS, TYPE_LABELS, BuildBookAppointmentPromptOptions, buildBookAppointmentPromptSection(), ChatBotPromptInput, chatBotSystemPromptV1() (+14 more)
+
+### Community 54 - "plan-features.ts"
+Cohesion: 0.11
+Nodes (26): BillingPlan, PAID_PLANS, CONVERSATION_OVERAGE_MAD_PER_100, OVERAGE_RATES, isPhoneAddonEligible(), monthlyCallMinuteCap(), PHONE_ADDON_ELIGIBLE, PHONE_EXTRA_CONCURRENT_LINE_MONTHLY_MAD_CENTS (+18 more)
 
 ### Community 55 - "pbxme/client.ts"
 Cohesion: 0.18
-Nodes (18): apiPost(), assignDid(), formatPbxmeNetworkError(), getInitialAuthToken(), getPbxmeCredentials(), isPbxmeRateLimited(), listDids(), login() (+10 more)
+Nodes (17): apiPost(), assignDid(), getInitialAuthToken(), getPbxmeCredentials(), isPbxmeRateLimited(), listDids(), login(), mapDidRaw() (+9 more)
 
 ### Community 56 - "hostaway/client.ts"
 Cohesion: 0.08
 Nodes (26): devDependencies, autoprefixer@^10.4.21, cross-env@^10.1.0, eslint@^8.57.1, eslint-config-next@^14.2.32, postcss@^8.5.6, prisma@^6.16.0, tsx@^4.19.2 (+18 more)
 
 ### Community 57 - "DeployEmailManage.tsx"
-Cohesion: 0.09
-Nodes (24): bodySchema, dynamic, POST(), clerkOrgIdFromMeta(), dynamic, LemonMeta, parseSubscriptionPayload(), POST() (+16 more)
+Cohesion: 0.12
+Nodes (20): bodySchema, dynamic, POST(), clerkOrgIdFromMeta(), dynamic, LemonMeta, parseSubscriptionPayload(), POST() (+12 more)
 
 ### Community 58 - "DeployWhatsAppManage.tsx"
 Cohesion: 0.12
-Nodes (23): DeployWhatsAppPage(), DeployWhatsAppManage(), refreshSettings(), isWhatsAppDeploymentEnabled(), Props, WhatsAppConfigTabId, WhatsAppConfigTabs(), WhatsAppConfigTabsProps (+15 more)
+Nodes (24): DeployWhatsAppPage(), DeployWhatsAppManage(), handleWhatsappToggle(), refreshSettings(), isWhatsAppDeploymentEnabled(), Props, WhatsAppConfigTabId, WhatsAppConfigTabs() (+16 more)
 
 ### Community 59 - "zernio.ts"
-Cohesion: 0.12
-Nodes (28): MessengerConfigTabId, MessengerConfigTabs(), Props, MessengerConnectionTab(), Props, Props, ZernioConnectButton(), handleDisconnect() (+20 more)
+Cohesion: 0.16
+Nodes (24): Props, ZernioConnectButton(), handleDisconnect(), handleSelectAccount(), handleShowAccounts(), Props, ZernioOAuthButton(), handleConnect() (+16 more)
 
 ### Community 60 - "health-check.ts"
 Cohesion: 0.18
-Nodes (21): InboundEmailPayload, ResolvedEmailSession, emailService, extractEmailAddress(), extractTextBody(), handleInboundEmail(), replySubject(), resolveFirstMatchingAddress() (+13 more)
+Nodes (21): InboundEmailPayload, ResolvedEmailSession, extractEmailAddress(), extractTextBody(), handleInboundEmail(), replySubject(), resolveFirstMatchingAddress(), resolveOrganization() (+13 more)
 
 ### Community 61 - "suggested-messages-action.ts"
 Cohesion: 0.20
 Nodes (15): AgentDetailLoading(), AgentsLoading(), NewAgentLoading(), TemplatesLoading(), BillingLoading(), InboxLoading(), KnowledgeLoading(), LiveLoading() (+7 more)
 
 ### Community 62 - "DeployMessengerManage.tsx"
-Cohesion: 0.20
-Nodes (14): DeployMessengerManage(), handleSave(), handleToggle(), refreshSettings(), Props, MessengerConfigTabId, MessengerManageHeader(), Props (+6 more)
+Cohesion: 0.14
+Nodes (19): DeployMessengerManage(), handleSave(), handleToggle(), refreshSettings(), Props, MessengerConfigTabId, MessengerConfigTabs(), Props (+11 more)
 
 ### Community 63 - "repull/client.ts"
-Cohesion: 0.11
-Nodes (18): REPULL_AIRBNB_PROVIDERS, REPULL_API_BASE, REPULL_BOOKING_PROVIDERS, REPULL_OTA_PROVIDERS, RepullAccountDisconnectedData, RepullConnectionAction, RepullConnectionHost, RepullConnectionListResponse (+10 more)
+Cohesion: 0.10
+Nodes (24): disconnectRepullAccount(), getRepullConnectionStatus(), repullConnectProviderPath(), RepullRequestInit, REPULL_AIRBNB_PROVIDERS, REPULL_API_BASE, REPULL_BOOKING_PROVIDERS, REPULL_OTA_PROVIDERS (+16 more)
 
 ### Community 64 - "AgentDetailAgentTab.tsx"
 Cohesion: 0.16
-Nodes (25): AgentDetailAgentTab(), saveLanguage(), savePrompts(), saveVoice(), AgentDetailAgentTabProps, SelectRow(), VoiceAvatar(), Command (+17 more)
+Nodes (24): AgentDetailAgentTab(), saveLanguage(), savePrompts(), saveVoice(), AgentDetailAgentTabProps, SelectRow(), VoiceAvatar(), Command (+16 more)
 
 ### Community 65 - "repull.ts"
-Cohesion: 0.10
-Nodes (33): DeployAirbnbPage(), DeployBookingPage(), DeployRepullManage(), handleAutoReply(), handleConnect(), handleDisconnect(), handleRefresh(), handleSaveSettings() (+25 more)
+Cohesion: 0.12
+Nodes (30): DeployAirbnbPage(), DeployBookingPage(), DeployRepullManage(), handleAutoReply(), handleConnect(), handleDisconnect(), handleRefresh(), handleSaveSettings() (+22 more)
 
-### Community 66 - "AppIcon"
-Cohesion: 0.04
-Nodes (62): CompleteStepProps, AgentsPage(), ApiResponse, ApiTryPanelProps, ChatTurn, ChatWidgetColorField(), ChatWidgetColorFieldProps, normalizeHex() (+54 more)
+### Community 66 - "react"
+Cohesion: 0.05
+Nodes (55): ChatTypewriterQuestionProps, AgentDetailSecurityTabProps, ApiExamplesTabProps, LANGUAGES, ApiSetupTab(), ApiSetupTabProps, StatusPill(), ChatWidgetColorField() (+47 more)
 
 ### Community 67 - "ThreeWaysSection.tsx"
-Cohesion: 0.22
-Nodes (16): FrostedPanel(), HeroCopyReveal(), ScrollReveal(), ScrollRevealProps, StaggerGrid(), useArmedReveal(), AnselioAvatar(), Bubble() (+8 more)
+Cohesion: 0.20
+Nodes (17): AgentLifecycleClient(), FrostedPanel(), HeroCopyReveal(), ScrollReveal(), ScrollRevealProps, StaggerGrid(), useArmedReveal(), AnselioAvatar() (+9 more)
 
 ### Community 68 - "vapi-sip.ts"
-Cohesion: 0.21
-Nodes (13): createNativeSipPhoneNumber(), getVapiKey(), getVapiPhoneNumber(), getVapiWebhookUrl(), isVapiNativeSipUri(), parseVapiNativeSipAgentId(), sipGatewayHost(), VAPI_SIP_HOST (+5 more)
+Cohesion: 0.18
+Nodes (15): importByocNumberToVapi(), removeByocNumberFromVapi(), createByoSipCredential(), createNativeSipPhoneNumber(), getVapiKey(), getVapiPhoneNumber(), getVapiWebhookUrl(), sipGatewayHost() (+7 more)
 
 ### Community 69 - "twilio/client.ts"
 Cohesion: 0.18
@@ -498,60 +511,60 @@ Cohesion: 0.18
 Nodes (18): GET(), agentDetailPath(), agentsListPath(), CHANNEL_TO_SLUG, isZernioSocialChannel(), normalizeZernioChannel(), PLATFORM_TO_CHANNEL, resolveCallbackLocale() (+10 more)
 
 ### Community 71 - "sms-connection.ts"
-Cohesion: 0.17
-Nodes (16): generateMetadata(), ContactPage(), generateMetadata(), generateMetadata(), CookiesPage(), generateMetadata(), generateMetadata(), LegalNoticePage() (+8 more)
+Cohesion: 0.15
+Nodes (18): generateMetadata(), generateMetadata(), ContactPage(), generateMetadata(), generateMetadata(), CookiesPage(), generateMetadata(), generateMetadata() (+10 more)
 
 ### Community 72 - "components.json"
-Cohesion: 0.13
-Nodes (19): ACTION_CATALOG, ACTION_CATALOG_TYPE_LABEL_KEYS, ActionCatalogEntry, ActionCatalogType, ActionIconKey, IMPLEMENTED_ACTION_IDS, ImplementedActionId, isActionImplemented() (+11 more)
+Cohesion: 0.14
+Nodes (16): ACTION_CATALOG, ACTION_CATALOG_TYPE_LABEL_KEYS, ActionCatalogEntry, ActionCatalogType, ActionIconKey, IMPLEMENTED_ACTION_IDS, ImplementedActionId, ActionCatalogCard() (+8 more)
 
 ### Community 73 - "parseWebChatConfig"
-Cohesion: 0.14
-Nodes (23): CustomButtonActionConfig, CustomButtonItem, CustomButtonKind, isHttpsUrl(), MAX_CUSTOM_BUTTON_LABEL, MAX_CUSTOM_BUTTON_MESSAGE, MAX_CUSTOM_BUTTONS, parseButtonItem() (+15 more)
+Cohesion: 0.12
+Nodes (23): resolveSuggestedMessages(), parseCollectLeadsActionConfig(), parseFieldRequirement(), CustomButtonActionConfig, CustomButtonKind, getVisibleCustomButtons(), isHttpsUrl(), MAX_CUSTOM_BUTTON_LABEL (+15 more)
 
-### Community 74 - "assemblyai/tools.ts"
-Cohesion: 0.21
-Nodes (14): BookAppointmentActionDraft, BookAppointmentActionConfig, BookAppointmentCalendarProvider, BookAppointmentWhenToOffer, DEFAULT_APPOINTMENT_TIMEZONE, DEFAULT_DURATION_MINUTES, DEFAULT_MAX_DAYS_AHEAD, DEFAULT_SLOT_INTERVAL_MINUTES (+6 more)
+### Community 74 - "process-message.ts"
+Cohesion: 0.11
+Nodes (32): BookAppointmentActionDraft, executeOneTool(), executeToolCalls(), processMessage(), ProcessMessageInput, ProcessStreamEvent, TEMPERATURE_MAP, bookingPickerStore (+24 more)
 
 ### Community 75 - "NewAgentWizard.tsx"
 Cohesion: 0.06
-Nodes (28): goToStep(), KnowledgeDocRow, NewAgentWizard(), stepIndex(), WizardAction, wizardReducer(), CreativityStep(), CreativityStepProps (+20 more)
+Nodes (35): goToStep(), KnowledgeDocRow, NewAgentWizard(), stepIndex(), WizardAction, wizardReducer(), CompleteStep(), CompleteStepProps (+27 more)
 
 ### Community 76 - "MockCard"
 Cohesion: 0.09
 Nodes (21): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+13 more)
 
-### Community 77 - "repull/inbound.ts"
-Cohesion: 0.16
-Nodes (22): repullChannelLabel(), buildPropertyContext(), buildRepullAiContext(), buildReservationContext(), formatDate(), guestName(), line(), truncate() (+14 more)
+### Community 77 - "repull/context.ts"
+Cohesion: 0.20
+Nodes (16): normalizeRepullProvider(), REPULL_SUPPORTED_CHANNELS, repullAgentChannelForProvider(), repullAllowedProvidersForScope(), repullChannelForProvider(), repullChannelLabel(), RepullOtaChannel, buildPropertyContext() (+8 more)
 
 ### Community 78 - "list-org-leads.ts"
-Cohesion: 0.15
-Nodes (17): listOrgLeadsSchema, parseCustomFormActionConfig(), parseShowAfterUserMessages(), AgentFormConfig, buildAgentFormConfigMap(), extractFormContact(), formatCollectLeadLabel(), LeadCaptureType (+9 more)
+Cohesion: 0.09
+Nodes (26): LeadsPage(), LeadsPageProps, CAPTURE_TYPE_LABEL_KEYS, CAPTURE_TYPE_PILLS, CHANNEL_META, formatLeadDate(), LeadsClientProps, getSidebarAgentsList() (+18 more)
 
-### Community 79 - "logServerError"
-Cohesion: 0.24
-Nodes (11): GET(), deployPath(), dynamic, GET(), redirectToDeploy(), runtime, POST(), PubSubEnvelope (+3 more)
+### Community 79 - "push/route.ts"
+Cohesion: 0.36
+Nodes (6): POST(), PubSubEnvelope, decodePubSubData(), handleGmailPubSubNotification(), getPushAudience(), verifyPubSubPushToken()
 
-### Community 80 - "migrate-suggested-messages.ts"
-Cohesion: 0.20
-Nodes (15): GET(), redirectToDeploy(), runtime, WEBHOOK_TOPICS, enableShopifyChannel(), newShopifyOAuthNonce(), ShopifyOAuthState, signShopifyOAuthState() (+7 more)
+### Community 80 - "oauth-state.ts"
+Cohesion: 0.52
+Nodes (5): newShopifyOAuthNonce(), ShopifyOAuthState, signShopifyOAuthState(), stateSecret(), verifyShopifyOAuthState()
 
 ### Community 81 - "ChatWidgetFloating.tsx"
-Cohesion: 0.13
-Nodes (24): POST(), extractBearer(), GET(), handleToolRequest(), POST(), timingSafeEqualString(), getAssemblyAiToolSecret(), getAssemblyAiWebhookSecret() (+16 more)
+Cohesion: 0.17
+Nodes (19): POST(), handleAssemblyAiCallConnected(), handleAssemblyAiCallEnded(), handleAssemblyAiSessionCompleted(), resolveAgentByAssemblyAiId(), TimelineArtifact, TimelineTurn, AssemblyAiCallPayload (+11 more)
 
 ### Community 82 - "gmail-connection.ts"
-Cohesion: 0.18
-Nodes (15): getSvixHeaders(), POST(), plainTextFromInboundParts(), fetchResendReceivedEmail(), ResendReceivedEmailPayload, resendReceivingBodySchema, ResendEmailReceivedEvent, resendEmailReceivedSchema (+7 more)
+Cohesion: 0.16
+Nodes (16): getSvixHeaders(), POST(), plainTextFromInboundParts(), fetchResendReceivedEmail(), ResendReceivedEmailPayload, resendReceivingBodySchema, ResendEmailReceivedEvent, resendEmailReceivedSchema (+8 more)
 
 ### Community 83 - "retention.ts"
 Cohesion: 0.39
 Nodes (7): GET(), updateAgentSecuritySettings(), CONVERSATION_RETENTION_DAYS, deleteSessionsByIds(), isRetentionDays(), purgeExpiredConversations(), purgeExpiredSessionsForAgent()
 
 ### Community 84 - "agent-chat-handler.ts"
-Cohesion: 0.08
-Nodes (36): chatRequestSchema, POST(), chatRequestSchema, POST(), ProcessMessageResult, sessionTitlePrompt(), fallbackSessionTitle(), generateSessionTitle() (+28 more)
+Cohesion: 0.10
+Nodes (29): chatRequestSchema, POST(), chatRequestSchema, POST(), ProcessMessageResult, AgentForApiAccess, ApiAccessError, buildEscalationPayload() (+21 more)
 
 ### Community 85 - "whatsapp/connect.ts"
 Cohesion: 0.14
@@ -559,23 +572,23 @@ Nodes (3): anselio_init(), Anselio_Embed, Anselio_Settings
 
 ### Community 86 - "wizard-types.ts"
 Cohesion: 0.17
-Nodes (12): getInitialWizardState(), initialWizardState, ONBOARDING_STEP_ORDER, OnboardingStep, WizardFormState, wizardStateFromTemplate(), AGENT_TEMPLATE_CATEGORIES, AGENT_TEMPLATES (+4 more)
+Nodes (13): getInitialWizardState(), initialWizardState, ONBOARDING_STEP_ORDER, OnboardingStep, WizardFormState, wizardStateFromTemplate(), AGENT_TEMPLATE_CATEGORIES, AGENT_TEMPLATES (+5 more)
 
 ### Community 87 - "book-appointment-action.ts"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (15): HelpPageClient(), HelpPageClientProps, generateMetadata(), HelpPage(), loadPublicHelpPageData(), PublicHelpPageData, channelConfigToJson(), collectLegacyStaticStarters() (+7 more)
 
 ### Community 88 - "sessions.ts"
-Cohesion: 0.14
-Nodes (16): InboxPage(), LiveMonitorPage(), scheduleRefetch(), scheduleRefetch(), checkAnalyticsEnabled(), ConversationDetail, ConversationTicketSummary, DashboardStats (+8 more)
+Cohesion: 0.19
+Nodes (11): AnalyticsPage(), AgentAnalytics, ConversationDetail, ConversationTicketSummary, DashboardStats, getDashboardStats(), getSessionMessages(), InboxMessage (+3 more)
 
 ### Community 89 - "SuccessRateChart.tsx"
 Cohesion: 0.24
 Nodes (10): clamp(), CustomTooltip(), CustomTooltipProps, data, formatShortDate(), generateSeries(), SuccessRateChart(), TooltipPayloadEntry (+2 more)
 
-### Community 90 - "save-lead.ts"
-Cohesion: 0.09
-Nodes (32): DtmfRequest, dtmfRequestStore, getMockAccount(), getMockOrder(), handleCheckOrderStatus(), handleCreateTicket(), handleLookupAccount(), handleRequestSecureInput() (+24 more)
+### Community 90 - "custom-form-action.ts"
+Cohesion: 0.10
+Nodes (27): CustomFormActionDraft, draftsEqual(), fieldsEqual(), CustomFormPreviewProps, buildChatFormUi(), ChatFormFieldUi, ChatFormUi, toChatFormFieldUi() (+19 more)
 
 ### Community 91 - "zernio/client.ts"
 Cohesion: 0.13
@@ -598,36 +611,36 @@ Cohesion: 0.11
 Nodes (18): concurrency, cancel-in-progress, group, runs-on, steps, jobs, deploy, name (+10 more)
 
 ### Community 96 - "deploy-catalog.ts"
-Cohesion: 0.10
-Nodes (32): DeployStubPage(), AgentDetailDeployTab(), handleFeaturedToggle(), handleIntegrationToggle(), buildIntegrationState(), Props, handleWebChatToggle(), DeployComingSoonPanel() (+24 more)
+Cohesion: 0.11
+Nodes (29): DeployStubPage(), AgentDetailDeployTab(), handleFeaturedToggle(), handleIntegrationToggle(), buildIntegrationState(), Props, handleWebChatToggle(), DeployComingSoonPanel() (+21 more)
 
-### Community 97 - "chunkText"
-Cohesion: 0.60
-Nodes (4): chunkText(), estimateTokens(), splitIntoParagraphs(), TextChunk
+### Community 97 - "package.json"
+Cohesion: 0.07
+Nodes (28): @clerk/localizations@^4.12.0, @deepgram/sdk@^5.2.0, dotenv@^17.4.2, @radix-ui/react-avatar@^1.1.11, @radix-ui/react-checkbox@^1.3.3, @radix-ui/react-radio-group@^1.4.1, @radix-ui/react-select@^2.2.6, @radix-ui/react-switch@^1.2.6 (+20 more)
 
 ### Community 98 - "with"
 Cohesion: 0.20
-Nodes (13): INDUSTRY_CARDS, INDUSTRY_IDS, IndustryCardDef, IndustryCopy, IndustryId, useTypewriter(), IndustryStageClient, IndustryConversation() (+5 more)
+Nodes (13): INDUSTRY_CARDS, INDUSTRY_IDS, IndustryCardDef, IndustryCopy, IndustryId, useTypewriter(), IndustryStage(), IndustryStageClient (+5 more)
 
 ### Community 99 - "whatsapp/service.ts"
 Cohesion: 0.15
 Nodes (5): files, locales, missing, root, walk()
 
 ### Community 100 - "AgentVariablesSheet.tsx"
-Cohesion: 0.08
-Nodes (35): LeadsPage(), LeadsPageProps, AgentDetailTopbar(), AgentDetailTopbarProps, AgentPublishButton(), AgentVariablesSheet(), handleAdd(), handleDelete() (+27 more)
+Cohesion: 0.12
+Nodes (21): AgentDetailTopbar(), AgentDetailTopbarProps, AgentPublishButton(), AgentVariablesSheet(), handleAdd(), handleDelete(), handleSaveCustom(), AgentVariablesSheetProps (+13 more)
 
 ### Community 101 - "AgentDetailAnalyticsTab.tsx"
-Cohesion: 0.09
-Nodes (37): AnalyticsPage(), AgentDetailAnalyticsTab(), formatDuration(), MetricCard(), Props, CHANNEL_COLORS, chartConfig, ChartKey (+29 more)
+Cohesion: 0.15
+Nodes (20): AgentDetailAnalyticsTab(), formatDuration(), MetricCard(), Props, CHANNEL_COLORS, chartConfig, ChartKey, chartTabs (+12 more)
 
-### Community 102 - "stt.ts"
-Cohesion: 0.36
-Nodes (7): POST(), requestSchema, getApiKey(), normalizeFormat(), parseSttFailure(), SttError, transcribeAudio()
+### Community 102 - "AgentDetailTabs.tsx"
+Cohesion: 0.13
+Nodes (24): AgentDetailTabId, AgentDetailPreviewTab(), AgentDetailSecurityTab(), handleHostnamesBlur(), handleRateLimitBlur(), handleRetention(), handleRotateToken(), handleVisibility() (+16 more)
 
-### Community 103 - "processMessage"
-Cohesion: 0.04
-Nodes (59): formSubmitSchema, POST(), POST(), uiBlockSchema, POST(), requestSchema, processMessage(), customFormRequestStore (+51 more)
+### Community 103 - "save-lead.ts"
+Cohesion: 0.06
+Nodes (40): formSubmitSchema, POST(), computeMissingRequired(), handleSaveLead(), isLeadComplete(), maybeNotifyCompleteLead(), mergeLeadField(), resolveSourceChannel() (+32 more)
 
 ### Community 104 - "webhook-payload.ts"
 Cohesion: 0.31
@@ -637,21 +650,21 @@ Nodes (9): MESSAGE_EVENT, asNumber(), asRecord(), asString(), parseConnectSessio
 Cohesion: 0.12
 Nodes (17): scripts, build, build:wordpress-plugin, clean, db:seed, dev, dev:stable, lint (+9 more)
 
-### Community 106 - "InstagramConfigTabs.tsx"
-Cohesion: 0.33
-Nodes (6): InstagramConfigTabs(), InstagramConfigTabsProps, InstagramSetupTab(), InstagramSetupTabProps, InstagramTestTab(), InstagramTestTabProps
+### Community 106 - "DeployInstagramManage.tsx"
+Cohesion: 0.16
+Nodes (15): DeployInstagramManage(), handleInstagramToggle(), isInstagramDeploymentEnabled(), Props, InstagramConfigTabId, InstagramConfigTabs(), InstagramConfigTabsProps, Bubble() (+7 more)
 
 ### Community 107 - "zernio/inbound.ts"
 Cohesion: 0.18
 Nodes (18): POST(), deliverAlert(), recordDelivery(), wasRecentlyAlerted(), formatBookingBlockAsText(), sendZernioMessage(), sendZernioWhatsAppFlowMessage(), zernioFetch() (+10 more)
 
-### Community 108 - "summarize-session.ts"
-Cohesion: 0.36
-Nodes (7): summarizeSessionPrompt(), buildTranscript(), DEFAULT_RESULT, sentimentToFloat(), summarizeSession(), SummaryResult, updateDatabase()
+### Community 108 - "KnowledgeBaseClient.tsx"
+Cohesion: 0.10
+Nodes (15): ActionCard(), FilesDialog(), onSubmit(), FolderDialog(), onSubmit(), FolderSelect(), formatRowDate(), ModalHeader() (+7 more)
 
 ### Community 109 - "storage.ts"
-Cohesion: 0.50
-Nodes (6): removeKnowledgeObject(), sanitizeKnowledgeFileName(), uploadKnowledgeObject(), UploadKnowledgeResult, getKnowledgeBucketName(), getSupabaseAdmin()
+Cohesion: 0.24
+Nodes (10): DocActionsSelect(), handleDelete(), deleteKnowledgeDoc(), removeKnowledgeObject(), sanitizeKnowledgeFileName(), uploadKnowledgeObject(), UploadKnowledgeResult, deleteChunksByDocId() (+2 more)
 
 ### Community 110 - "AgentDetailSecurityTab"
 Cohesion: 0.21
@@ -670,16 +683,16 @@ Cohesion: 0.18
 Nodes (15): EASE_OUT, DeployChannels(), DeployChannelsClient, ChannelStep, ChannelStepKey, ChannelVisual(), ChatVisual, DeployChannelsClient() (+7 more)
 
 ### Community 114 - "AgentDetailAnalyticsTab.tsx"
-Cohesion: 0.30
-Nodes (12): AgentDetailAdvancedTab(), handleCreativity(), handleCustomRoleBlur(), handleCustomToneBlur(), handleDescriptionBlur(), handleNameBlur(), handleTone(), handleType() (+4 more)
+Cohesion: 0.19
+Nodes (16): AgentDetailAdvancedTab(), handleCreativity(), handleCustomRoleBlur(), handleCustomToneBlur(), handleDescriptionBlur(), handleNameBlur(), handleTone(), handleType() (+8 more)
 
 ### Community 115 - "signature.ts"
 Cohesion: 0.27
 Nodes (7): ParsedSignature, parseRepullSignatureHeader(), REPULL_SIGNATURE_TOLERANCE_SECONDS, RepullSignatureFailure, RepullSignatureResult, safeEqualHex(), verifyRepullSignature()
 
-### Community 116 - "useRouter"
-Cohesion: 0.07
-Nodes (44): ActionSheetEnableRow(), ActionSheetEnableRowProps, ActionSheetField(), ActionSheetFieldProps, actionSheetInputClass, ActionSheetList(), ActionSheetListItem(), ActionSheetListProps (+36 more)
+### Community 116 - "CustomFormActionSheet.tsx"
+Cohesion: 0.14
+Nodes (22): ActionSheetEnableRowProps, ActionSheetFieldProps, ActionSheetList(), ActionSheetListItem(), ActionSheetListProps, ActionSheetSectionProps, ActionSheetSettingsGroup(), ActionSheetSettingsGroupProps (+14 more)
 
 ### Community 117 - "middleware.ts"
 Cohesion: 0.23
@@ -687,27 +700,27 @@ Nodes (9): PRIVATE_PATHS, PRIVATE_SEGMENTS, AI_AGENTS, AiAgent, AiAgentRole, ALL
 
 ### Community 118 - "channels.ts"
 Cohesion: 0.21
-Nodes (12): load(), getWhatsappSettings(), HandoffAlertSettings, parseAlertLanguage(), revalidateWhatsAppDeploy(), updateWhatsappSettings(), dayScheduleSchema, DEFAULT_WHATSAPP_CHANNEL_CONFIG (+4 more)
+Nodes (13): WhatsAppSettingsTab(), load(), getWhatsappSettings(), HandoffAlertSettings, parseAlertLanguage(), revalidateWhatsAppDeploy(), updateWhatsappSettings(), dayScheduleSchema (+5 more)
 
 ### Community 119 - "api-config.ts"
-Cohesion: 0.24
-Nodes (11): AgentLifecycleClient(), BACKGROUNDS, BuildVisual, CROPS, DeployVisual, LifecycleStepKey, OptimizeVisual, Props (+3 more)
+Cohesion: 0.25
+Nodes (10): BACKGROUNDS, BuildVisual, CROPS, DeployVisual, LifecycleStepKey, OptimizeVisual, Props, StepVisual() (+2 more)
 
 ### Community 120 - "prisma.ts"
-Cohesion: 0.05
-Nodes (70): GET(), maskKeypadEntries(), maybeRedactPii(), redactPii(), applyEscalation(), buildTriggerLabels(), checkAiFailure(), checkNegativeSentiment() (+62 more)
+Cohesion: 0.08
+Nodes (47): applyEscalation(), buildTriggerLabels(), checkAiFailure(), checkNegativeSentiment(), checkUnsupportedRequest(), checkUserRequestedHuman(), createEscalationTicket(), EscalationDecision (+39 more)
 
-### Community 121 - "denyIfOriginNotAllowed"
-Cohesion: 0.50
-Nodes (6): MAX_ALLOWED_HOSTNAMES, hostnameFromRequest(), isHostnameAllowed(), normalizeHostname(), parseHostnameList(), denyIfOriginNotAllowed()
+### Community 121 - "InboxClient.tsx"
+Cohesion: 0.12
+Nodes (13): InboxPage(), AVATAR_PALETTE, CHANNEL_META, ChannelIcon(), CHANNELS, formatDurationDisplay(), formatSessionDate(), InboxClient() (+5 more)
 
-### Community 122 - "ChatTimeSlotPicker.tsx"
-Cohesion: 0.36
-Nodes (6): ChatTimeSlotPicker(), ChatTimeSlotPickerProps, formatDayLabel(), formatTimeLabel(), formatWeekday(), utcDate()
+### Community 122 - "brand.ts"
+Cohesion: 0.16
+Nodes (13): companySizeSchema, POST(), salesContactSchema, formatToolDefinitions(), ProductAssistantPromptContext, productAssistantSystemPrompt(), BRAND_DOMAIN, BRAND_EMAILS (+5 more)
 
-### Community 123 - "phone-connection.ts"
-Cohesion: 0.14
-Nodes (23): onSubmit(), onSubmit(), onSubmit(), onSubmit(), onSubmit(), assertFolderInOrg(), chunkInsertRowsWithValidEmbeddings(), createFolderSchema (+15 more)
+### Community 123 - "actions/knowledge.ts"
+Cohesion: 0.10
+Nodes (32): KnowledgePage(), UrlDialog(), onSubmit(), assertFolderInOrg(), chunkInsertRowsWithValidEmbeddings(), createFolderSchema, createKnowledgeFromUrl(), createKnowledgeText() (+24 more)
 
 ### Community 124 - "mcp.json"
 Cohesion: 0.33
@@ -718,31 +731,31 @@ Cohesion: 0.33
 Nodes (10): AnselioMark(), BackIcon(), ChatVisual(), GlobeIcon(), PhoneIcon(), SmsIcon(), SparkleMark(), THREAD (+2 more)
 
 ### Community 126 - "HostawayDeployPage.tsx"
-Cohesion: 0.30
-Nodes (11): getAppOrigin(), getRequestOrigin(), isLocalhostUrl(), isProductionRuntime(), isUsablePublicUrl(), resolveRedirectUri(), stripTrailingSlash(), BRAND_URL (+3 more)
+Cohesion: 0.37
+Nodes (10): getAppOrigin(), getRequestOrigin(), isLocalhostUrl(), isProductionRuntime(), isUsablePublicUrl(), resolveRedirectUri(), stripTrailingSlash(), BRAND_URL (+2 more)
 
-### Community 127 - "repull/client.ts"
-Cohesion: 0.15
-Nodes (23): createRepullConnectSession(), createRepullWebhook(), disconnectRepullAccount(), getApiKey(), getRepullConnectionStatus(), getRepullConversation(), getRepullProperty(), getRepullReservation() (+15 more)
+### Community 127 - "webhook-config.ts"
+Cohesion: 0.38
+Nodes (9): createRepullWebhook(), listRepullWebhooks(), rotateRepullWebhookSecret(), ensureRepullWebhook(), getEnvRepullWebhookSecret(), getRepullWebhookSecret(), getRepullWebhookUrl(), registerWebhook() (+1 more)
 
 ### Community 128 - "agent-tests.ts"
-Cohesion: 0.13
-Nodes (17): DeployPhonePage(), DeployPhoneManage(), refreshSettings(), isPhoneDeploymentEnabled(), Props, AudioWaveform(), CallTimer(), PhoneCallPreviewPanel() (+9 more)
+Cohesion: 0.21
+Nodes (14): DeployPhonePage(), DeployPhoneManage(), handlePhoneToggle(), refreshSettings(), isPhoneDeploymentEnabled(), Props, PhoneConfigTabId, PhoneConfigTabs() (+6 more)
 
 ### Community 129 - "ChatVisual.tsx"
 Cohesion: 0.31
 Nodes (6): BARS, EndIcon(), MicIcon(), VoiceVisual(), Waveform(), framer-motion
 
-### Community 130 - "HelpPageShell.tsx"
-Cohesion: 0.16
-Nodes (9): ShopifyStoreAuthFields, ShopifyTokenSet, __testing, policyBodyToPlainText(), ShopifyShopPolicy, buildShopifyPolicyContext(), ShopifyInstallInput, ShopifyStoreSettings (+1 more)
+### Community 130 - "shopify/callback/route.ts"
+Cohesion: 0.11
+Nodes (23): GET(), redirectToDeploy(), runtime, WEBHOOK_TOPICS, enableShopifyChannel(), decryptToken(), encryptToken(), getKey() (+15 more)
 
 ### Community 131 - "audit-dashboard-i18n.mjs"
 Cohesion: 0.40
 Nodes (7): ErrorCode, ErrorCodes, ActionResult, err(), ErrorResult, ok(), SuccessResult
 
 ### Community 132 - "voice-catalog.ts"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): getVoicePersona(), getVoicePersonaDisplayName(), PERSONA_COPY, PERSONA_TTS_VOICE_MAP, VOICE_PERSONA_DETAILS, VOICE_PERSONAS, VOICE_PREVIEW_AUDIO_SRC, VoicePersona (+2 more)
 
 ### Community 133 - "[[...sign-in]]/page.tsx"
@@ -754,8 +767,8 @@ Cohesion: 0.20
 Nodes (5): __dirname, outDir, outFile, pluginDir, root
 
 ### Community 135 - "@prisma/client"
-Cohesion: 0.15
-Nodes (18): LanguagesStepProps, OPTIONS, AgentCardMetaFooter(), AgentCardMetaFooterProps, CARD_AVATAR_SIZE, enumTranslationKey(), humanizeEnum(), LANGUAGE_FLAG (+10 more)
+Cohesion: 0.17
+Nodes (16): AgentCardMetaFooter(), AgentCardMetaFooterProps, CARD_AVATAR_SIZE, enumTranslationKey(), humanizeEnum(), LANGUAGE_FLAG, LANGUAGE_ORDER, TemplateAvatar() (+8 more)
 
 ### Community 137 - "next.config.mjs"
 Cohesion: 0.44
@@ -766,32 +779,36 @@ Cohesion: 0.36
 Nodes (7): LEARNINGS, OptimizeVisual(), ScoreGauge(), Sparkle(), STATS, TREND_TONE, useCountUp()
 
 ### Community 139 - "DeployEmailManage.tsx"
-Cohesion: 0.10
-Nodes (37): DeployEmailPage(), DeployEmailManage(), handleDisconnected(), Props, buildEmailDraft(), draftsEqual(), draftToSavePayload(), EmailDraft (+29 more)
+Cohesion: 0.13
+Nodes (21): EmailConfigTabId, EmailConfigTabs(), EmailConfigTabsProps, resolveLabelNames(), EmailConnectionTab(), handleDisconnect(), handleTestEmail(), EmailConnectionTabProps (+13 more)
 
-### Community 140 - "zod"
-Cohesion: 0.20
-Nodes (11): GET(), querySchema, GET(), paramsSchema, querySchema, authorizeWebChatRequest(), ShopifyChatAccess, WebChatAccessResult (+3 more)
+### Community 140 - "DeployEmailManage.tsx"
+Cohesion: 0.24
+Nodes (16): DeployEmailPage(), DeployEmailManage(), handleDisconnected(), Props, buildEmailDraft(), draftsEqual(), draftToSavePayload(), EmailDraft (+8 more)
 
 ### Community 141 - "InstagramConfigTabs.tsx"
-Cohesion: 0.43
-Nodes (7): CrawlOptions, CrawlResult, crawlWebsite(), fetchLinks(), matchPattern(), normalizeUrl(), sameOrigin()
+Cohesion: 0.22
+Nodes (12): CrawlOptions, CrawlResult, crawlWebsite(), fetchLinks(), matchPattern(), normalizeUrl(), sameOrigin(), fetchSitemapUrls() (+4 more)
 
-### Community 142 - "AgentLifecycle.tsx"
-Cohesion: 0.25
-Nodes (3): extractTextFromBuffer(), SUPPORTED_EXTENSIONS, SUPPORTED_MIME_TYPES
+### Community 142 - "health-check.ts"
+Cohesion: 0.20
+Nodes (15): maskKeypadEntries(), maybeRedactPii(), redactPii(), FAILURE_WINDOW_DAYS, findLineForAgent(), isFailureReason(), loadLineContext(), notifyLineState() (+7 more)
 
-### Community 143 - "DocActionsSelect"
-Cohesion: 0.40
-Nodes (4): DocActionsSelect(), handleDelete(), deleteKnowledgeDoc(), deleteChunksByDocId()
+### Community 143 - "chart.tsx"
+Cohesion: 0.17
+Nodes (15): DetailArea(), useGradId(), ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartLegend, ChartLegendContent (+7 more)
 
 ### Community 144 - "stats-bold.tsx"
 Cohesion: 0.38
 Nodes (5): BoldStatsSection(), BoldStat, BoldStats(), BoldStatsProps, DEFAULT_STATS
 
-### Community 146 - "pipeline.ts"
-Cohesion: 0.40
-Nodes (4): build, env, crons, NODE_OPTIONS
+### Community 145 - "HelpPageShell.tsx"
+Cohesion: 0.23
+Nodes (7): HelpPageFrameProps, HelpPageShell(), HelpPageShellProps, LogoMark(), NavLinkItem(), HelpPageNavLink, WebChatHelpPageTheme
+
+### Community 146 - "HeroVoiceSpheres.tsx"
+Cohesion: 0.19
+Nodes (7): BASE_SPHERES, HeroVoiceSpheres(), SlotValues, slotValues(), buttonVariants, Calendar(), CalendarProps
 
 ### Community 147 - "oauth-state.ts"
 Cohesion: 0.24
@@ -809,49 +826,73 @@ Nodes (3): tailwindcss@^3.4.17, tailwindcss, config
 Cohesion: 0.83
 Nodes (3): "WhatsappMessageDedupe", WhatsappMessageDedupe_createdAt_idx, WhatsappMessageDedupe_messageId_key
 
+### Community 160 - "PhoneDiagnosticsCard.tsx"
+Cohesion: 0.21
+Nodes (9): PhoneDiagnosticsCard(), PhoneDiagnosticsCardProps, STATUS_ROW, APP_URL, getPhoneDeployDiagnostics(), isPublicDeployment(), PhoneDeployDiagnostics, PhoneDiagnosticItem (+1 more)
+
 ### Community 161 - "@hugeicons/react"
 Cohesion: 0.50
 Nodes (3): @hugeicons/core-free-icons/*, @hugeicons/react@^1.1.6, @hugeicons/react
 
-### Community 162 - "cmdk"
-Cohesion: 0.27
-Nodes (9): onSubmit(), onSubmit(), createKnowledgeFromUrl(), isValidHttpUrl(), processFetchedPage(), processPagesConcurrently(), fetchAndExtractText(), FetchedPage (+1 more)
+### Community 162 - "AgentDetailKnowledgeTab.tsx"
+Cohesion: 0.11
+Nodes (32): NewAgentPage(), AddDocumentMenuContent(), AgentDetailKnowledgeTab(), attachIds(), ensureOrgDocsLoaded(), onSelectOrgDoc(), AttachedDocRow, DocRowActions() (+24 more)
 
-### Community 163 - "geist"
-Cohesion: 0.42
-Nodes (6): POST(), clientIpFromHeaders(), consumeChatRateLimit(), hitsByKey, resetChatRateLimitForTests(), denyIfChatRateLimited()
+### Community 163 - "loading-state.tsx"
+Cohesion: 0.17
+Nodes (11): CELL_SIZES, chevron, Elapsed(), LoadingStateProps, LoadingStateSize, LoadingStateTone, LoadingStateVariant, orbit (+3 more)
 
-### Community 165 - "DeployApiManage"
-Cohesion: 0.26
-Nodes (11): DeployApiManage(), handleApiToggle(), handleRegenerateToken(), regenerateAgentApiToken(), buildAgentChatApiUrl(), isApiDeploymentEnabled(), ApiSampleLanguage, buildApiCurlSample() (+3 more)
+### Community 164 - "middleware.ts"
+Cohesion: 0.17
+Nodes (11): defaultLocale, routing, config, handleI18nRouting, isApiRoute, isI18nRoute, isLocalizedDashboardRoute, isLocalizedEmbedRoute (+3 more)
+
+### Community 165 - "AgentTestsPanel.tsx"
+Cohesion: 0.12
+Nodes (17): ApiResponse, ApiTryPanel(), ApiTryPanelProps, ChatTurn, FailedMark(), InProgressMark(), PanelRow, PassedMark() (+9 more)
 
 ### Community 166 - "pipeline.ts"
 Cohesion: 0.43
 Nodes (6): hasArabic(), normalizePhoneLanguage(), PipelineInput, resolveVoicePipeline(), usesAssemblyAiVoicePipeline(), VoicePipeline
 
-### Community 178 - "remark-gfm"
-Cohesion: 0.47
-Nodes (5): fetchSitemapUrls(), matchPattern(), parseSitemap(), cheerio@^1.2.0, cheerio
+### Community 167 - "assemblyai/tools.ts"
+Cohesion: 0.33
+Nodes (10): AssemblyAiHttpTool, assemblyAiToolUrl(), buildAssemblyAiHttpTools(), buildSearchKnowledgeTool(), buildTransferToHumanTool(), mapToolDefinitionToHttp(), SEARCH_KNOWLEDGE_DEFINITION, SEARCH_KNOWLEDGE_TOOL_NAME (+2 more)
+
+### Community 168 - "PhoneCallPreviewPanel.tsx"
+Cohesion: 0.24
+Nodes (5): AudioWaveform(), CallTimer(), PhoneCallPreviewPanel(), PhoneCallPreviewPanelProps, WaveformBar()
+
+### Community 176 - "StartStep.tsx"
+Cohesion: 0.22
+Nodes (5): StartStepProps, AgentCard(), AgentCardProps, formatRelativeDate(), EnterprisePlanCardProps
+
+### Community 177 - "widget-session-access.ts"
+Cohesion: 0.31
+Nodes (7): POST(), uiBlockSchema, handleUiBlockAction(), authorizeWidgetSession(), WIDGET_SESSION_CHANNELS, WidgetSessionAccess, WidgetSessionAgent
+
+### Community 178 - "webhooks/route.ts"
+Cohesion: 0.38
+Nodes (6): CustomerRef, customerRefs(), POST(), redactCustomer(), runtime, ShopifyWebhookPayload
 
 ## Knowledge Gaps
-- **8 isolated node(s):** `@playwright/mcp`, `@modelcontextprotocol/server-sequential-thinking`, `NODE_OPTIONS`, `next/core-web-vitals`, `AI_FAILURE` (+3 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 1136 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 isolated node(s):** `AI_FAILURE`, `NEGATIVE_SENTIMENT`, `UNSUPPORTED_REQUEST`, `USER_REQUESTED`, `@modelcontextprotocol/server-sequential-thinking` (+3 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1134 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `@prisma/client` connect `prisma.ts` to `next-intl`, `HelpPageShell.tsx`, `Button`, `[[...sign-in]]/page.tsx`, `phone-connection.ts`, `@prisma/client`, `ChatWidgetSettingRow`, `email-inbound-addresses.ts`, `DeployEmailManage.tsx`, `zod`, `model-registry.ts`, `vitest`, `create-reservation-request.ts`, `brand.ts`, `calendar/connect.ts`, `web-chat-config.ts`, `agent-detail-types.ts`, `CollectLeadsActionSheet.tsx`, `repull/connect.ts`, `shopify/tools.ts`, `DeployApiManage`, `pipeline.ts`, `AgentDetailTabs.tsx`, `inbound.test.ts`, `package.json`, `run-question.ts`, `process-message.ts`, `tts.ts`, `calendar/service.ts`, `useRouter`, `AgentDetailTabs.tsx`, `collect-leads-action.ts`, `DeployChatWidgetManage.tsx`, `DeployEmailManage.tsx`, `DeployWhatsAppManage.tsx`, `AgentDetailAgentTab.tsx`, `repull.ts`, `inbound/route.ts`, `parseWebChatConfig`, `assemblyai/tools.ts`, `NewAgentWizard.tsx`, `repull/inbound.ts`, `list-org-leads.ts`, `gmail-connection.ts`, `agent-chat-handler.ts`, `wizard-types.ts`, `book-appointment-action.ts`, `sessions.ts`, `save-lead.ts`, `deploy-catalog.ts`, `processMessage`, `zernio/inbound.ts`, `AgentDetailSecurityTab`, `channels.ts`, `phone-connection.ts`?**
-  _High betweenness centrality (0.116) - this node is a cross-community bridge._
-- **What connects `@playwright/mcp`, `@modelcontextprotocol/server-sequential-thinking`, `NODE_OPTIONS` to the rest of the system?**
+- **Why does `@prisma/client` connect `wizard-types.ts` to `AppIcon`, `shopify/callback/route.ts`, `useRouter`, `[[...sign-in]]/page.tsx`, `@prisma/client`, `DeployChatWidgetManage.tsx`, `pricing/page.tsx`, `DeployEmailManage.tsx`, `registry.ts`, `model-registry.ts`, `create-reservation-request.ts`, `DeployEmailManage.tsx`, `health-check.ts`, `brand.ts`, `getOrgPrismaId`, `calendar/connect.ts`, `web-chat-config.ts`, `Input`, `repull/connect.ts`, `PhoneDiagnosticsCard.tsx`, `AgentDetailKnowledgeTab.tsx`, `shopify/tools.ts`, `AgentTestsPanel.tsx`, `pipeline.ts`, `AgentDetailTabs.tsx`, `repull/inbound.ts`, `dependencies`, `run-question.ts`, `calendar/service.ts`, `useChat.ts`, `AgentStackedCard.tsx`, `llm.ts`, `web-chat-access.ts`, `vitest`, `DeployEmailManage.tsx`, `DeployWhatsAppManage.tsx`, `AgentDetailAgentTab.tsx`, `react`, `inbound/route.ts`, `parseWebChatConfig`, `process-message.ts`, `NewAgentWizard.tsx`, `repull/context.ts`, `list-org-leads.ts`, `gmail-connection.ts`, `agent-chat-handler.ts`, `book-appointment-action.ts`, `sessions.ts`, `custom-form-action.ts`, `deploy-catalog.ts`, `package.json`, `AgentVariablesSheet.tsx`, `AgentDetailTabs.tsx`, `save-lead.ts`, `DeployInstagramManage.tsx`, `zernio/inbound.ts`, `AgentDetailSecurityTab`, `channels.ts`, `prisma.ts`, `actions/knowledge.ts`?**
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
+- **What connects `AI_FAILURE`, `NEGATIVE_SENTIMENT`, `UNSUPPORTED_REQUEST` to the rest of the system?**
   _8 weakly-connected nodes found - possible missing edges._
 - **Should `logServerWarning` be split into smaller, more focused modules?**
-  _Cohesion score 0.11829268292682926 - nodes in this community are weakly interconnected._
-- **Why does `next` connect `getOrgPrismaId` to `next-intl`, `getOrgPrismaId`, `Button`, `ChatWidget.tsx`, `@prisma/client`, `email-inbound-addresses.ts`, `DeployEmailManage.tsx`, `zod`, `ConversationDetailSheet.tsx`, `AgentDetailAgentTab.tsx`, `brand.ts`, `server/index.ts`, `calendar/connect.ts`, `agents.ts`, `web-chat-config.ts`, `repull/connect.ts`, `geist`, `KnowledgeBaseClient.tsx`, `AgentDetailTabs.tsx`, `shopify.ts`, `inbound.test.ts`, `package.json`, `useChat.ts`, `AgentDetailTabs.tsx`, `updateAgentDeployment`, `loadDeployAgent`, `chat/transcribe/route.ts`, `DeployEmailManage.tsx`, `DeployWhatsAppManage.tsx`, `zernio.ts`, `DeployMessengerManage.tsx`, `AgentDetailAgentTab.tsx`, `repull.ts`, `AppIcon`, `ThreeWaysSection.tsx`, `inbound/route.ts`, `components.json`, `NewAgentWizard.tsx`, `logServerError`, `migrate-suggested-messages.ts`, `ChatWidgetFloating.tsx`, `gmail-connection.ts`, `retention.ts`, `agent-chat-handler.ts`, `book-appointment-action.ts`, `sessions.ts`, `deploy-catalog.ts`, `with`, `AgentVariablesSheet.tsx`, `AgentDetailAnalyticsTab.tsx`, `stt.ts`, `processMessage`, `zernio/inbound.ts`, `seed.ts`, `verify-ai-visibility.mjs`, `middleware.ts`, `channels.ts`, `api-config.ts`, `prisma.ts`, `phone-connection.ts`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
-- **Should `next-intl` be split into smaller, more focused modules?**
-  _Cohesion score 0.06497849976110846 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `next-intl` to `agent-tests.ts`, `ChatVisual.tsx`, `cn`, `getOrgPrismaId`, `Button`, `ChatWidget.tsx`, `phone-connection.ts`, `ChatWidgetSettingRow`, `@prisma/client`, `AgentDetailAgentTab.tsx`, `DeployChatWidgetManage.tsx`, `DeployEmailManage.tsx`, `ConversationDetailSheet.tsx`, `seed-product-assistant.ts`, `agents.ts`, `DeployHelpPageManage.tsx`, `collect-leads-action.ts`, `agent-detail-types.ts`, `CollectLeadsActionSheet.tsx`, `DotMatrixHands`, `ChatWidget`, `KnowledgeBaseClient.tsx`, `package.json`, `tts.ts`, `useRouter`, `AgentDetailTabs.tsx`, `collect-leads-action.ts`, `DeployChatWidgetManage.tsx`, `DeployWhatsAppManage.tsx`, `zernio.ts`, `DeployMessengerManage.tsx`, `AgentDetailAgentTab.tsx`, `repull.ts`, `AppIcon`, `ThreeWaysSection.tsx`, `twilio/client.ts`, `components.json`, `NewAgentWizard.tsx`, `shopify/callback/route.ts`, `deploy-catalog.ts`, `with`, `AgentVariablesSheet.tsx`, `AgentDetailAnalyticsTab.tsx`, `verify-ai-visibility.mjs`, `useRouter`, `ChatTimeSlotPicker.tsx`, `zernio/inbound.ts`, `HostawayDeployPage.tsx`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+  _Cohesion score 0.1349206349206349 - nodes in this community are weakly interconnected._
+- **Why does `cn()` connect `cn` to `AppIcon`, `cn`, `useRouter`, `LiveMonitorClient.tsx`, `ChatWidget.tsx`, `DeployChatWidgetManage.tsx`, `WidgetEmbedSnippetSection.tsx`, `ConversationDetailSheet.tsx`, `chart.tsx`, `next-intl`, `HelpPageShell.tsx`, `HeroVoiceSpheres.tsx`, `stats-bold.tsx`, `web-chat-config.ts`, `CustomButtonsEditor.tsx`, `Input`, `ChatWidget`, `AgentDetailKnowledgeTab.tsx`, `loading-state.tsx`, `AgentTestsPanel.tsx`, `PhoneCallPreviewPanel.tsx`, `useChat.ts`, `StartStep.tsx`, `ChatWidgetSuggestedMessages`, `DeployWhatsAppManage.tsx`, `DeployMessengerManage.tsx`, `AgentDetailAgentTab.tsx`, `react`, `ThreeWaysSection.tsx`, `twilio/client.ts`, `components.json`, `NewAgentWizard.tsx`, `list-org-leads.ts`, `compilerOptions`, `deploy-catalog.ts`, `with`, `AgentVariablesSheet.tsx`, `AgentDetailAnalyticsTab.tsx`, `AgentDetailTabs.tsx`, `DeployInstagramManage.tsx`, `KnowledgeBaseClient.tsx`, `verify-ai-visibility.mjs`, `CustomFormActionSheet.tsx`, `channels.ts`, `api-config.ts`, `InboxClient.tsx`, `actions/knowledge.ts`?**
+  _High betweenness centrality (0.097) - this node is a cross-community bridge._
+- **Should `AppIcon` be split into smaller, more focused modules?**
+  _Cohesion score 0.1036077705827937 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `agent-tests.ts`, `AppIcon`, `cn`, `useRouter`, `LiveMonitorClient.tsx`, `ChatWidget.tsx`, `phone-connection.ts`, `pricing/page.tsx`, `@prisma/client`, `DeployChatWidgetManage.tsx`, `WidgetEmbedSnippetSection.tsx`, `DeployEmailManage.tsx`, `DeployEmailManage.tsx`, `ConversationDetailSheet.tsx`, `cn`, `seed-product-assistant.ts`, `next-intl`, `HelpPageShell.tsx`, `HeroVoiceSpheres.tsx`, `ChatVisual.tsx`, `chart.tsx`, `ResolutionChart.tsx`, `DeployHelpPageManage.tsx`, `collect-leads-action.ts`, `CustomButtonsEditor.tsx`, `Input`, `DotMatrixHands`, `ChatWidget`, `AgentDetailKnowledgeTab.tsx`, `KnowledgeBaseClient.tsx`, `AgentTestsPanel.tsx`, `loading-state.tsx`, `PhoneCallPreviewPanel.tsx`, `dependencies`, `useChat.ts`, `loadDeployAgent`, `plan-features.ts`, `DeployWhatsAppManage.tsx`, `zernio.ts`, `DeployMessengerManage.tsx`, `AgentDetailAgentTab.tsx`, `repull.ts`, `ThreeWaysSection.tsx`, `twilio/client.ts`, `NewAgentWizard.tsx`, `list-org-leads.ts`, `shopify/callback/route.ts`, `deploy-catalog.ts`, `package.json`, `with`, `AgentVariablesSheet.tsx`, `AgentDetailAnalyticsTab.tsx`, `AgentDetailTabs.tsx`, `DeployInstagramManage.tsx`, `KnowledgeBaseClient.tsx`, `verify-ai-visibility.mjs`, `CustomFormActionSheet.tsx`, `InboxClient.tsx`, `zernio/inbound.ts`, `HostawayDeployPage.tsx`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.06744956338452274 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08033362598770852 - nodes in this community are weakly interconnected._

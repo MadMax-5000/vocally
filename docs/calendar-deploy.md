@@ -13,7 +13,7 @@ Doctolib is not supported.
    - `https://www.googleapis.com/auth/calendar.calendarlist.readonly`
 3. OAuth client (Web application) authorized redirect URI:
    - `https://anselio.com/api/oauth/google-calendar/callback` (production)
-   - `http://localhost:3000/api/oauth/google-calendar/callback` for local dev only — do not use this URI in Vercel Production
+   - `http://localhost:3000/api/oauth/google-calendar/callback` for local dev only - do not use this URI in production
 4. Reuse `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
 This flow is **separate** from Gmail (`/api/oauth/google/callback`). A clinic can connect a calendar without connecting Gmail.

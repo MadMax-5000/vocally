@@ -1,7 +1,7 @@
 import { BRAND_URL } from "@/lib/constants/brand";
 
 function isProductionRuntime(): boolean {
-  return process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
+  return process.env.NODE_ENV === "production";
 }
 
 export function isLocalhostUrl(url: string): boolean {
@@ -28,13 +28,6 @@ export function getAppOrigin(): string {
   const envUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
   if (envUrl && isUsablePublicUrl(envUrl)) {
     return stripTrailingSlash(envUrl);
-  }
-  const vercel = process.env.VERCEL_URL?.trim();
-  if (vercel) {
-    const host = vercel.replace(/^https?:\/\//, "");
-    if (!isLocalhostUrl(`https://${host}`)) {
-      return `https://${host}`;
-    }
   }
   return BRAND_URL;
 }

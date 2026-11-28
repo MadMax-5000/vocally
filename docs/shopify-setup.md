@@ -41,7 +41,7 @@ SHOPIFY_SCOPES=read_products,read_orders,read_customers,read_legal_policies
 ```
 
 `NEXT_PUBLIC_APP_URL` must be the public HTTPS origin (it falls back to
-`VERCEL_URL` and then the brand URL): the OAuth redirect, webhook URLs, app proxy
+the brand URL): the OAuth redirect, webhook URLs, app proxy
 target and widget URL are all derived from it.
 
 Scopes:

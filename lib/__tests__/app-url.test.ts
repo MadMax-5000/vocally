@@ -25,22 +25,18 @@ describe("getAppOrigin", () => {
 
   it("uses NEXT_PUBLIC_APP_URL in development even when it is localhost", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("VERCEL_ENV", "");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000");
     expect(getAppOrigin()).toBe("http://localhost:3000");
   });
 
   it("ignores localhost NEXT_PUBLIC_APP_URL in production", () => {
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000");
-    vi.stubEnv("VERCEL_URL", "");
     expect(getAppOrigin()).toBe(BRAND_URL);
   });
 
   it("uses the public production origin when configured", () => {
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://anselio.com/");
     expect(getAppOrigin()).toBe("https://anselio.com");
   });
@@ -64,9 +60,7 @@ describe("getRequestOrigin", () => {
 
   it("does not return localhost in production", () => {
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "http://localhost:3000");
-    vi.stubEnv("VERCEL_URL", "");
     const req = new Request("http://localhost:3000/api/connect/callback", {
       headers: {
         host: "localhost:3000",
@@ -85,7 +79,6 @@ describe("resolveRedirectUri", () => {
 
   it("keeps an explicit localhost URI in development", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("VERCEL_ENV", "");
     expect(
       resolveRedirectUri(
         "http://localhost:3000/api/oauth/google/callback",
@@ -96,7 +89,6 @@ describe("resolveRedirectUri", () => {
 
   it("replaces an explicit localhost URI in production", () => {
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("VERCEL_ENV", "production");
     vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://anselio.com");
     expect(
       resolveRedirectUri(
