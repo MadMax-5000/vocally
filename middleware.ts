@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { defaultLocale } from './i18n/config';
@@ -35,7 +36,7 @@ export default clerkMiddleware(async (auth, req) => {
   const host = req.headers.get("host") ?? "";
   if (host.startsWith("www.")) {
     const { pathname, search } = req.nextUrl;
-    return Response.redirect(`https://${host.slice(4)}${pathname}${search}`, 301);
+    return NextResponse.redirect(`https://${host.slice(4)}${pathname}${search}`, 301);
   }
 
   if (isWebhookRoute(req) || isApiRoute(req)) return;
