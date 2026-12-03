@@ -1,4 +1,18 @@
 {
+  "seoPages": {
+    "eyebrowComparison": "Comparaison",
+    "eyebrowSolution": "Solutions",
+    "tableCriteria": "Ce qui décide",
+    "faqTitle": "Questions fréquentes",
+    "relatedTitle": "Pages liées",
+    "reviewed": "Informations vérifiées le {date}",
+    "ctaPrimary": "Commencer",
+    "ctaSecondary": "Voir les tarifs",
+    "allComparisons": "Toutes les comparaisons",
+    "allSolutions": "Toutes les solutions",
+    "chooseOtherTitle": "Quand {name} est le meilleur choix",
+    "chooseAnselioTitle": "Quand Anselio est le meilleur choix"
+  },
   "metadata": {
     "description": "Anselio crée des agents IA qui gèrent le chat, l'e-mail et la voix en arabe, français et anglais — pour les entreprises marocaines, de bout en bout.",
     "home": {

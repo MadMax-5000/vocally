@@ -30,6 +30,16 @@ const isI18nRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  // One host only: www.* is a duplicate of the apex and splits link equity.
+  const host = req.headers.get("host") ?? "";
+  if (host.startsWith("www.")) {
+    const url = req.nextUrl.clone();
+    url.host = host.slice(4);
+    url.protocol = "https:";
+    url.port = "";
+    return Response.redirect(url, 301);
+  }
+
   if (isWebhookRoute(req) || isApiRoute(req)) return;
 
   const session = await auth();

@@ -1,4 +1,18 @@
 {
+  "seoPages": {
+    "eyebrowComparison": "مقارنة",
+    "eyebrowSolution": "حلول",
+    "tableCriteria": "ما يحسم الاختيار",
+    "faqTitle": "أسئلة شائعة",
+    "relatedTitle": "صفحات ذات صلة",
+    "reviewed": "تم التحقق من المعلومات في {date}",
+    "ctaPrimary": "ابدأ الآن",
+    "ctaSecondary": "عرض الأسعار",
+    "allComparisons": "كل المقارنات",
+    "allSolutions": "كل الحلول",
+    "chooseOtherTitle": "متى يكون {name} الخيار الأفضل",
+    "chooseAnselioTitle": "متى يكون أنسيليو الخيار الأفضل"
+  },
   "metadata": {
     "description": "Anselio يبني وكلاء ذكاء اصطناعي يديرون الدردشة والبريد والصوت بالعربية والفرنسية والإنجليزية — لحل طلبات زبائن الشركات المغربية من البداية إلى النهاية.",
     "home": {

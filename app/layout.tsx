@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { clerkLocalizationForLocale } from "@/lib/clerk/localization";
 import { BRAND_NAME } from "@/lib/constants/brand";
 import { getLocale } from "next-intl/server";
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
   metadataBase: SITE_METADATA_BASE,
   title: BRAND_NAME,
   verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
     other: {
       "facebook-domain-verification": "qmpiaomgr6t1kzar7bomnz1kkve7yr",
     },
@@ -70,6 +74,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             },
           }}
         />
+        <GoogleAnalytics />
       </body>
     </html>
   );

@@ -236,6 +236,78 @@ export const ANSELIO_PAGES: readonly { path: string; title: string; summary: str
       "Anselio against a traditional IVR phone menu and against international voice AI platforms, with the criteria that decide the choice.",
   },
   {
+    path: "/solutions",
+    title: "Solutions by use case",
+    summary:
+      "How Moroccan businesses use Anselio: customer service, WhatsApp in Darija, AI phone agents, e-commerce, clinics and hotels.",
+  },
+  {
+    path: "/solutions/ai-customer-service-morocco",
+    title: "AI customer service in Morocco",
+    summary:
+      "One multilingual agent across chat, email, WhatsApp and Moroccan phone numbers, built and billed in Morocco.",
+  },
+  {
+    path: "/solutions/whatsapp-chatbot-darija",
+    title: "WhatsApp chatbot in Darija",
+    summary:
+      "A WhatsApp agent that answers in Darija, books appointments, captures leads and escalates to a human.",
+  },
+  {
+    path: "/solutions/ai-phone-agent-morocco",
+    title: "AI phone agent on Moroccan numbers",
+    summary:
+      "Inbound AI voice calls on a +212 number, with human handoff and a transcript.",
+  },
+  {
+    path: "/solutions/ecommerce",
+    title: "AI support for e-commerce",
+    summary:
+      "Order, delivery and return questions answered on WhatsApp, chat and email without growing the queue.",
+  },
+  {
+    path: "/solutions/clinics",
+    title: "AI receptionist for clinics",
+    summary:
+      "Appointment requests, opening hours and preparation questions handled in Darija and French.",
+  },
+  {
+    path: "/solutions/hotels",
+    title: "AI guest messaging for hotels",
+    summary:
+      "Guest questions and stay requests across WhatsApp, chat and email, in the guest's language.",
+  },
+  {
+    path: "/compare/vapi",
+    title: "Anselio vs Vapi",
+    summary:
+      "A dated comparison of a developer voice API with a finished multilingual support platform.",
+  },
+  {
+    path: "/compare/retell-ai",
+    title: "Anselio vs Retell AI",
+    summary:
+      "A dated comparison of voice-agent builder tooling with a finished support product.",
+  },
+  {
+    path: "/compare/intercom-fin",
+    title: "Anselio vs Intercom Fin",
+    summary:
+      "A dated comparison of an English-first helpdesk AI with a Morocco-first support platform.",
+  },
+  {
+    path: "/compare/crisp",
+    title: "Anselio vs Crisp",
+    summary:
+      "A dated comparison of a multichannel shared inbox with an AI-first Moroccan support platform.",
+  },
+  {
+    path: "/compare/tidio",
+    title: "Anselio vs Tidio",
+    summary:
+      "A dated comparison of an SMB chat tool with a multichannel Moroccan support platform.",
+  },
+  {
     path: "/about",
     title: "About Anselio",
     summary: "Company facts, who the product is for and how it is positioned.",

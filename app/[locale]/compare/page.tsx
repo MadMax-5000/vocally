@@ -5,7 +5,9 @@ import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { MarketingHeader } from "@/components/marketing/MarketingHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/routing";
+import type { Locale } from "@/i18n/config";
 import { BRAND_NAME } from "@/lib/constants/brand";
+import { COMPARISONS } from "@/lib/seo/content/comparisons";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { localizedPageMetadata } from "@/lib/seo/metadata";
 
@@ -42,6 +44,7 @@ export default async function ComparePage({
   params: { locale: string };
 }) {
   const t = await getTranslations("compare");
+  const tSeo = await getTranslations("seoPages");
 
   return (
     <main className="min-h-dvh bg-canvas text-ink">
@@ -142,6 +145,24 @@ export default async function ComparePage({
             </ul>
           </section>
         </div>
+
+        <section className="mt-16 max-w-[75ch]">
+          <h2 className="font-display text-display-sm tracking-tight text-ink">
+            {tSeo("allComparisons")}
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {COMPARISONS.map((comparison) => (
+              <li key={comparison.slug}>
+                <Link
+                  href={`/compare/${comparison.slug}`}
+                  className="text-body-md text-ink underline-offset-4 hover:text-muted hover:underline"
+                >
+                  {comparison.copy[locale as Locale].h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="mt-14 flex flex-wrap items-center gap-4">
           <Link

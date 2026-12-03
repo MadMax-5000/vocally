@@ -19,7 +19,7 @@ export const footerColumns: FooterColumn[] = [
   {
     id: "resources",
     links: [
-      { id: "solutions", href: "/#solutions" },
+      { id: "solutions", href: "/solutions" },
       { id: "faq", href: "/faq" },
       { id: "compare", href: "/compare" },
     ],

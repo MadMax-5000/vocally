@@ -16,12 +16,17 @@ export async function generateMetadata({
     titleOverride: searchParams.title,
   });
 
+  // Hosted help pages are per-customer, thin and can be rewritten with query params.
+  // Keep them out of the index so they cannot dilute the marketing pages.
+  const robots = { index: false, follow: true } as const;
+
   if (!data) {
-    return { title: "Help" };
+    return { title: "Help", robots };
   }
 
   return {
     title: data.settings.pageTitle,
+    robots,
     ...(data.settings.faviconUrl
       ? { icons: { icon: data.settings.faviconUrl } }
       : {}),

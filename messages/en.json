@@ -1,4 +1,18 @@
 {
+  "seoPages": {
+    "eyebrowComparison": "Comparison",
+    "eyebrowSolution": "Solutions",
+    "tableCriteria": "What decides it",
+    "faqTitle": "Common questions",
+    "relatedTitle": "Related pages",
+    "reviewed": "Information checked {date}",
+    "ctaPrimary": "Get started",
+    "ctaSecondary": "See pricing",
+    "allComparisons": "All comparisons",
+    "allSolutions": "All solutions",
+    "chooseOtherTitle": "When {name} is the better fit",
+    "chooseAnselioTitle": "When Anselio is the better fit"
+  },
   "metadata": {
     "description": "Anselio builds AI agents that handle chat, email, and voice in Arabic, French, and English — resolving customer issues end to end for Moroccan businesses.",
     "home": {

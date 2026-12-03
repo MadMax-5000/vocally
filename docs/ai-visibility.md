@@ -156,12 +156,15 @@ Assistants quote sentences, not pages. The structure that survives extraction:
 | Page | Why it exists |
 |---|---|
 | [`/[locale]/faq`](../app/%5Blocale%5D/faq/page.tsx) | Every answer open in HTML, grouped by intent, with `FAQPage` markup. The single best page to be quoted from. |
-| [`/[locale]/compare`](../app/%5Blocale%5D/compare/page.tsx) | Category-level comparison (Anselio vs IVR vs international voice AI) with criteria, plus an explicit "where it does not fit" block. No named competitor and no unverifiable claim. |
+| [`/[locale]/compare`](../app/%5Blocale%5D/compare/page.tsx) | Category-level comparison (Anselio vs IVR vs international voice AI) with criteria, plus an explicit "where it does not fit" block. |
+| [`/[locale]/compare/[slug]`](../app/%5Blocale%5D/compare/%5Bslug%5D/page.tsx) | Named comparisons (Vapi, Retell AI, Intercom Fin, Crisp, Tidio). Every competitor statement is dated and limited to what the vendor publishes about itself. |
+| [`/[locale]/solutions/[slug]`](../app/%5Blocale%5D/solutions/%5Bslug%5D/page.tsx) | Use-case and geo pages (Morocco, Darija WhatsApp, Moroccan voice, e-commerce, clinics, hotels). Same fact sheet, different query intent. |
 | [`/[locale]/about`](../app/%5Blocale%5D/about/page.tsx) | Entity facts: operator, location, product category, languages, compliance. Answers "what is X" and "who is X for". |
 
-All three are in the footer, the sitemap and `hreflang` alternates. Content lives in
-`messages/{en,fr,ar}.json` under the `faqPage`, `compare` and `about` namespaces — no hardcoded
-strings, per the project rules.
+All of them are in the footer, the sitemap and `hreflang` alternates. Short UI chrome lives in
+`messages/{en,fr,ar}.json` under the `seoPages` namespace; long-form body copy lives in
+`lib/seo/content/*` as typed, per-locale modules so a page and its metadata cannot drift apart.
+Competitor profiles are reviewed and re-dated rather than assumed current.
 
 ### Fact discipline
 
