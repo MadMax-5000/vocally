@@ -31,13 +31,11 @@ const isI18nRoute = createRouteMatcher([
 
 export default clerkMiddleware(async (auth, req) => {
   // One host only: www.* is a duplicate of the apex and splits link equity.
+  // Build the target as a string; NextURL's host/protocol setters are read-only.
   const host = req.headers.get("host") ?? "";
   if (host.startsWith("www.")) {
-    const url = req.nextUrl.clone();
-    url.host = host.slice(4);
-    url.protocol = "https:";
-    url.port = "";
-    return Response.redirect(url, 301);
+    const { pathname, search } = req.nextUrl;
+    return Response.redirect(`https://${host.slice(4)}${pathname}${search}`, 301);
   }
 
   if (isWebhookRoute(req) || isApiRoute(req)) return;
