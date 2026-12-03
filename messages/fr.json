@@ -1,4 +1,25 @@
 {
+  "blog": {
+    "eyebrow": "Journal",
+    "navBlog": "Articles",
+    "navSolutions": "Solutions",
+    "navPricing": "Tarifs",
+    "startFree": "Commencer",
+    "onThisPage": "Dans cet article",
+    "backToBlog": "Tous les articles",
+    "minRead": "{minutes} min de lecture",
+    "takeaway": "À retenir",
+    "furtherReading": "Pour aller plus loin",
+    "relatedTitle": "À lire aussi",
+    "ctaTitle": "Passez à la pratique",
+    "ctaBody": "Anselio répond sur le chat, l'e-mail et le téléphone en darija, arabe, français et anglais.",
+    "ctaPrimary": "Commencer gratuitement",
+    "ctaSecondary": "Voir les tarifs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "contact": "Contact",
+    "rights": "© {year} Anselio. Tous droits réservés."
+  },
   "seoPages": {
     "eyebrowComparison": "Comparaison",
     "eyebrowSolution": "Solutions",

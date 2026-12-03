@@ -308,6 +308,30 @@ export const ANSELIO_PAGES: readonly { path: string; title: string; summary: str
       "A dated comparison of an SMB chat tool with a multichannel Moroccan support platform.",
   },
   {
+    path: "/blog",
+    title: "Blog",
+    summary:
+      "Practical notes on multilingual AI support, channel strategy and running AI agents in Moroccan businesses.",
+  },
+  {
+    path: "/blog/darija-arabic-french-english-ai-agent",
+    title: "One AI agent in Darija, Arabic, French and English",
+    summary:
+      "Why Moroccan conversations switch language mid-sentence and what a multilingual agent has to get right.",
+  },
+  {
+    path: "/blog/whatsapp-or-phone-first-ai-channel",
+    title: "WhatsApp or phone? Choosing your first AI channel",
+    summary:
+      "How to choose the first channel to automate, and why WhatsApp and phone should share one agent.",
+  },
+  {
+    path: "/blog/ai-customer-service-morocco-checklist",
+    title: "AI customer service in Morocco: a practical checklist",
+    summary:
+      "Scope, knowledge, Darija, human handoff, pricing and metrics before buying an AI support agent.",
+  },
+  {
     path: "/about",
     title: "About Anselio",
     summary: "Company facts, who the product is for and how it is positioned.",

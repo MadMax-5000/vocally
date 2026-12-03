@@ -1,4 +1,25 @@
 {
+  "blog": {
+    "eyebrow": "Journal",
+    "navBlog": "Articles",
+    "navSolutions": "Solutions",
+    "navPricing": "Pricing",
+    "startFree": "Start free",
+    "onThisPage": "On this page",
+    "backToBlog": "All articles",
+    "minRead": "{minutes} min read",
+    "takeaway": "Key takeaway",
+    "furtherReading": "Further reading",
+    "relatedTitle": "Keep reading",
+    "ctaTitle": "Put these ideas to work",
+    "ctaBody": "Anselio answers chat, email and phone in Darija, Arabic, French and English.",
+    "ctaPrimary": "Start free",
+    "ctaSecondary": "See pricing",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "rights": "© {year} Anselio. All rights reserved."
+  },
   "seoPages": {
     "eyebrowComparison": "Comparison",
     "eyebrowSolution": "Solutions",

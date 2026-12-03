@@ -14,6 +14,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/pricing",
   "/faq",
   "/compare",
+  "/blog",
   "/about",
   "/contact",
   "/contact/sales",
@@ -104,18 +105,44 @@ export function pageMetadata({
   title,
   description,
   absoluteTitle = false,
+  article,
 }: {
   locale: string;
   path: string;
   title: string;
   description: string;
   absoluteTitle?: boolean;
+  article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
 }): Metadata {
   const pathname = localizedPath(locale, path);
   const url = new URL(pathname, SITE_METADATA_BASE).toString();
   const ogLocale = OG_LOCALE[locale as Locale] ?? OG_LOCALE.en;
   const resolvedTitle = absoluteTitle ? title : `${title} | ${BRAND_NAME}`;
   const image = ogImage();
+
+  const openGraph: Metadata["openGraph"] = article
+    ? {
+        type: "article",
+        siteName: BRAND_NAME,
+        locale: ogLocale,
+        url,
+        title: resolvedTitle,
+        description,
+        images: [image],
+        publishedTime: article.publishedTime,
+        modifiedTime: article.modifiedTime,
+        tags: article.tags,
+        authors: [BRAND_NAME],
+      }
+    : {
+        type: "website",
+        siteName: BRAND_NAME,
+        locale: ogLocale,
+        url,
+        title: resolvedTitle,
+        description,
+        images: [image],
+      };
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -124,15 +151,7 @@ export function pageMetadata({
       canonical: pathname,
       languages: languageAlternates(path),
     },
-    openGraph: {
-      type: "website",
-      siteName: BRAND_NAME,
-      locale: ogLocale,
-      url,
-      title: resolvedTitle,
-      description,
-      images: [image],
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title: resolvedTitle,

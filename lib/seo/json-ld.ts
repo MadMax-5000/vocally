@@ -169,3 +169,73 @@ export function breadcrumbJsonLd(
     })),
   };
 }
+
+const BLOG_ID = `${BRAND_URL}/blog#blog`;
+
+export function blogJsonLd({
+  locale,
+  name,
+  description,
+  posts,
+}: {
+  locale: string;
+  name: string;
+  description: string;
+  posts: { path: string; title: string; description: string; published: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": BLOG_ID,
+    name,
+    description,
+    url: localizedUrl(locale, "/blog"),
+    inLanguage: locale,
+    publisher: { "@id": ORGANIZATION_ID },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.description,
+      datePublished: post.published,
+      url: localizedUrl(locale, post.path),
+      author: { "@id": ORGANIZATION_ID },
+    })),
+  };
+}
+
+export function blogPostingJsonLd({
+  locale,
+  path,
+  headline,
+  description,
+  published,
+  updated,
+  tags,
+}: {
+  locale: string;
+  path: string;
+  headline: string;
+  description: string;
+  published: string;
+  updated: string;
+  tags: string[];
+}) {
+  const url = localizedUrl(locale, path);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline,
+    description,
+    datePublished: published,
+    dateModified: updated,
+    inLanguage: locale,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: `${BRAND_URL}/images/og-default.png`,
+    keywords: tags.join(", "),
+    author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: BRAND_NAME },
+    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": BLOG_ID },
+  };
+}

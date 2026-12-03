@@ -45,3 +45,30 @@ export type HubCopy = {
   h1: string;
   intro: string;
 };
+
+export type BlogSection = {
+  /** Anchor id. Kept in English and identical across locales so deep links survive. */
+  id: string;
+  h2: string;
+  body: string[];
+  items?: string[];
+};
+
+export type BlogPostCopy = {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  tags: string[];
+  sections: BlogSection[];
+  takeaway: string;
+  links: { href: string; label: string }[];
+};
+
+export type BlogPost = {
+  slug: string;
+  /** ISO dates, used for BlogPosting markup and the sitemap. */
+  published: string;
+  updated: string;
+  copy: Record<Locale, BlogPostCopy>;
+};

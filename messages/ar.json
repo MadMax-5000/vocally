@@ -1,4 +1,25 @@
 {
+  "blog": {
+    "eyebrow": "مجلة",
+    "navBlog": "المقالات",
+    "navSolutions": "الحلول",
+    "navPricing": "الأسعار",
+    "startFree": "ابدأ مجاناً",
+    "onThisPage": "في هذا المقال",
+    "backToBlog": "كل المقالات",
+    "minRead": "{minutes} دقائق قراءة",
+    "takeaway": "الخلاصة",
+    "furtherReading": "للاستزادة",
+    "relatedTitle": "اقرأ أيضاً",
+    "ctaTitle": "حوّل هذه الأفكار إلى تطبيق",
+    "ctaBody": "يجيب أنسيليو على المحادثة والبريد والهاتف بالدارجة والعربية والفرنسية والإنجليزية.",
+    "ctaPrimary": "ابدأ مجاناً",
+    "ctaSecondary": "اطّلع على الأسعار",
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "contact": "اتصل بنا",
+    "rights": "© {year} أنسيليو. جميع الحقوق محفوظة."
+  },
   "seoPages": {
     "eyebrowComparison": "مقارنة",
     "eyebrowSolution": "حلول",
