@@ -1,4 +1,4 @@
-# Graph Report - Vocally  (2026-12-03)
+# Graph Report - Anselio  (2026-12-03)
 
 ## Corpus Check
 - 757 files · ~348,844 words

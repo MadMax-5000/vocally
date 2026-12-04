@@ -1,4 +1,4 @@
-# Graph Report - Vocally  (2026-11-14)
+# Graph Report - Anselio  (2026-11-14)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
