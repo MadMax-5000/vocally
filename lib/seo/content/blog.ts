@@ -99,6 +99,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "WhatsApp agent in Darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "AI phone agent on Moroccan numbers" },
+          { href: "/solutions/voice-chat-maroc", label: "Voice chat in Morocco (Maroc)" },
         ],
       },
       fr: {
@@ -161,6 +162,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "Agent WhatsApp en darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "Agent vocal sur numéros marocains" },
+          { href: "/solutions/voice-chat-maroc", label: "Voice chat au Maroc" },
         ],
       },
       ar: {
@@ -223,6 +225,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "وكيل واتساب بالدارجة" },
           { href: "/solutions/ai-phone-agent-morocco", label: "وكيل هاتفي على أرقام مغربية" },
+          { href: "/solutions/voice-chat-maroc", label: "دردشة صوتية في المغرب" },
         ],
       },
     },
@@ -293,6 +296,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "WhatsApp agent in Darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "AI phone agent on Moroccan numbers" },
+          { href: "/solutions/voice-chat-maroc", label: "Voice chat in Morocco (Maroc)" },
         ],
       },
       fr: {
@@ -356,6 +360,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "Agent WhatsApp en darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "Agent vocal sur numéros marocains" },
+          { href: "/solutions/voice-chat-maroc", label: "Voice chat au Maroc" },
         ],
       },
       ar: {
@@ -419,6 +424,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "وكيل واتساب بالدارجة" },
           { href: "/solutions/ai-phone-agent-morocco", label: "وكيل هاتفي على أرقام مغربية" },
+          { href: "/solutions/voice-chat-maroc", label: "دردشة صوتية في المغرب" },
         ],
       },
     },

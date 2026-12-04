@@ -1,3 +1,5 @@
+import { PHONE_OVERAGE_MAD, PHONE_PACK_INCLUDED_MINUTES } from "@/lib/billing/phone-addon";
+
 import type { Solution } from "./types";
 
 /**
@@ -7,6 +9,293 @@ import type { Solution } from "./types";
  * compliance. Do not add numbers or customer stories here that the company cannot show.
  */
 export const SOLUTIONS: Solution[] = [
+  {
+    slug: "voice-chat-maroc",
+    copy: {
+      en: {
+        title: "Maroc voice chat: talk to an AI in Darija",
+        description:
+          "Voice chat in Morocco with an AI agent that understands Darija, Arabic, French and English, answers on a +212 number and transfers to a human with the transcript.",
+        h1: "Maroc voice chat with an AI that speaks Darija",
+        intro:
+          "Anselio is an AI customer service platform for Moroccan businesses. Its voice agent answers a real phone call in Darija, Modern Standard Arabic, French or English, resolves the request or transfers it to your team with the full transcript.",
+        sections: [
+          {
+            h2: "What voice chat means in Morocco",
+            body: "Voice chat means speaking out loud to an AI instead of typing or listening to a keypad menu. In Morocco it covers two everyday cases: a customer calls a business and talks to an agent, and a team tests the same agent from the dashboard before it goes live. Anselio runs both on one agent and one knowledge base.",
+          },
+          {
+            h2: "Darija is the hard part",
+            body: "Moroccan callers switch language mid-sentence: Darija for the request, French for a price or a date, Arabic for a name or an address. A voice agent has to detect the language on every turn and answer in it. Asking a caller to press 1 for Arabic breaks the conversation before it starts.",
+            items: [
+              "Answer in the language of the last sentence, not the first.",
+              "Keep spoken answers to one to three sentences.",
+              "Accept Darija written in Arabic script and in Latin script.",
+            ],
+          },
+          {
+            h2: "What a call actually sounds like",
+            body: "A voice chat session is short by design. The agent asks one thing at a time, confirms anything it is about to do, and never reads a paragraph down the phone.",
+            items: [
+              "The caller dials the +212 number, or your existing line forwards to it.",
+              "A recording-consent message plays before anything is captured.",
+              "The agent greets the caller, detects the language and listens for the request.",
+              "It answers from your documents, or performs the action: booking, lead capture, order status.",
+              "If the request is outside its scope, it transfers the call to a human with the transcript.",
+              "Every call ends with a summary and a searchable transcript in the dashboard.",
+            ],
+          },
+          {
+            h2: "A real Moroccan number, not a foreign one",
+            body: `On the Pro plan Anselio provisions a Moroccan +212 number and includes ${PHONE_PACK_INCLUDED_MINUTES} AI voice minutes per month. Beyond that, voice is billed at ${PHONE_OVERAGE_MAD} MAD per minute, excluding 20% VAT. A business that wants to keep its current line forwards it to the Anselio number through its carrier.`,
+          },
+          {
+            h2: "Sensitive input goes to the keypad",
+            body: "PINs, card numbers and passwords should never be spoken, and an AI that asks for them out loud is a liability. Anselio routes those steps to the keypad, keeps them out of the transcript, and opens every call with a recording notice. Recordings are stored privately, never in a public bucket.",
+          },
+          {
+            h2: "Voice chat versus a phone menu",
+            body: "An IVR asks callers to choose from a list someone predicted in advance. A conversational agent lets them say what they need, interrupt, change their mind and ask a follow-up. The menu resolves the paths it was built for; the agent handles the long tail and escalates the rest.",
+            items: [
+              "No keypad tree to design or maintain.",
+              "Darija, French, Arabic and English in the same call.",
+              "A transcript and a quality score for every conversation.",
+            ],
+          },
+          {
+            h2: "Where voice chat does not fit",
+            body: "AI calling is built around Moroccan numbers, so it suits businesses that operate in Morocco. It is not a consumer social voice-chat app, and it cannot rescue a bad microphone or a call from a crowded street. For card payments, keep the keypad or send a payment link instead of reading digits aloud.",
+          },
+          {
+            h2: "How to hear it before you buy",
+            body: "Create an account, add your FAQ, delivery policy or price list, and test the agent in the dashboard. When the answers sound right, add the Moroccan number on Pro, forward your existing line, and review the first real calls in the transcript view.",
+          },
+        ],
+        faq: [
+          {
+            q: "What is voice chat in Morocco?",
+            a: "Voice chat is a spoken conversation with an AI agent instead of a keypad menu or a human queue. On Anselio a customer calls a Moroccan +212 number, speaks in Darija, Arabic, French or English, and the agent answers the question or performs the action.",
+          },
+          {
+            q: "Can I voice chat with an AI in Darija?",
+            a: "Yes. The voice agent detects Darija, Modern Standard Arabic, French and English on each turn and replies in the language the caller used. When confidence is low it offers a human rather than guessing.",
+          },
+          {
+            q: "Do I need a new phone number?",
+            a: "No. You can forward your existing business line to the Anselio number through your carrier, or use the +212 number that Anselio provisions on the Pro plan.",
+          },
+          {
+            q: "Which languages does the voice agent speak?",
+            a: "Moroccan Arabic (Darija), Modern Standard Arabic, French and English. It follows the language of the last thing the caller said.",
+          },
+          {
+            q: "Can the AI book an appointment during a call?",
+            a: "Yes. The agent can book appointments, capture a lead, take a message and look up an order or account, and it confirms the details before it acts.",
+          },
+          {
+            q: "What happens when the AI does not understand?",
+            a: "It transfers the call to a human with the transcript attached, or takes a message and creates a follow-up. It also escalates on low confidence, repeated failed attempts, and anything involving money, health or a complaint.",
+          },
+          {
+            q: "Are calls recorded?",
+            a: "Every call starts with a recording-consent message. Transcripts and summaries appear in the dashboard, recordings are stored privately, and the platform follows Moroccan law 09-08 and GDPR-aligned handling. Any caller can ask for a human at any time.",
+          },
+          {
+            q: "How much does a voice chat minute cost?",
+            a: `The Pro plan includes ${PHONE_PACK_INCLUDED_MINUTES} AI voice minutes per month with one Moroccan number. Additional minutes are billed at ${PHONE_OVERAGE_MAD} MAD per minute, excluding 20% VAT; current plan prices are on the pricing page.`,
+          },
+        ],
+      },
+      fr: {
+        title: "Voice chat Maroc : parlez à une IA en darija",
+        description:
+          "Le voice chat au Maroc avec un agent IA qui comprend la darija, l'arabe, le français et l'anglais, répond sur un numéro +212 et transfère à un humain avec la transcription.",
+        h1: "Le voice chat au Maroc, avec une IA qui parle darija",
+        intro:
+          "Anselio est une plateforme de service client par IA pour les entreprises marocaines. Son agent vocal répond à un vrai appel téléphonique en darija, en arabe standard, en français ou en anglais, résout la demande ou la transfère à votre équipe avec la transcription complète.",
+        sections: [
+          {
+            h2: "Ce que veut dire voice chat au Maroc",
+            body: "Le voice chat, ou chat vocal, c'est parler à voix haute à une IA au lieu d'écrire ou d'écouter un menu à touches. Au Maroc, cela couvre deux cas du quotidien : un client appelle une entreprise et parle à un agent, et une équipe teste le même agent depuis le tableau de bord avant sa mise en ligne. Anselio fait les deux avec un seul agent et une seule base de connaissances.",
+          },
+          {
+            h2: "La darija, c'est le vrai obstacle",
+            body: "Les appelants marocains changent de langue en cours de phrase : la darija pour la demande, le français pour un prix ou une date, l'arabe pour un nom ou une adresse. L'agent doit détecter la langue à chaque tour et répondre dans celle-ci. Demander d'appuyer sur 1 pour l'arabe casse la conversation avant qu'elle commence.",
+            items: [
+              "Répondre dans la langue de la dernière phrase, pas de la première.",
+              "Limiter les réponses parlées à une à trois phrases.",
+              "Accepter la darija en écriture arabe et en écriture latine.",
+            ],
+          },
+          {
+            h2: "À quoi ressemble un appel",
+            body: "Une session de voice chat est courte par construction. L'agent pose une question à la fois, confirme ce qu'il s'apprête à faire, et ne lit jamais un paragraphe au téléphone.",
+            items: [
+              "L'appelant compose le numéro +212, ou sa ligne existante y est renvoyée.",
+              "Un message de consentement à l'enregistrement passe avant toute capture.",
+              "L'agent salue, détecte la langue et écoute la demande.",
+              "Il répond à partir de vos documents, ou exécute l'action : rendez-vous, capture de lead, suivi de commande.",
+              "Si la demande sort de son périmètre, il transfère l'appel à un humain avec la transcription.",
+              "Chaque appel se termine par un résumé et une transcription consultable dans le tableau de bord.",
+            ],
+          },
+          {
+            h2: "Un vrai numéro marocain",
+            body: `Avec le plan Pro, Anselio fournit un numéro marocain +212 et inclut ${PHONE_PACK_INCLUDED_MINUTES} minutes vocales IA par mois. Au-delà, la voix est facturée ${PHONE_OVERAGE_MAD} MAD par minute, hors TVA de 20 %. Une entreprise qui garde sa ligne actuelle la renvoie vers le numéro Anselio via son opérateur.`,
+          },
+          {
+            h2: "Les données sensibles passent par le clavier",
+            body: "Les codes PIN, numéros de carte et mots de passe ne doivent jamais être dictés, et une IA qui les demande à voix haute est un risque. Anselio renvoie ces étapes vers le clavier, les garde hors de la transcription et ouvre chaque appel par un message d'enregistrement. Les enregistrements sont stockés en privé, jamais dans un bucket public.",
+          },
+          {
+            h2: "Voice chat ou menu téléphonique",
+            body: "Un IVR demande d'abord de choisir dans une liste prévue à l'avance. Un agent conversationnel laisse l'appelant dire ce qu'il veut, interrompre, changer d'avis et poser une question de suivi. Le menu résout les chemins pour lesquels il a été construit ; l'agent traite le reste et escalade.",
+            items: [
+              "Aucune arborescence de touches à concevoir ni à maintenir.",
+              "Darija, français, arabe et anglais dans le même appel.",
+              "Une transcription et un score qualité pour chaque conversation.",
+            ],
+          },
+          {
+            h2: "Là où le voice chat ne convient pas",
+            body: "L'appel IA repose sur des numéros marocains : il vise les entreprises qui opèrent au Maroc. Ce n'est pas une application grand public de chat vocal entre particuliers, et il ne corrige pas un mauvais micro ni un appel depuis une rue bruyante. Pour les paiements par carte, gardez le clavier ou envoyez un lien de paiement.",
+          },
+          {
+            h2: "L'écouter avant d'acheter",
+            body: "Créez un compte, ajoutez votre FAQ, votre politique de livraison ou votre liste de prix, et testez l'agent dans le tableau de bord. Quand les réponses sont justes, ajoutez le numéro marocain avec le plan Pro, renvoyez votre ligne, et relisez les premiers appels réels dans les transcriptions.",
+          },
+        ],
+        faq: [
+          {
+            q: "Qu'est-ce que le voice chat au Maroc ?",
+            a: "Le voice chat est une conversation parlée avec un agent IA, au lieu d'un menu à touches ou d'une file d'attente humaine. Sur Anselio, le client appelle un numéro marocain +212, parle en darija, arabe, français ou anglais, et l'agent répond ou exécute l'action.",
+          },
+          {
+            q: "Peut-on faire du voice chat avec une IA en darija ?",
+            a: "Oui. L'agent vocal détecte la darija, l'arabe standard, le français et l'anglais à chaque tour et répond dans la langue utilisée. Quand la confiance est faible, il propose un humain au lieu de deviner.",
+          },
+          {
+            q: "Faut-il un nouveau numéro ?",
+            a: "Non. Vous pouvez renvoyer votre ligne professionnelle actuelle vers le numéro Anselio via votre opérateur, ou utiliser le numéro +212 fourni avec le plan Pro.",
+          },
+          {
+            q: "Quelles langues parle l'agent vocal ?",
+            a: "Arabe marocain (darija), arabe standard, français et anglais. Il suit la langue de la dernière phrase de l'appelant.",
+          },
+          {
+            q: "L'IA peut-elle prendre un rendez-vous pendant l'appel ?",
+            a: "Oui. L'agent peut réserver un rendez-vous, capturer un lead, prendre un message et consulter une commande ou un compte, et il confirme les détails avant d'agir.",
+          },
+          {
+            q: "Que se passe-t-il si l'IA ne comprend pas ?",
+            a: "Elle transfère l'appel à un humain avec la transcription, ou prend un message et crée un suivi. Elle escalade aussi en cas de confiance faible, d'échecs répétés, et dès qu'il est question d'argent, de santé ou de réclamation.",
+          },
+          {
+            q: "Les appels sont-ils enregistrés ?",
+            a: "Chaque appel commence par un message de consentement à l'enregistrement. Les transcriptions et résumés apparaissent dans le tableau de bord, les enregistrements sont stockés en privé, et la plateforme suit la loi marocaine 09-08 et une gestion alignée sur le RGPD. Tout appelant peut demander un humain à tout moment.",
+          },
+          {
+            q: "Combien coûte une minute de voice chat ?",
+            a: `Le plan Pro inclut ${PHONE_PACK_INCLUDED_MINUTES} minutes vocales IA par mois avec un numéro marocain. Les minutes supplémentaires sont facturées ${PHONE_OVERAGE_MAD} MAD par minute, hors TVA de 20 % ; les prix actuels des plans sont sur la page tarifs.`,
+          },
+        ],
+      },
+      ar: {
+        title: "دردشة صوتية في المغرب مع وكيل ذكي بالدارجة",
+        description:
+          "دردشة صوتية في المغرب مع وكيل ذكاء اصطناعي يفهم الدارجة والعربية والفرنسية والإنجليزية، يجيب على رقم +212 ويحوّل المكالمة إلى موظف بشري مع النص الكامل.",
+        h1: "دردشة صوتية بالذكاء الاصطناعي في المغرب، بالدارجة",
+        intro:
+          "أنسيليو منصة خدمة عملاء بالذكاء الاصطناعي للشركات المغربية. يجيب وكيلها الصوتي على مكالمة هاتفية حقيقية بالدارجة أو العربية الفصحى أو الفرنسية أو الإنجليزية، ويحل الطلب أو يحوّله إلى فريقك مع النص الكامل للمحادثة.",
+        sections: [
+          {
+            h2: "ماذا تعني الدردشة الصوتية في المغرب",
+            body: "الدردشة الصوتية تعني التحدث بصوت عالٍ إلى ذكاء اصطناعي بدل الكتابة أو الاستماع إلى قائمة أزرار. في المغرب تغطي حالتين يوميتين: عميل يتصل بشركة ويتحدث إلى وكيل، وفريق يختبر الوكيل نفسه من لوحة التحكم قبل نشره. يشغّل أنسيليو الحالتين بوكيل واحد وقاعدة معرفة واحدة.",
+          },
+          {
+            h2: "الدارجة هي الجزء الصعب",
+            body: "المتصل المغربي يغيّر اللغة في منتصف الجملة: الدارجة للطلب، الفرنسية للسعر أو التاريخ، العربية للاسم أو العنوان. على الوكيل أن يكتشف اللغة في كل جولة ويجيب بها. مطالبة المتصل بالضغط على 1 للعربية تقطع المحادثة قبل أن تبدأ.",
+            items: [
+              "أجب بلغة الجملة الأخيرة، لا الأولى.",
+              "اجعل الإجابات المنطوقة من جملة إلى ثلاث جمل.",
+              "اقبل الدارجة بالحرف العربي وبالحرف اللاتيني.",
+            ],
+          },
+          {
+            h2: "كيف تبدو المكالمة فعلياً",
+            body: "جلسة الدردشة الصوتية قصيرة بطبيعتها. يسأل الوكيل عن شيء واحد في كل مرة، ويؤكد ما سيفعله، ولا يقرأ فقرة كاملة على الهاتف.",
+            items: [
+              "يتصل العميل برقم +212، أو يُحوَّل خطه الحالي إليه.",
+              "تُشغَّل رسالة الموافقة على التسجيل قبل تسجيل أي شيء.",
+              "يرحّب الوكيل بالمتصل، ويكتشف اللغة، ويستمع إلى الطلب.",
+              "يجيب من مستنداتك، أو ينفّذ الإجراء: حجز موعد، تسجيل عميل محتمل، حالة طلب.",
+              "إذا خرج الطلب عن نطاقه، يحوّل المكالمة إلى موظف بشري مع النص الكامل.",
+              "تنتهي كل مكالمة بملخص ونص قابل للبحث في لوحة التحكم.",
+            ],
+          },
+          {
+            h2: "رقم مغربي حقيقي",
+            body: `مع خطة Pro يوفّر أنسيليو رقماً مغربياً +212 ويشمل ${PHONE_PACK_INCLUDED_MINUTES} دقيقة صوتية بالذكاء الاصطناعي شهرياً. وما زاد عن ذلك يُحاسَب عليه بـ ${PHONE_OVERAGE_MAD} دراهم للدقيقة، دون احتساب ضريبة القيمة المضافة 20%. والشركة التي تريد الاحتفاظ بخطها الحالي تحوّله إلى رقم أنسيليو عبر مشغّلها.`,
+          },
+          {
+            h2: "البيانات الحساسة عبر لوحة المفاتيح",
+            body: "رموز PIN وأرقام البطاقات وكلمات المرور لا تُقال صوتياً أبداً، والذكاء الاصطناعي الذي يطلبها بصوت عالٍ يمثّل خطراً. يوجّه أنسيليو هذه الخطوات إلى لوحة المفاتيح، ويُبقيها خارج النص، ويفتتح كل مكالمة بإشعار التسجيل. تُخزَّن التسجيلات بشكل خاص، وليس في مساحة عامة.",
+          },
+          {
+            h2: "الدردشة الصوتية أم قائمة الهاتف",
+            body: "نظام IVR يطلب من المتصل الاختيار من قائمة أعدّها أحدهم مسبقاً. الوكيل الحواري يتركه يقول ما يريد، ويقاطع، ويغيّر رأيه، ويطرح سؤالاً لاحقاً. القائمة تحل المسارات التي بُنيت لها؛ الوكيل يتعامل مع الباقي ويحوّله.",
+            items: [
+              "لا شجرة أزرار لتصميمها أو صيانتها.",
+              "الدارجة والفرنسية والعربية والإنجليزية في المكالمة نفسها.",
+              "نص كامل ودرجة جودة لكل محادثة.",
+            ],
+          },
+          {
+            h2: "أين لا تناسب الدردشة الصوتية",
+            body: "المكالمات بالذكاء الاصطناعي مبنية على أرقام مغربية، لذا تناسب الشركات التي تعمل في المغرب. ليست تطبيق دردشة صوتية اجتماعية بين الأفراد، ولا تعالج ميكروفوناً سيئاً أو مكالمة من شارع مزدحم. للمدفوعات بالبطاقة، أبقِ لوحة المفاتيح أو أرسل رابط دفع بدل قراءة الأرقام بصوت عالٍ.",
+          },
+          {
+            h2: "استمع إليها قبل الشراء",
+            body: "أنشئ حساباً، وأضف الأسئلة الشائعة أو سياسة التوصيل أو قائمة الأسعار، واختبر الوكيل في لوحة التحكم. عندما تصبح الإجابات صحيحة، أضف الرقم المغربي مع خطة Pro، وحوّل خطك الحالي، وراجع أول المكالمات الحقيقية في النصوص.",
+          },
+        ],
+        faq: [
+          {
+            q: "ما هي الدردشة الصوتية في المغرب؟",
+            a: "الدردشة الصوتية محادثة منطوقة مع وكيل ذكاء اصطناعي بدل قائمة أزرار أو طابور بشري. في أنسيليو يتصل العميل برقم مغربي +212، ويتحدث بالدارجة أو العربية أو الفرنسية أو الإنجليزية، فيجيب الوكيل أو ينفّذ الإجراء.",
+          },
+          {
+            q: "هل يمكن الدردشة الصوتية مع ذكاء اصطناعي بالدارجة؟",
+            a: "نعم. يكتشف الوكيل الصوتي الدارجة والعربية الفصحى والفرنسية والإنجليزية في كل جولة ويجيب باللغة المستخدمة. وعندما تكون الثقة منخفضة يعرض موظفاً بشرياً بدل التخمين.",
+          },
+          {
+            q: "هل أحتاج إلى رقم جديد؟",
+            a: "لا. يمكنك تحويل خط عملك الحالي إلى رقم أنسيليو عبر مشغّلك، أو استخدام الرقم +212 الذي يوفره أنسيليو مع خطة Pro.",
+          },
+          {
+            q: "ما اللغات التي يتحدثها الوكيل الصوتي؟",
+            a: "العربية المغربية (الدارجة)، والعربية الفصحى، والفرنسية، والإنجليزية. ويتبع لغة آخر جملة قالها المتصل.",
+          },
+          {
+            q: "هل يمكن للذكاء الاصطناعي حجز موعد أثناء المكالمة؟",
+            a: "نعم. يمكنه حجز موعد، وتسجيل عميل محتمل، وأخذ رسالة، والاستعلام عن طلب أو حساب، ويؤكد التفاصيل قبل التنفيذ.",
+          },
+          {
+            q: "ماذا يحدث إذا لم يفهم الذكاء الاصطناعي؟",
+            a: "يحوّل المكالمة إلى موظف بشري مع النص الكامل، أو يأخذ رسالة وينشئ متابعة. ويحوّل أيضاً عند انخفاض الثقة أو تكرار الفشل، وعند أي موضوع يتعلق بالمال أو الصحة أو شكوى.",
+          },
+          {
+            q: "هل تُسجَّل المكالمات؟",
+            a: "تبدأ كل مكالمة برسالة موافقة على التسجيل. تظهر النصوص والملخصات في لوحة التحكم، وتُخزَّن التسجيلات بشكل خاص، وتتبع المنصة القانون المغربي 09-08 وممارسات متوافقة مع GDPR. ويمكن لأي متصل طلب موظف بشري في أي وقت.",
+          },
+          {
+            q: "كم تكلف دقيقة الدردشة الصوتية؟",
+            a: `تشمل خطة Pro ${PHONE_PACK_INCLUDED_MINUTES} دقيقة صوتية بالذكاء الاصطناعي شهرياً مع رقم مغربي واحد. وتُحاسَب الدقائق الإضافية بـ ${PHONE_OVERAGE_MAD} دراهم للدقيقة، دون ضريبة القيمة المضافة 20%؛ أما أسعار الخطط الحالية فهي في صفحة الأسعار.`,
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "ai-customer-service-morocco",
     copy: {

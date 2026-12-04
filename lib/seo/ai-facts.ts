@@ -86,7 +86,7 @@ export type Fact = { label: string; value: string };
 export const ANSELIO_FACTS = {
   /** Canonical one-line definition. Reused in metadata, JSON-LD and llms.txt. */
   summary:
-    "Anselio is an AI customer service platform for Moroccan businesses: AI agents that answer customers on website chat, email, WhatsApp, Instagram, Messenger, SMS and inbound phone calls, in Moroccan Arabic (Darija), Modern Standard Arabic, French and English.",
+    "Anselio is an AI customer service platform for Moroccan businesses: AI agents that answer customers on website chat, email, WhatsApp, Instagram, Messenger, SMS, inbound phone calls and voice chat, in Moroccan Arabic (Darija), Modern Standard Arabic, French and English.",
 
   /** Longer factual description, safe to quote verbatim. */
   description:
@@ -115,7 +115,7 @@ export const ANSELIO_FACTS = {
     "Instagram direct messages",
     "Facebook Messenger",
     "SMS (Pro and above)",
-    "Inbound AI voice calls on Moroccan numbers",
+    "Inbound AI voice calls and voice chat on Moroccan numbers",
     "REST API",
     "WordPress plugin",
   ],
@@ -252,6 +252,12 @@ export const ANSELIO_PAGES: readonly { path: string; title: string; summary: str
     title: "WhatsApp chatbot in Darija",
     summary:
       "A WhatsApp agent that answers in Darija, books appointments, captures leads and escalates to a human.",
+  },
+  {
+    path: "/solutions/voice-chat-maroc",
+    title: "Voice chat in Morocco",
+    summary:
+      "Spoken AI conversations on a Moroccan +212 number in Darija, Arabic, French and English, with human handoff and a transcript.",
   },
   {
     path: "/solutions/ai-phone-agent-morocco",

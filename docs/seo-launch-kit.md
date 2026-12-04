@@ -102,7 +102,7 @@ Claim `anselio-ai` (or another consistent suffix) on GitHub, X, Instagram and Fa
 - No paid "500 backlinks" packages, PBNs or link exchanges. On a new domain they cause more damage
   than the ranking they promise.
 - No invented reviews, ratings or `AggregateRating` markup until real reviews exist.
-- No doorway pages per city with near-identical text. The six `/solutions/*` pages are the
+- No doorway pages per city with near-identical text. The seven `/solutions/*` pages are the
   legitimate version of that play.
 - Do not change the one-line summary between profiles.
 
