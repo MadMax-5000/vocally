@@ -40,7 +40,8 @@ async function ensureVapiInboundCredential(): Promise<string> {
 
   // Check if we already have one stored
   const existing = await prisma.sipCredential.findFirst({
-    where: { name: "vocally-pbxme-inbound" },
+    // Also matches the legacy "-pbxme-inbound" row until its name is migrated.
+    where: { name: { endsWith: "-pbxme-inbound" } },
     select: { vapiCredentialId: true },
   });
 
@@ -53,7 +54,7 @@ async function ensureVapiInboundCredential(): Promise<string> {
   // For inbound, we just need the credential - no gateway IP needed
   // because PBXme will send calls to {credential_id}.sip.vapi.ai
   const vapiCredentialId = await createByoSipCredential({
-    name: "vocally-pbxme-inbound",
+    name: "anselio-pbxme-inbound",
     sipServer: "sip.vapi.ai", // Vapi's SIP endpoint
     sipUsername: "vapi", // Not used for inbound
     sipPassword: "vapi", // Not used for inbound
@@ -69,7 +70,7 @@ async function ensureVapiInboundCredential(): Promise<string> {
     await prisma.sipCredential.create({
       data: {
         orgId: platformOrg.id,
-        name: "vocally-pbxme-inbound",
+        name: "anselio-pbxme-inbound",
         sipServer: "sip.vapi.ai",
         sipUsername: "platform",
         sipPassword: "platform-shared",

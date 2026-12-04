@@ -24,7 +24,6 @@ import {
 const prisma = new PrismaClient();
 
 const ASSISTANT_AGENT_NAME = "Anselio Assistant";
-const LEGACY_ASSISTANT_NAMES = ["Vocally Assistant"];
 
 const ASSISTANT_DESCRIPTION =
   "Product assistant that helps visitors and users with questions about Anselio — features, setup, billing, and troubleshooting.";
@@ -125,7 +124,7 @@ async function main(): Promise<void> {
   const existing = await prisma.agent.findFirst({
     where: {
       orgId,
-      name: { in: [ASSISTANT_AGENT_NAME, ...LEGACY_ASSISTANT_NAMES] },
+      name: ASSISTANT_AGENT_NAME,
     },
     orderBy: { createdAt: "asc" },
   });

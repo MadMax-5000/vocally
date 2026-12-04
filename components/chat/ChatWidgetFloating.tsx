@@ -42,7 +42,7 @@ export type ChatWidgetFloatingProps = Omit<
 
 type DockStage = "collapsed" | "launcher" | "chat";
 
-const POPUP_DISMISS_KEY = "vocally-widget-popup-dismissed";
+const POPUP_DISMISS_KEY = "anselio-widget-popup-dismissed";
 
 const LAUNCHER_MAX_WIDTH: Record<ChatWidgetLauncherSize, number> = {
   md: 440,
