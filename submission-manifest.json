@@ -1,0 +1,42 @@
+{
+  "product": {
+    "name": "Anselio",
+    "slug": "anselio",
+    "domain": "anselio.com",
+    "url": "https://anselio.com",
+    "pricing_url": "https://anselio.com/pricing",
+    "contact_email": "contact@anselio.com",
+    "contact_page": "https://anselio.com/contact",
+    "privacy_url": "https://anselio.com/privacy",
+    "terms_url": "https://anselio.com/terms"
+  },
+  "copy": {
+    "tagline_40c": "AI voice and chat agents for Morocco",
+    "tagline_60c": "AI customer service agents in Arabic, French and English",
+    "awesome_list_bullet": "- [Anselio](https://anselio.com) - AI customer service agents for Moroccan businesses, in Darija, Arabic, French and English.",
+    "description_160c": "AI agents that answer chat, email and phone calls for Moroccan businesses in Darija, Arabic, French and English, then hand off with the full transcript.",
+    "description_500c": "Anselio is a customer service platform for Moroccan businesses. One AI agent answers website chat, WhatsApp, Instagram, Messenger, Airbnb, Booking.com, email and real phone calls on a +212 number, in Darija, Modern Standard Arabic, French or English. The agent works from your own knowledge base, books appointments, captures and qualifies leads, and looks up orders. When it cannot resolve a request, or the customer asks for a person, it transfers the conversation to your team with the full transcript and an AI summary. Supervisors see every conversation live, review automatic QA scores, and export reports. Plans are priced in Moroccan dirham and include a Moroccan phone number on the Pro plan.",
+    "key_features": [
+      "One AI agent across chat, WhatsApp, email and inbound phone calls",
+      "Darija, Modern Standard Arabic, French and English, switched mid-conversation",
+      "Real +212 phone number with 300 AI voice minutes on Pro",
+      "Human handoff with transcript, summary and sentiment",
+      "Knowledge base answers with lead capture and appointment booking",
+      "Live supervisor dashboard, automatic QA scoring and CSV export"
+    ]
+  },
+  "taxonomy": {
+    "primary_category": "AI Tools / Customer Support",
+    "tags": ["ai", "customer-support", "voice-ai", "chatbot", "whatsapp", "morocco", "multilingual", "ccaas"],
+    "competitors_replaced": ["Vapi", "Twilio", "Zendesk"],
+    "pricing_model": "Paid",
+    "starting_price_usd": 195,
+    "free_tier_details": "No free plan. Demo call booked on the contact page before purchase."
+  },
+  "assets": {
+    "favicon_64": "https://anselio.com/images/favicon.ico",
+    "logo_square_512": "https://anselio.com/images/logo-primary-color.png",
+    "og_image_1200x630": "https://anselio.com/images/og-default.png",
+    "screenshots_16x9": []
+  }
+}

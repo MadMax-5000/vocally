@@ -1,0 +1,24 @@
+{
+  "product": "anselio",
+  "updatedAt": "2026-12-05T12:20:00Z",
+  "entries": [
+    {
+      "name": "IndexNow (Bing, Yandex)",
+      "url": "https://api.indexnow.org",
+      "submissionUrl": "https://api.indexnow.org/indexnow",
+      "wave": 0,
+      "status": "submitted",
+      "submittedAt": "2026-12-05T12:15:00Z",
+      "notes": "84 sitemap URLs pushed, HTTP 200. Feeds Bing, which powers ChatGPT search."
+    },
+    {
+      "name": "Awesome Tools",
+      "url": "https://awesome.tools",
+      "submissionUrl": "https://awesome.tools/api/agent/submissions",
+      "wave": 1,
+      "status": "skipped_eligibility",
+      "submittedAt": "2026-12-05T12:10:00Z",
+      "notes": "Free listing requires DR 20 / 30 referring domains / 200 monthly visits. Anselio is DR 0. Revisit after wave 1."
+    }
+  ]
+}
