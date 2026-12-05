@@ -733,10 +733,10 @@
     "semantic_hash": ""
   },
   "components/chat/ChatWidgetFloating.tsx": {
-    "mtime": 1794222750.7665668,
-    "seen": 1794692621.717668,
-    "ast_hash": "8a4818923e327861db731434af5f4af4",
-    "semantic_hash": "8a4818923e327861db731434af5f4af4"
+    "mtime": 1796372429.2857318,
+    "seen": 1796424040.227248,
+    "ast_hash": "161a79b02c3cc04003cfeead8ff1e5c4",
+    "semantic_hash": ""
   },
   "components/chat/HelpCenterChat.tsx": {
     "mtime": 1794924038.1961193,
@@ -2515,10 +2515,10 @@
     "semantic_hash": "cac7fadc75567b9e1fbc3c2904cd4911"
   },
   "lib/ai/prompts/__tests__/product-assistant.test.ts": {
-    "mtime": 1792266157.5222676,
-    "seen": 1794692621.8350313,
-    "ast_hash": "052e35cf85b5d6b29c92f5c483c13150",
-    "semantic_hash": "052e35cf85b5d6b29c92f5c483c13150"
+    "mtime": 1796372753.6585083,
+    "seen": 1796424040.2292569,
+    "ast_hash": "19364c602e22bae7bb7e96f72f64469a",
+    "semantic_hash": ""
   },
   "lib/ai/prompts/agent-personality.ts": {
     "mtime": 1787914063.4378817,
@@ -3505,9 +3505,9 @@
     "semantic_hash": "3c9c5c2d20b961a44d6923113e201f54"
   },
   "lib/seo/ai-facts.ts": {
-    "mtime": 1796324927.912947,
-    "seen": 1796325487.0890856,
-    "ast_hash": "4696a59da46bb4c43c8de99368fae49e",
+    "mtime": 1796423924.588871,
+    "seen": 1796424040.229595,
+    "ast_hash": "4f6bb49922abae6b3267b6d9fe4e28a4",
     "semantic_hash": ""
   },
   "lib/seo/json-ld.ts": {
@@ -3667,9 +3667,9 @@
     "semantic_hash": "1987067ccc0918a57b46139e8f4e6f12"
   },
   "lib/telephony/provision.ts": {
-    "mtime": 1794927786.4892738,
-    "seen": 1795289070.7974687,
-    "ast_hash": "966803d19ed0f85e355473b42b55fe9f",
+    "mtime": 1796372436.3141534,
+    "seen": 1796424040.229595,
+    "ast_hash": "a941a86762b3a13f869c125fc381753d",
     "semantic_hash": ""
   },
   "lib/telephony/vapi-sip.ts": {
@@ -4000,10 +4000,10 @@
     "semantic_hash": "c8cf29fc9d78dd45fa45c8bb0e6bc24b"
   },
   "prisma/seed-product-assistant.ts": {
-    "mtime": 1793908375.9341497,
-    "seen": 1794692621.9535484,
-    "ast_hash": "1dcb0153e3cef5bcdb349edf26109f27",
-    "semantic_hash": "1dcb0153e3cef5bcdb349edf26109f27"
+    "mtime": 1796372429.317164,
+    "seen": 1796424040.2306366,
+    "ast_hash": "8028d5a07617ebf83824d10b96151b36",
+    "semantic_hash": ""
   },
   "prisma/seed.ts": {
     "mtime": 1778572047.4156902,
@@ -5104,9 +5104,9 @@
     "semantic_hash": ""
   },
   "lib/seo/content/solutions.ts": {
-    "mtime": 1796312019.657905,
-    "seen": 1796312419.9461942,
-    "ast_hash": "b910046f83cbc0205868ab1ceb7a14f2",
+    "mtime": 1796423924.588871,
+    "seen": 1796424040.229595,
+    "ast_hash": "3605b9ea4b3a1f71f30fed24b06d5a5b",
     "semantic_hash": ""
   },
   "lib/seo/content/types.ts": {
@@ -5164,9 +5164,9 @@
     "semantic_hash": ""
   },
   "lib/seo/content/blog.ts": {
-    "mtime": 1796325137.7894855,
-    "seen": 1796325487.0890856,
-    "ast_hash": "22dbf402d49fabd52008faf9da41e74a",
+    "mtime": 1796423828.667375,
+    "seen": 1796424040.229595,
+    "ast_hash": "c7f1de2cd4a155eebf29af967f093809",
     "semantic_hash": ""
   },
   "docs/ar-copy-review.md": {

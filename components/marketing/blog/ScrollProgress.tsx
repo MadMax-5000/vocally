@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Fixed orange line at the very top of a post, showing how far the reader has scrolled. */
+/** Fixed white line at the very top of a post, showing how far the reader has scrolled. */
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
 
@@ -32,7 +32,7 @@ export function ScrollProgress() {
 
   return (
     <div aria-hidden className="fixed inset-x-0 top-0 z-[60] flex h-[3px]">
-      <div className="h-full bg-primary" style={{ width: `${progress * 100}%` }} />
+      <div className="h-full bg-white" style={{ width: `${progress * 100}%` }} />
     </div>
   );
 }

@@ -39,7 +39,7 @@ export async function BlogLayout({ children }: { children: React.ReactNode }) {
 
           <Link
             href="/sign-up"
-            className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-button text-on-primary transition-colors hover:bg-primary-active"
+            className="inline-flex h-9 items-center justify-center rounded-md bg-white px-4 text-button text-ink transition-colors hover:bg-white/90"
           >
             {t("startFree")}
           </Link>

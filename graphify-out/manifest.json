@@ -3805,9 +3805,9 @@
     "semantic_hash": "a504ec666a43e4d60f7a56825cf4794e"
   },
   "messages/ar.json": {
-    "mtime": 1796325144.7631934,
-    "seen": 1796325487.0890856,
-    "ast_hash": "df1d3432bdf4048bd266762f2cbfc3e1",
+    "mtime": 1796424535.570366,
+    "seen": 1796424672.1259184,
+    "ast_hash": "db248350813c34b72d6db11ffaea88db",
     "semantic_hash": ""
   },
   "messages/dashboard/actions-ar.json": {
@@ -3958,15 +3958,15 @@
     "semantic_hash": ""
   },
   "messages/en.json": {
-    "mtime": 1796325144.7631934,
-    "seen": 1796325487.0890856,
-    "ast_hash": "5d043f15ec3abef4b29e03c8661957f2",
+    "mtime": 1796424535.570366,
+    "seen": 1796424672.1259184,
+    "ast_hash": "eadc74b760675c581094402982aa8f00",
     "semantic_hash": ""
   },
   "messages/fr.json": {
-    "mtime": 1796325144.7631934,
-    "seen": 1796325487.0890856,
-    "ast_hash": "ab7172bbbf6ce450eb62f7a5b471a934",
+    "mtime": 1796424535.570366,
+    "seen": 1796424672.1259184,
+    "ast_hash": "bad780f315c109e772409c1de2cad427",
     "semantic_hash": ""
   },
   "middleware.ts": {
@@ -5122,9 +5122,9 @@
     "semantic_hash": ""
   },
   "docs/seo-launch-kit.md": {
-    "mtime": 1796312268.32455,
-    "seen": 1796312419.952306,
-    "ast_hash": "bd80a5407808a0e67ab3e834e5330e95",
+    "mtime": 1796424109.1966188,
+    "seen": 1796424672.1259184,
+    "ast_hash": "f92500d149b360f64ba77aa01162069d",
     "semantic_hash": ""
   },
   "public/c4f1a8e2b7d3469a80e5c2f6b1d9374e.txt": {
@@ -5134,33 +5134,33 @@
     "semantic_hash": ""
   },
   "app/[locale]/blog/[slug]/page.tsx": {
-    "mtime": 1796325150.8944402,
-    "seen": 1796325487.080776,
-    "ast_hash": "babb300b0a1a429d1bfc6d366c4a58ec",
+    "mtime": 1796424502.709283,
+    "seen": 1796424672.123919,
+    "ast_hash": "e3e93dba3717faee33ca39f58197dd38",
     "semantic_hash": ""
   },
   "app/[locale]/blog/page.tsx": {
-    "mtime": 1796325051.878595,
-    "seen": 1796325487.080776,
-    "ast_hash": "c7369b1745f4d915004e7be36ff4a360",
+    "mtime": 1796424474.5319245,
+    "seen": 1796424672.123919,
+    "ast_hash": "9315182b74012b6490a1e02cff3484b9",
     "semantic_hash": ""
   },
   "components/marketing/blog/BlogLayout.tsx": {
-    "mtime": 1796324784.1201017,
-    "seen": 1796325487.0890856,
-    "ast_hash": "615964681161c5a1aeac4c28a565e0b6",
+    "mtime": 1796424517.267751,
+    "seen": 1796424672.1249187,
+    "ast_hash": "9ce57fb58195f9c26ddc7c42afc11167",
     "semantic_hash": ""
   },
   "components/marketing/blog/BlogTableOfContents.tsx": {
-    "mtime": 1796324806.6772418,
-    "seen": 1796325487.0890856,
-    "ast_hash": "168c12e507320a8eef6ec34f55c8a852",
+    "mtime": 1796424487.3324564,
+    "seen": 1796424672.1249187,
+    "ast_hash": "f8f8afb24d76d4b18b582848dc8e3484",
     "semantic_hash": ""
   },
   "components/marketing/blog/ScrollProgress.tsx": {
-    "mtime": 1796324784.1201017,
-    "seen": 1796325487.0890856,
-    "ast_hash": "63559582b002e21b0fdaa011fb2cc751",
+    "mtime": 1796424640.5814493,
+    "seen": 1796424672.1249187,
+    "ast_hash": "95b59b491c045210a3a9205a8da5637d",
     "semantic_hash": ""
   },
   "lib/seo/content/blog.ts": {
@@ -5173,6 +5173,30 @@
     "mtime": 1796317275.349994,
     "seen": 1796325487.0890856,
     "ast_hash": "477034caaaa51ce15fbcf401f2986eae",
+    "semantic_hash": ""
+  },
+  "components/marketing/blog/BlogIndex.tsx": {
+    "mtime": 1796424464.9322586,
+    "seen": 1796424672.1249187,
+    "ast_hash": "6b588bdfc963dfe71aa2e6d3748e26e9",
+    "semantic_hash": ""
+  },
+  "components/marketing/blog/BlogShare.tsx": {
+    "mtime": 1796424487.331753,
+    "seen": 1796424672.1249187,
+    "ast_hash": "c6289d78d0b224504c40c787f48cc6f6",
+    "semantic_hash": ""
+  },
+  "lib/blog/__tests__/gradient.test.ts": {
+    "mtime": 1796424450.0391252,
+    "seen": 1796424672.1249187,
+    "ast_hash": "c811e7f53e95d26e984a47dd3cc7666e",
+    "semantic_hash": ""
+  },
+  "lib/blog/gradient.ts": {
+    "mtime": 1796424450.0391252,
+    "seen": 1796424672.1249187,
+    "ast_hash": "2026aa9341d5f8b6bd3d1fae6bdd923e",
     "semantic_hash": ""
   },
   "package-lock.json": {

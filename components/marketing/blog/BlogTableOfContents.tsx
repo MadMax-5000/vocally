@@ -64,7 +64,7 @@ export function BlogTableOfContents({
 
   const links = (className: string) => (
     <ul className={className}>
-      {sections.map((section) => {
+      {sections.map((section, index) => {
         const isActive = section.id === active;
         return (
           <li key={section.id}>
@@ -73,18 +73,11 @@ export function BlogTableOfContents({
               onClick={go(section.id)}
               aria-current={isActive ? "location" : undefined}
               className={cn(
-                "flex gap-2.5 text-body-sm leading-snug transition-colors",
-                isActive ? "text-white" : "text-white/45 hover:text-white",
+                "block font-inter text-[14px] leading-snug transition-colors",
+                isActive ? "text-white" : "text-white/40 hover:text-white/70",
               )}
             >
-              <span
-                aria-hidden
-                className={cn(
-                  "mt-[7px] size-1.5 shrink-0 rounded-full transition-colors",
-                  isActive ? "bg-primary" : "bg-white/20",
-                )}
-              />
-              <span>{section.h2}</span>
+              {index + 1}. {section.h2}
             </a>
           </li>
         );
@@ -95,20 +88,19 @@ export function BlogTableOfContents({
   return (
     <>
       <aside className="hidden lg:block">
-        <nav aria-label={label} className="sticky top-8">
-          <p className="text-caption-uppercase text-white/40">{label}</p>
-          {links("mt-4 space-y-3 border-s border-white/10 ps-4")}
+        <nav aria-label={label} className="sticky top-10">
+          {links("space-y-4")}
         </nav>
       </aside>
 
-      <details className="group rounded-xl border border-white/10 bg-white/[0.02] p-4 lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-caption-uppercase text-white/60">
+      <details className="group lg:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between font-inter text-[14px] text-white/60">
           {label}
-          <span aria-hidden className="text-primary transition-transform group-open:rotate-45">
+          <span aria-hidden className="text-white/40 transition-transform group-open:rotate-45">
             +
           </span>
         </summary>
-        {links("mt-4 space-y-3")}
+        {links("mt-4 space-y-4")}
       </details>
     </>
   );
