@@ -67,6 +67,16 @@ export default async function SolutionPage({
         eyebrow={t("eyebrowSolution")}
         title={copy.h1}
         intro={copy.intro}
+        table={
+          copy.table
+            ? {
+                caption: copy.table.caption,
+                anselio: copy.table.columns[0],
+                other: copy.table.columns[1],
+                rows: copy.table.rows,
+              }
+            : undefined
+        }
         sections={copy.sections}
         faq={copy.faq}
         related={related}

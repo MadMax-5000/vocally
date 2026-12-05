@@ -25,11 +25,19 @@ export type Comparison = {
 
 export type SolutionSection = { h2: string; body?: string; items?: string[] };
 
+export type SolutionTable = {
+  caption: string;
+  /** Column headers, Anselio first. */
+  columns: [string, string];
+  rows: ComparisonRow[];
+};
+
 export type SolutionCopy = {
   title: string;
   description: string;
   h1: string;
   intro: string;
+  table?: SolutionTable;
   sections: SolutionSection[];
   faq: FaqItem[];
 };

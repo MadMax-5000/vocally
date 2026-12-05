@@ -5,7 +5,7 @@ import { BlogIndex, type BlogCard } from "@/components/marketing/blog/BlogIndex"
 import { BlogLayout } from "@/components/marketing/blog/BlogLayout";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Locale } from "@/i18n/config";
-import { blogGradient } from "@/lib/blog/gradient";
+import { blogGradientConfig } from "@/lib/blog/gradient";
 import { BLOG_HUB, BLOG_POSTS, formatBlogDate } from "@/lib/seo/content/blog";
 import { blogJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -48,7 +48,7 @@ export default async function BlogIndexPage({
     published: post.published,
     date: formatBlogDate(post.published, locale),
     category: postCopy.tags[0],
-    gradient: blogGradient(post.slug),
+    config: blogGradientConfig(post.slug),
   }));
 
   return (

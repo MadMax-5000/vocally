@@ -3988,9 +3988,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796312063.0579548,
-    "seen": 1796312419.952306,
-    "ast_hash": "10e9396effd44ae205d3462432068139",
+    "mtime": 1796463339.915862,
+    "seen": 1796463770.221328,
+    "ast_hash": "1f5e3730c5a381dc4fb6eea329167c97",
     "semantic_hash": ""
   },
   "postcss.config.js": {
@@ -5062,9 +5062,9 @@
     "semantic_hash": ""
   },
   "app/[locale]/solutions/[slug]/page.tsx": {
-    "mtime": 1796311980.365527,
-    "seen": 1796312419.9461942,
-    "ast_hash": "4a07784d3979443b9828e152b4843d8e",
+    "mtime": 1796463654.6872773,
+    "seen": 1796463770.221328,
+    "ast_hash": "07e8564b92ffea375e726e0a9b21f461",
     "semantic_hash": ""
   },
   "app/[locale]/solutions/page.tsx": {
@@ -5104,15 +5104,15 @@
     "semantic_hash": ""
   },
   "lib/seo/content/solutions.ts": {
-    "mtime": 1796423924.588871,
-    "seen": 1796424040.229595,
-    "ast_hash": "3605b9ea4b3a1f71f30fed24b06d5a5b",
+    "mtime": 1796463672.2061405,
+    "seen": 1796463770.221328,
+    "ast_hash": "d9247beea8aab797254631a6a877aff3",
     "semantic_hash": ""
   },
   "lib/seo/content/types.ts": {
-    "mtime": 1796325108.466403,
-    "seen": 1796325487.0890856,
-    "ast_hash": "a22bec0ec12d65d41baeff551f0fd0d8",
+    "mtime": 1796463654.6863275,
+    "seen": 1796463770.221328,
+    "ast_hash": "6a7ce5100f2faeaa1ab3dd85374edf44",
     "semantic_hash": ""
   },
   "scripts/indexnow.mjs": {
@@ -5140,9 +5140,9 @@
     "semantic_hash": ""
   },
   "app/[locale]/blog/page.tsx": {
-    "mtime": 1796424474.5319245,
-    "seen": 1796424672.123919,
-    "ast_hash": "9315182b74012b6490a1e02cff3484b9",
+    "mtime": 1796463564.2853026,
+    "seen": 1796463770.2203279,
+    "ast_hash": "d31270476c56def27c8f4414173b86bb",
     "semantic_hash": ""
   },
   "components/marketing/blog/BlogLayout.tsx": {
@@ -5176,9 +5176,9 @@
     "semantic_hash": ""
   },
   "components/marketing/blog/BlogIndex.tsx": {
-    "mtime": 1796424464.9322586,
-    "seen": 1796424672.1249187,
-    "ast_hash": "6b588bdfc963dfe71aa2e6d3748e26e9",
+    "mtime": 1796463564.281558,
+    "seen": 1796463770.221328,
+    "ast_hash": "7d6d1d258ee3195adee3dcbec64861db",
     "semantic_hash": ""
   },
   "components/marketing/blog/BlogShare.tsx": {
@@ -5188,21 +5188,21 @@
     "semantic_hash": ""
   },
   "lib/blog/__tests__/gradient.test.ts": {
-    "mtime": 1796424450.0391252,
-    "seen": 1796424672.1249187,
-    "ast_hash": "c811e7f53e95d26e984a47dd3cc7666e",
+    "mtime": 1796463629.3332517,
+    "seen": 1796463770.221328,
+    "ast_hash": "33cc8f589d035a3c29ed0d6e3a3940a7",
     "semantic_hash": ""
   },
   "lib/blog/gradient.ts": {
-    "mtime": 1796424450.0391252,
-    "seen": 1796424672.1249187,
-    "ast_hash": "2026aa9341d5f8b6bd3d1fae6bdd923e",
+    "mtime": 1796463555.2567656,
+    "seen": 1796463770.221328,
+    "ast_hash": "673c43e8e7397e08a1c949235e3a1e8e",
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1795033406.9910243,
-    "seen": 1795289070.7974687,
-    "ast_hash": "9f54cb8fd148ff9c370c663f3e383ccb",
+    "mtime": 1796463340.540996,
+    "seen": 1796463770.2226315,
+    "ast_hash": "09420ce39c7fbfa59bd0c5a6b33bf5ea",
     "semantic_hash": ""
   }
 }

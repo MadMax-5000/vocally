@@ -19,6 +19,37 @@ export const SOLUTIONS: Solution[] = [
         h1: "Maroc voice chat with an AI that speaks Darija",
         intro:
           "Anselio is an AI customer service platform for Moroccan businesses. Its voice agent answers a real phone call in Darija, Modern Standard Arabic, French or English, resolves the request or transfers it to your team with the full transcript.",
+        table: {
+          caption: "Voice chat compared with a keypad phone menu",
+          columns: ["Anselio voice chat", "Keypad menu (IVR)"],
+          rows: [
+            {
+              label: "Hours",
+              anselio: "24/7, including nights and holidays",
+              other: "24/7, but only the options already recorded",
+            },
+            {
+              label: "Language",
+              anselio: "Darija, Arabic, French and English, switched mid-call",
+              other: "One recorded language per menu branch",
+            },
+            {
+              label: "What it handles",
+              anselio: "Open questions, plus booking, lead capture and order lookup",
+              other: "Only the paths someone configured in advance",
+            },
+            {
+              label: "Handoff",
+              anselio: "Transfers to a human with the full transcript",
+              other: "A queue or callback with no context",
+            },
+            {
+              label: "Changes",
+              anselio: "Edit the knowledge base; no menu tree to rebuild",
+              other: "Re-record prompts and rewire the keypad tree",
+            },
+          ],
+        },
         sections: [
           {
             h2: "What voice chat means in Morocco",
@@ -113,6 +144,37 @@ export const SOLUTIONS: Solution[] = [
         h1: "Le voice chat au Maroc, avec une IA qui parle darija",
         intro:
           "Anselio est une plateforme de service client par IA pour les entreprises marocaines. Son agent vocal répond à un vrai appel téléphonique en darija, en arabe standard, en français ou en anglais, résout la demande ou la transfère à votre équipe avec la transcription complète.",
+        table: {
+          caption: "Le voice chat comparé à un menu téléphonique à touches",
+          columns: ["Voice chat Anselio", "Menu à touches (IVR)"],
+          rows: [
+            {
+              label: "Horaires",
+              anselio: "24/7, y compris la nuit et les jours fériés",
+              other: "24/7, mais uniquement les options déjà enregistrées",
+            },
+            {
+              label: "Langue",
+              anselio: "Darija, arabe, français et anglais, changés en cours d'appel",
+              other: "Une langue enregistrée par branche du menu",
+            },
+            {
+              label: "Ce qu'il traite",
+              anselio: "Questions ouvertes, plus rendez-vous, capture de lead et suivi de commande",
+              other: "Uniquement les chemins configurés à l'avance",
+            },
+            {
+              label: "Transfert",
+              anselio: "Vers un humain avec la transcription complète",
+              other: "Une file ou un rappel sans contexte",
+            },
+            {
+              label: "Mises à jour",
+              anselio: "Modifier la base de connaissances, sans reconstruire d'arborescence",
+              other: "Réenregistrer les messages et recâbler l'arborescence",
+            },
+          ],
+        },
         sections: [
           {
             h2: "Ce que veut dire voice chat au Maroc",
@@ -207,6 +269,37 @@ export const SOLUTIONS: Solution[] = [
         h1: "دردشة صوتية بالذكاء الاصطناعي في المغرب، بالدارجة",
         intro:
           "أنسيليو منصة خدمة عملاء بالذكاء الاصطناعي للشركات المغربية. يجيب وكيلها الصوتي على مكالمة هاتفية حقيقية بالدارجة أو العربية الفصحى أو الفرنسية أو الإنجليزية، ويحل الطلب أو يحوّله إلى فريقك مع النص الكامل للمحادثة.",
+        table: {
+          caption: "الدردشة الصوتية مقارنة بقائمة هاتف بالأزرار",
+          columns: ["الدردشة الصوتية مع أنسيليو", "قائمة الأزرار (IVR)"],
+          rows: [
+            {
+              label: "ساعات العمل",
+              anselio: "24/7، بما في ذلك الليل والعطل",
+              other: "24/7، لكن فقط الخيارات المسجلة مسبقاً",
+            },
+            {
+              label: "اللغة",
+              anselio: "الدارجة والعربية والفرنسية والإنجليزية، وتتغير أثناء المكالمة",
+              other: "لغة واحدة مسجلة لكل فرع من القائمة",
+            },
+            {
+              label: "ما تتعامل معه",
+              anselio: "أسئلة مفتوحة، إضافة إلى الحجز وتسجيل العملاء وحالة الطلب",
+              other: "فقط المسارات التي أعدّها أحدهم مسبقاً",
+            },
+            {
+              label: "التحويل",
+              anselio: "إلى موظف بشري مع النص الكامل",
+              other: "طابور أو معاودة اتصال دون سياق",
+            },
+            {
+              label: "التحديثات",
+              anselio: "عدّل قاعدة المعرفة، دون إعادة بناء شجرة",
+              other: "إعادة تسجيل الرسائل وإعادة توصيل شجرة الأزرار",
+            },
+          ],
+        },
         sections: [
           {
             h2: "ماذا تعني الدردشة الصوتية في المغرب",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Hazeglow, type GradientConfig } from "hazeglow";
 
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ export type BlogCard = {
   published: string;
   date: string;
   category: string;
-  gradient: string;
+  config: GradientConfig;
 };
 
 export function BlogIndex({ posts, allLabel }: { posts: BlogCard[]; allLabel: string }) {
@@ -42,11 +43,9 @@ export function BlogIndex({ posts, allLabel }: { posts: BlogCard[]; allLabel: st
         {shown.map((post) => (
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className="group block">
-              <div
-                aria-hidden
-                className="aspect-square rounded-md transition-opacity group-hover:opacity-90"
-                style={{ background: post.gradient }}
-              />
+              <div className="relative aspect-square overflow-hidden rounded-md bg-[#101522] transition-opacity group-hover:opacity-90">
+                <Hazeglow config={post.config} />
+              </div>
               <h2 className="mt-4 font-inter text-[17px] font-semibold leading-[24px] tracking-[-0.17px] text-white">
                 {post.title}
               </h2>
