@@ -70,6 +70,7 @@ export type BlogPostCopy = {
   tags: string[];
   sections: BlogSection[];
   takeaway: string;
+  faq?: FaqItem[];
   links: { href: string; label: string }[];
 };
 

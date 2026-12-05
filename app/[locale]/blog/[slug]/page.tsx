@@ -10,8 +10,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { locales, type Locale } from "@/i18n/config";
 import { BRAND_NAME } from "@/lib/constants/brand";
 import { BLOG_POSTS, formatBlogDate, getBlogPost, readingMinutes } from "@/lib/seo/content/blog";
-import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { blogPostingJsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { Link } from "@/i18n/routing";
 
 const container = "mx-auto w-full max-w-[1200px] px-6";
 const body = "text-[17px] leading-[28px] tracking-[-0.17px] text-white text-pretty";
@@ -77,6 +78,7 @@ export default async function BlogPostPage({
             updated: post.updated,
             tags: copy.tags,
           }),
+          ...(copy.faq?.length ? [faqPageJsonLd(copy.faq)] : []),
         ]}
       />
 
@@ -132,6 +134,54 @@ export default async function BlogPostPage({
                 </section>
               ))}
             </div>
+
+            <aside
+              aria-label={t("takeaway")}
+              className="mt-14 border-t border-white/10 pt-8"
+            >
+              <p className="font-inter text-[13px] uppercase tracking-[0.14em] text-white/45">
+                {t("takeaway")}
+              </p>
+              <p className="mt-3 font-display text-[22px] leading-[1.4] tracking-tight text-white text-pretty">
+                {copy.takeaway}
+              </p>
+            </aside>
+
+            {copy.faq?.length ? (
+              <section className="mt-14 border-t border-white/10 pt-10">
+                <h2 className="font-display text-display-sm tracking-tight text-white">
+                  {t("faqTitle")}
+                </h2>
+                <div className="mt-6 space-y-6">
+                  {copy.faq.map((item) => (
+                    <section key={item.q}>
+                      <h3 className={`text-[19px] font-medium text-white`}>{item.q}</h3>
+                      <p className="mt-2 text-white/70">{item.a}</p>
+                    </section>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {copy.links.length ? (
+              <section className="mt-14 border-t border-white/10 pt-10">
+                <h2 className="font-display text-display-sm tracking-tight text-white">
+                  {t("furtherReading")}
+                </h2>
+                <ul className="mt-5 space-y-3">
+                  {copy.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-[17px] text-white underline-offset-4 hover:text-white/70 hover:underline"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
           </article>
         </div>
       </div>

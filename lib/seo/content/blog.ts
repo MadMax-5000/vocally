@@ -96,6 +96,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "A multilingual agent is not four bots stitched together. It is one conversation that is allowed to change language.",
+        faq: [
+          {
+            q: "Does Anselio understand Darija, or only Modern Standard Arabic?",
+            a: "Darija, in Arabic and Latin script, plus Modern Standard Arabic, French and English. The agent answers in the language of the customer's last message.",
+          },
+          {
+            q: "What happens when the agent is not sure?",
+            a: "It offers a human transfer and passes the full transcript, so the customer does not repeat the request.",
+          },
+          {
+            q: "Can the same agent handle phone, WhatsApp and email?",
+            a: "Yes. Voice, WhatsApp, chat and email share one knowledge base, so a fix to an answer applies to every channel.",
+          },
+        ],
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "WhatsApp agent in Darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "AI phone agent on Moroccan numbers" },
@@ -159,6 +173,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "Un agent multilingue n'est pas quatre bots cousus ensemble. C'est une seule conversation qui a le droit de changer de langue.",
+        faq: [
+          {
+            q: "Anselio comprend-il la darija ou seulement l'arabe standard ?",
+            a: "La darija, en écriture arabe et latine, ainsi que l'arabe standard, le français et l'anglais. L'agent répond dans la langue du dernier message du client.",
+          },
+          {
+            q: "Que se passe-t-il quand l'agent n'est pas sûr ?",
+            a: "Il propose un transfert vers un humain et transmet la transcription complète, pour que le client ne répète pas sa demande.",
+          },
+          {
+            q: "Le même agent gère-t-il le téléphone, WhatsApp et l'e-mail ?",
+            a: "Oui. Voix, WhatsApp, chat et e-mail partagent une seule base de connaissances : une correction s'applique à tous les canaux.",
+          },
+        ],
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "Agent WhatsApp en darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "Agent vocal sur numéros marocains" },
@@ -222,6 +250,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "الوكيل متعدد اللغات ليس أربعة روبوتات مخيطة معاً. إنه محادثة واحدة يُسمح لها بتغيير اللغة.",
+        faq: [
+          {
+            q: "هل يفهم أنسيليو الدارجة أم العربية الفصحى فقط؟",
+            a: "الدارجة بالحرف العربي واللاتيني، إضافة إلى العربية الفصحى والفرنسية والإنجليزية. يجيب الوكيل بلغة آخر رسالة للعميل.",
+          },
+          {
+            q: "ماذا يحدث عندما لا يكون الوكيل متأكداً؟",
+            a: "يعرض التحويل إلى موظف بشري ويمرّر النص الكامل، حتى لا يكرر العميل طلبه.",
+          },
+          {
+            q: "هل يتعامل الوكيل نفسه مع الهاتف وواتساب والبريد؟",
+            a: "نعم. الصوت وواتساب والدردشة والبريد تشترك في قاعدة معرفة واحدة، فأي تصحيح ينطبق على كل القنوات.",
+          },
+        ],
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "وكيل واتساب بالدارجة" },
           { href: "/solutions/ai-phone-agent-morocco", label: "وكيل هاتفي على أرقام مغربية" },
@@ -293,6 +335,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "Pick the busiest channel you can measure, prove resolution there, then add the next one.",
+        faq: [
+          {
+            q: "Should a small business start with WhatsApp or the phone?",
+            a: "Start with the channel that already carries most of your conversations, usually WhatsApp for retail and order questions. Move the phone second, once resolution is proven.",
+          },
+          {
+            q: "How long does a first rollout take?",
+            a: "Around four weeks: collect the top questions, write the answers, run behind a human review queue, then go live on one channel.",
+          },
+          {
+            q: "Can the same agent run on WhatsApp and the phone at once?",
+            a: "Yes. Both use one knowledge base and one conversation history, so a customer who switches channel does not repeat themselves.",
+          },
+        ],
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "WhatsApp agent in Darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "AI phone agent on Moroccan numbers" },
@@ -357,6 +413,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "Choisissez le canal le plus fréquent que vous pouvez mesurer, prouvez-y la résolution, puis ajoutez le suivant.",
+        faq: [
+          {
+            q: "Une PME doit-elle commencer par WhatsApp ou par le téléphone ?",
+            a: "Par le canal qui porte déjà la majorité de vos conversations, souvent WhatsApp pour le commerce et les questions de commande. Le téléphone vient ensuite, une fois la résolution prouvée.",
+          },
+          {
+            q: "Combien de temps prend un premier déploiement ?",
+            a: "Environ quatre semaines : recueillir les questions fréquentes, rédiger les réponses, passer en file de relecture humaine, puis lancer sur un seul canal.",
+          },
+          {
+            q: "Le même agent peut-il tourner sur WhatsApp et sur le téléphone ?",
+            a: "Oui. Les deux utilisent une seule base de connaissances et un seul historique, donc un client qui change de canal ne répète rien.",
+          },
+        ],
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "Agent WhatsApp en darija" },
           { href: "/solutions/ai-phone-agent-morocco", label: "Agent vocal sur numéros marocains" },
@@ -421,6 +491,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "اختر أكثر قناة تستطيع قياسها، وأثبت نسبة الحل فيها، ثم أضف القناة التالية.",
+        faq: [
+          {
+            q: "هل تبدأ الشركة الصغيرة بواتساب أم بالهاتف؟",
+            a: "بالقناة التي تحمل معظم محادثاتك أصلاً، وغالباً واتساب للتجارة وأسئلة الطلبات. ثم يأتي الهاتف بعد إثبات نسبة الحل.",
+          },
+          {
+            q: "كم يستغرق أول إطلاق؟",
+            a: "نحو أربعة أسابيع: جمع الأسئلة المتكررة، كتابة الإجابات، التشغيل خلف مراجعة بشرية، ثم الإطلاق على قناة واحدة.",
+          },
+          {
+            q: "هل يمكن للوكيل نفسه أن يعمل على واتساب والهاتف معاً؟",
+            a: "نعم. كلاهما يستخدم قاعدة معرفة واحدة وسجلاً واحداً للمحادثة، فالعميل الذي يغيّر القناة لا يكرر كلامه.",
+          },
+        ],
         links: [
           { href: "/solutions/whatsapp-chatbot-darija", label: "وكيل واتساب بالدارجة" },
           { href: "/solutions/ai-phone-agent-morocco", label: "وكيل هاتفي على أرقام مغربية" },
@@ -494,6 +578,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "Prepare the answers, the languages and the handoff. The agent is the last step, not the first.",
+        faq: [
+          {
+            q: "How many questions should an AI agent handle at launch?",
+            a: "Ten to twenty intents usually cover most of the volume: hours, delivery, prices, bookings, returns and documents.",
+          },
+          {
+            q: "What does an AI customer service agent cost in Morocco?",
+            a: "Pricing usually combines a monthly subscription, a conversation quota and telephony minutes for voice. Compare the total at your real volume; current Anselio plans are on the pricing page.",
+          },
+          {
+            q: "What must be ready before launch?",
+            a: "Written official answers, a decision on which topics stay in Darija, a human handoff path, and the metrics you will review every week.",
+          },
+        ],
         links: [
           { href: "/solutions/ai-customer-service-morocco", label: "AI customer service in Morocco" },
           { href: "/pricing", label: "Plans and pricing" },
@@ -559,6 +657,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "Préparez les réponses, les langues et le transfert. L'agent est la dernière étape, pas la première.",
+        faq: [
+          {
+            q: "Combien de questions un agent IA doit-il traiter au lancement ?",
+            a: "Dix à vingt intentions couvrent généralement l'essentiel du volume : horaires, livraison, prix, réservations, retours et documents.",
+          },
+          {
+            q: "Combien coûte un agent IA de service client au Maroc ?",
+            a: "Le prix combine en général un abonnement mensuel, un quota de conversations et des minutes téléphoniques pour la voix. Comparez le coût total à votre volume réel ; les tarifs Anselio actuels sont sur la page des tarifs.",
+          },
+          {
+            q: "Que faut-il préparer avant le lancement ?",
+            a: "Des réponses officielles écrites, une décision sur les sujets traités en darija, un chemin de transfert humain, et les indicateurs que vous suivrez chaque semaine.",
+          },
+        ],
         links: [
           { href: "/solutions/ai-customer-service-morocco", label: "Service client IA au Maroc" },
           { href: "/pricing", label: "Tarifs et formules" },
@@ -624,6 +736,20 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         takeaway:
           "جهّز الإجابات واللغات والتحويل. الوكيل هو الخطوة الأخيرة لا الأولى.",
+        faq: [
+          {
+            q: "كم سؤالاً يجب أن يتعامل معه الوكيل عند الإطلاق؟",
+            a: "من عشرة إلى عشرين نية تغطي عادة معظم الحجم: ساعات العمل، التوصيل، الأسعار، الحجوزات، الإرجاع والمستندات.",
+          },
+          {
+            q: "كم تكلفة وكيل خدمة عملاء بالذكاء الاصطناعي في المغرب؟",
+            a: "السعر يجمع عادة اشتراكاً شهرياً وحصة محادثات ودقائق هاتفية للصوت. قارن التكلفة الإجمالية بحجمك الفعلي؛ أما خطط أنسيليو الحالية فهي في صفحة الأسعار.",
+          },
+          {
+            q: "ما الذي يجب تجهيزه قبل الإطلاق؟",
+            a: "إجابات رسمية مكتوبة، وقرار بشأن المواضيع التي تُعالج بالدارجة، ومسار تحويل إلى موظف بشري، والمؤشرات التي ستراجعها أسبوعياً.",
+          },
+        ],
         links: [
           { href: "/solutions/ai-customer-service-morocco", label: "خدمة العملاء بالذكاء الاصطناعي في المغرب" },
           { href: "/pricing", label: "الأسعار والخطط" },
