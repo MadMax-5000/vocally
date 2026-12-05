@@ -628,10 +628,10 @@ export const SOLUTIONS: Solution[] = [
     slug: "ai-phone-agent-morocco",
     copy: {
       en: {
-        title: "AI phone agent on Moroccan numbers",
+        title: "AI voice agent on a Moroccan number",
         description:
           "An AI voice agent that answers inbound calls on a +212 number, speaks Darija, Arabic, French and English, and hands off to your team with the transcript.",
-        h1: "AI phone agent on a Moroccan number",
+        h1: "AI voice agent for Moroccan businesses",
         intro:
           "Phone support in Morocco still means waiting music and a keypad menu. Anselio answers the call, understands the request in Darija or French, and resolves it — or transfers it with context.",
         sections: [
@@ -650,6 +650,14 @@ export const SOLUTIONS: Solution[] = [
         ],
         faq: [
           {
+            q: "What is an AI voice agent?",
+            a: "An AI voice agent answers a phone call in natural language: it hears the request, handles it and replies, instead of walking the caller through a keypad menu.",
+          },
+          {
+            q: "How much does an AI voice agent cost in Morocco?",
+            a: "The voice agent is part of the Anselio platform. A Moroccan number and voice minutes are a telephony add-on available on Pro and Enterprise; current prices are on the pricing page.",
+          },
+          {
             q: "Can I keep my existing business number?",
             a: "You can forward your current line to the Anselio number through your carrier, or use the provisioned +212 number directly.",
           },
@@ -660,12 +668,12 @@ export const SOLUTIONS: Solution[] = [
         ],
       },
       fr: {
-        title: "Agent téléphonique IA sur numéro marocain",
+        title: "Agent vocal IA au Maroc : votre numéro +212",
         description:
-          "Un agent vocal IA qui répond aux appels entrants sur un numéro +212, parle Darija, arabe, français et anglais, et transfère avec la transcription.",
-        h1: "Un agent téléphonique IA sur numéro marocain",
+          "Un agent vocal IA au Maroc qui répond aux appels entrants sur un numéro +212, parle darija, arabe, français et anglais, et transfère avec la transcription complète.",
+        h1: "Un agent vocal IA au Maroc",
         intro:
-          "Le support téléphonique au Maroc, c'est encore de la musique d'attente et un menu à touches. Anselio décroche, comprend la demande en Darija ou en français, et la résout — ou la transfère avec le contexte.",
+          "Un agent vocal IA au Maroc remplace la musique d'attente et le menu à touches : il décroche, comprend la demande en darija ou en français, et la résout — ou la transfère avec le contexte.",
         sections: [
           {
             h2: "Un vrai numéro +212",
@@ -682,6 +690,14 @@ export const SOLUTIONS: Solution[] = [
         ],
         faq: [
           {
+            q: "Qu'est-ce qu'un agent vocal IA ?",
+            a: "Un agent vocal IA est un programme qui répond à un appel téléphonique en langage naturel : il comprend la demande, la traite et répond, au lieu de faire défiler un menu à touches.",
+          },
+          {
+            q: "Combien coûte un agent vocal IA au Maroc ?",
+            a: "L'agent vocal fait partie de la plateforme Anselio. Le numéro marocain et les minutes vocales sont une option téléphonie réservée aux plans Pro et Enterprise ; les tarifs à jour sont sur la page des tarifs.",
+          },
+          {
             q: "Puis-je garder mon numéro actuel ?",
             a: "Vous pouvez renvoyer votre ligne vers le numéro Anselio via votre opérateur, ou utiliser directement le numéro +212 fourni.",
           },
@@ -692,10 +708,10 @@ export const SOLUTIONS: Solution[] = [
         ],
       },
       ar: {
-        title: "وكيل هاتفي بالذكاء الاصطناعي على رقم مغربي",
+        title: "وكيل صوتي بالذكاء الاصطناعي في المغرب",
         description:
-          "وكيل صوتي يجيب المكالمات الواردة على رقم +212، يتحدث الدارجة والعربية والفرنسية والإنجليزية، ويحوّل مع النص الكامل.",
-        h1: "وكيل هاتفي بالذكاء الاصطناعي على رقم مغربي",
+          "وكيل صوتي بالذكاء الاصطناعي يجيب المكالمات الواردة على رقم +212، يتحدث الدارجة والعربية والفرنسية والإنجليزية، ويحوّل مع النص الكامل.",
+        h1: "وكيل صوتي بالذكاء الاصطناعي في المغرب",
         intro:
           "الدعم الهاتفي في المغرب يعني غالباً موسيقى انتظار وقائمة أزرار. يرد أنسيليو على المكالمة، ويفهم الطلب بالدارجة أو الفرنسية، ويحله أو يحوّله مع السياق.",
         sections: [
@@ -713,6 +729,14 @@ export const SOLUTIONS: Solution[] = [
           },
         ],
         faq: [
+          {
+            q: "ما هو الوكيل الصوتي بالذكاء الاصطناعي؟",
+            a: "الوكيل الصوتي بالذكاء الاصطناعي برنامج يجيب على مكالمة هاتفية بلغة طبيعية: يفهم الطلب ويتعامل معه ويجيب، بدلاً من تمرير المتصل عبر قائمة أزرار.",
+          },
+          {
+            q: "كم تكلفة الوكيل الصوتي بالذكاء الاصطناعي في المغرب؟",
+            a: "الوكيل الصوتي جزء من منصة أنسيليو. الرقم المغربي والدقائق الصوتية إضافة هاتفية متاحة في خطتي Pro وEnterprise؛ الأسعار الحالية في صفحة الأسعار.",
+          },
           {
             q: "هل أحتفظ برقمي الحالي؟",
             a: "يمكنك تحويل خطك الحالي إلى رقم أنسيليو عبر مشغلك، أو استخدام رقم +212 الموفَّر مباشرة.",

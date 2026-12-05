@@ -261,9 +261,9 @@ export const ANSELIO_PAGES: readonly { path: string; title: string; summary: str
   },
   {
     path: "/solutions/ai-phone-agent-morocco",
-    title: "AI phone agent on Moroccan numbers",
+    title: "AI voice agent in Morocco",
     summary:
-      "Inbound AI voice calls on a +212 number, with human handoff and a transcript.",
+      "An AI voice agent that answers inbound calls on a +212 number in Darija, Arabic, French and English, with human handoff and a transcript.",
   },
   {
     path: "/solutions/ecommerce",
