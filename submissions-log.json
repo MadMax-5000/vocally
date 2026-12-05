@@ -1,6 +1,6 @@
 {
   "product": "anselio",
-  "updatedAt": "2026-12-05T12:20:00Z",
+  "updatedAt": "2026-12-05T13:10:00Z",
   "entries": [
     {
       "name": "IndexNow (Bing, Yandex)",
@@ -10,6 +10,35 @@
       "status": "submitted",
       "submittedAt": "2026-12-05T12:15:00Z",
       "notes": "84 sitemap URLs pushed, HTTP 200. Feeds Bing, which powers ChatGPT search."
+    },
+    {
+      "name": "G2",
+      "url": "https://www.g2.com",
+      "submissionUrl": "https://sell.g2.com/create-a-profile",
+      "wave": 1,
+      "status": "submitted",
+      "liveOrPrUrl": "https://www.g2.com/products/anselio/reviews",
+      "submittedAt": "2026-12-05T13:00:00Z",
+      "notes": "Vendor profile created by the owner. Needs customer reviews before it ranks or gets cited."
+    },
+    {
+      "name": "AlternativeTo",
+      "url": "https://alternativeto.net",
+      "submissionUrl": "https://alternativeto.net/manage-item/",
+      "wave": 1,
+      "status": "submitted",
+      "submittedAt": "2026-12-05T13:00:00Z",
+      "notes": "Submitted by the owner, awaiting moderator review."
+    },
+    {
+      "name": "SaaSHub",
+      "url": "https://www.saashub.com",
+      "submissionUrl": "https://www.saashub.com/submit",
+      "wave": 1,
+      "status": "pending_review",
+      "liveOrPrUrl": "https://www.saashub.com/anselio",
+      "submittedAt": "2026-12-05T13:00:00Z",
+      "notes": "Listing page exists and reports Pending moderation. Link is not live until approved."
     },
     {
       "name": "Awesome Tools",
