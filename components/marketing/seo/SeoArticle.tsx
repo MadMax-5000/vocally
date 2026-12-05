@@ -127,14 +127,14 @@ export async function SeoArticle({
             <h2 className="font-display text-display-sm tracking-tight text-ink">
               {t("faqTitle")}
             </h2>
-            <dl className="mt-6 space-y-6">
+            <div className="mt-6 space-y-6">
               {faq.map((item) => (
-                <div key={item.q}>
-                  <dt className="text-title-sm text-ink">{item.q}</dt>
-                  <dd className="mt-2 text-body-sm leading-relaxed text-body">{item.a}</dd>
-                </div>
+                <section key={item.q}>
+                  <h3 className="text-title-sm text-ink">{item.q}</h3>
+                  <p className="mt-2 text-body-sm leading-relaxed text-body">{item.a}</p>
+                </section>
               ))}
-            </dl>
+            </div>
           </section>
         ) : null}
 
