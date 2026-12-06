@@ -12,6 +12,9 @@ import { ArrowLeftIcon } from "@/lib/icons/app-icons";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useTranslations } from "next-intl";
 
+const templateHref = (templateId: string) =>
+  `/dashboard/agents/new?template=${encodeURIComponent(templateId)}`;
+
 export function TemplatesClient() {
   const router = useRouter();
   const play = useClickSound();
@@ -19,7 +22,7 @@ export function TemplatesClient() {
 
   const handleSelect = (templateId: string) => {
     play();
-    router.push(`/dashboard/agents/new?template=${encodeURIComponent(templateId)}`);
+    router.push(templateHref(templateId));
   };
 
   return (
@@ -50,12 +53,16 @@ export function TemplatesClient() {
       <TooltipProvider delayDuration={300}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {AGENT_TEMPLATES.map((template, index) => (
-            <TemplateStackedCard
+            <div
               key={template.id}
-              template={template}
-              index={index}
-              onSelect={handleSelect}
-            />
+              onMouseEnter={() => router.prefetch(templateHref(template.id))}
+            >
+              <TemplateStackedCard
+                template={template}
+                index={index}
+                onSelect={handleSelect}
+              />
+            </div>
           ))}
         </div>
       </TooltipProvider>

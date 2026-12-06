@@ -176,6 +176,7 @@ export function AgentStackedCard({ agent, index }: AgentStackedCardProps) {
       : t(`agentTypes.${agent.agentType.toLowerCase().replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase())}`);
 
   const displayTone = t(`wizard.${agent.tone.toLowerCase().replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase())}`);
+  const detailHref = `/dashboard/agents/${agent.id}`;
 
   const enabledChannelTypes = getEnabledAgentChannelTypes(agent.channels);
   const agentLanguages = agent.languages.map((entry) => entry.language);
@@ -184,7 +185,8 @@ export function AgentStackedCard({ agent, index }: AgentStackedCardProps) {
     <div
       className="group flex cursor-pointer flex-col rounded-xl border border-hairline bg-surface-card p-4 transition-all duration-200 hover:border-hairline-strong/70 hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)]"
       style={{ animationDelay: `${index * 45}ms` }}
-      onClick={() => router.push(`/dashboard/agents/${agent.id}`)}
+      onMouseEnter={() => router.prefetch(detailHref)}
+      onClick={() => router.push(detailHref)}
     >
       <div className="flex items-start gap-3">
         <AgentAvatarWithStatus agentId={agent.id} status={agent.status} />

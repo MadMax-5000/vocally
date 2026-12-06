@@ -106,6 +106,7 @@ function AgentsMorePopover({
           disabled={disabled}
           onMouseEnter={() => {
             clearCloseTimer();
+            router.prefetch("/dashboard/agents");
             setOpen(true);
           }}
           onMouseLeave={scheduleClose}
