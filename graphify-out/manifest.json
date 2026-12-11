@@ -1147,10 +1147,10 @@
     "semantic_hash": "ef9049bf38ad5a0ca277ba346a22d594"
   },
   "components/dashboard/agent-detail/deploy/DeployWhatsAppManage.tsx": {
-    "mtime": 1783856964.391177,
-    "seen": 1794692621.735563,
-    "ast_hash": "6aa4b7235d1123f594f2e2065f47ce0d",
-    "semantic_hash": "6aa4b7235d1123f594f2e2065f47ce0d"
+    "mtime": 1796993491.277207,
+    "seen": 1796994110.743176,
+    "ast_hash": "8981da743c1d8431ba08671d83204741",
+    "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/DeployWordPressManage.tsx": {
     "mtime": 1783857045.548035,
@@ -1447,10 +1447,10 @@
     "semantic_hash": "9b9ec8395b3004138279e11e611e0779"
   },
   "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppDmPreviewPanel.tsx": {
-    "mtime": 1783768726.8044918,
-    "seen": 1794692621.7511358,
-    "ast_hash": "8da9d6217b18fd4f075d4e28d1165c78",
-    "semantic_hash": "8da9d6217b18fd4f075d4e28d1165c78"
+    "mtime": 1796993474.3722486,
+    "seen": 1796994110.743176,
+    "ast_hash": "99ceda8c4049e01548236bddb9e3fcc4",
+    "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppManageHeader.tsx": {
     "mtime": 1788974322.1361127,
@@ -3355,9 +3355,9 @@
     "semantic_hash": "81f3088bbebe88cc93c7cf52058395ee"
   },
   "lib/icons/app-icons.ts": {
-    "mtime": 1795780076.581161,
-    "seen": 1795889736.0432448,
-    "ast_hash": "6bbcabf18f7d821f3b99aad0b89f6d4e",
+    "mtime": 1796993818.31877,
+    "seen": 1796994110.7474828,
+    "ast_hash": "87518218c0a3336da72e35a612ad9428",
     "semantic_hash": ""
   },
   "lib/icons/hugeicons-modules.d.ts": {
@@ -3880,21 +3880,21 @@
     "semantic_hash": ""
   },
   "messages/dashboard/deploy-messaging-ar.json": {
-    "mtime": 1795538304.0641384,
-    "seen": 1795586971.3158586,
-    "ast_hash": "bc248b2b6b21930b8304a46658620776",
+    "mtime": 1796993870.4453964,
+    "seen": 1796994110.7479913,
+    "ast_hash": "b51636016c03a918fd1a7a06c9627eca",
     "semantic_hash": ""
   },
   "messages/dashboard/deploy-messaging-en.json": {
-    "mtime": 1795538297.229273,
-    "seen": 1795586971.3158586,
-    "ast_hash": "5d67546794f4fe5c9bf3b49fd559bfa9",
+    "mtime": 1796993854.1538804,
+    "seen": 1796994110.7479913,
+    "ast_hash": "b5714bb9e01bf4399e3b1f96644a76bb",
     "semantic_hash": ""
   },
   "messages/dashboard/deploy-messaging-fr.json": {
-    "mtime": 1795538297.229273,
-    "seen": 1795586971.3158586,
-    "ast_hash": "0060dbbb06e4e2a61ddb8e47b327699f",
+    "mtime": 1796993862.9529097,
+    "seen": 1796994110.7479913,
+    "ast_hash": "8756253e0e03f9af3f3b3ab592ff9e67",
     "semantic_hash": ""
   },
   "messages/dashboard/deploy-sites-ar.json": {
@@ -5221,6 +5221,18 @@
     "mtime": 1796470100.3640966,
     "seen": 1796585092.5763648,
     "ast_hash": "190aae443ab5d9d02aa0d91a319ae297",
+    "semantic_hash": ""
+  },
+  "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppChatMock.tsx": {
+    "mtime": 1796993985.1966455,
+    "seen": 1796994110.743176,
+    "ast_hash": "06d3ea6eaf31de3d9ab16a8c0e6caccb",
+    "semantic_hash": ""
+  },
+  "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppFlowSheet.tsx": {
+    "mtime": 1796993406.2907438,
+    "seen": 1796994110.743176,
+    "ast_hash": "733d08009cbb1a68a56095636ea73c03",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -7,6 +7,10 @@ import { toast } from "sonner";
 
 import { updateAgentDeployment } from "@/lib/actions/agents";
 import {
+  getInitialSuggestedMessages,
+  resolveSuggestedMessagesAction,
+} from "@/lib/deploy/suggested-messages-action";
+import {
   getAgentWhatsAppSettings,
   type AgentWhatsAppSettings,
 } from "@/lib/actions/whatsapp-connection";
@@ -81,6 +85,10 @@ export function DeployWhatsAppManage({ agent, initialSettings }: Props) {
   }
 
   const previewBusinessName = useMemo(() => agent.name, [agent.name]);
+  const initialSuggestedMessages = useMemo(
+    () => getInitialSuggestedMessages(resolveSuggestedMessagesAction(agent.channels)),
+    [agent.channels],
+  );
 
   return (
     <div className="-mx-4 -my-3 flex h-[calc(100dvh-3rem)] min-h-0 overflow-hidden bg-surface-card">
@@ -109,9 +117,12 @@ export function DeployWhatsAppManage({ agent, initialSettings }: Props) {
 
         <div className="flex min-h-0 flex-col overflow-hidden bg-canvas-soft/40">
           <WhatsAppDmPreviewPanel
+            agentId={agent.id}
             viewport={previewViewport}
             onViewportChange={setPreviewViewport}
             businessName={previewBusinessName}
+            welcomeMessage={agent.welcomeMessage}
+            initialSuggestedMessages={initialSuggestedMessages}
           />
         </div>
       </div>

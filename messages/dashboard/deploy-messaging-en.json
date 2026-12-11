@@ -7,7 +7,7 @@
           "header": {"backToDeploy": "Back to Deploy", "title": "WhatsApp", "subtitle": "Connect your WhatsApp Business number — we handle Zernio and webhooks for you", "enabled": "Enabled", "disabled": "Disabled", "enable": "Enable WhatsApp deployment", "configuration": "WhatsApp configuration"},
           "preview": {
             "title": "Preview", "viewport": {"desktop": "Desktop", "mobile": "Mobile"}, "online": "online", "today": "Today", "messagePlaceholder": "Message", "send": "Send",
-            "messages": {"supportQuestion": "Bonjour — do you support Darija and French?", "supportReply": "Yes! I can reply in Arabic (MSA or Darija), French, and English — just write in your language.", "hoursQuestion": "Great. What are your business hours?", "hoursReply": "We're available 9am–6pm Mon–Sat. How can I help you today?"}
+            "typing": "typing…", "restart": "Restart chat", "welcomeFallback": "Hi! How can I help you today?", "chooseTime": "Choose a time", "pickTimeTitle": "Pick a time", "confirmBooking": "Confirm booking", "booking": "Booking…", "fillDetails": "Fill in details", "close": "Close", "fieldRequired": "This field is required", "invalidEmail": "Enter a valid email", "invalidPhone": "Enter a valid phone number"
           },
           "test": {
             "readiness": {"title": "Readiness", "platformConfigured": "Platform messaging configured", "channelEnabled": "WhatsApp enabled for this agent", "agentPublic": "Agent visibility is Public", "agentActive": "Agent status is Active", "connectionOnline": "WhatsApp number connected and online", "ready": "Ready — send a test message from your phone.", "incomplete": "Complete the Connect tab steps, then ensure your agent is Public and Active."},
