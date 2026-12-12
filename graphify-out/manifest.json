@@ -307,10 +307,10 @@
     "semantic_hash": "913613c52a07e07b57c10246a71da591"
   },
   "app/[locale]/dashboard/layout.tsx": {
-    "mtime": 1788795166.8786957,
-    "seen": 1794692621.6945844,
-    "ast_hash": "39a3c0448c59cc5330105f82dac027ed",
-    "semantic_hash": "39a3c0448c59cc5330105f82dac027ed"
+    "mtime": 1797100368.4678075,
+    "seen": 1797100432.3784251,
+    "ast_hash": "3565eabf0ba106cf090a32237c717567",
+    "semantic_hash": ""
   },
   "app/[locale]/dashboard/leads/loading.tsx": {
     "mtime": 1796584885.3509398,
