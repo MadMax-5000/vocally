@@ -4,7 +4,6 @@ import type { Components } from "react-markdown";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
-import { Streamdown } from "streamdown";
 
 import { cn } from "@/lib/utils";
 
@@ -23,7 +22,6 @@ type ChatMarkdownProps = {
   content: string;
   variant: ChatMarkdownVariant;
   className?: string;
-  isStreaming?: boolean;
 };
 
 /** Block unsafe hrefs (e.g. javascript:) while keeping http(s) / mailto / same-path links. */
@@ -316,58 +314,22 @@ function rootClassForVariant(variant: ChatMarkdownVariant): string {
 }
 
 /**
- * Bot output goes through Streamdown: word-level reveal masks batched token
- * arrival and the caret lives inside the pipeline. Visitor text stays on
- * react-markdown because Streamdown always injects rehype-raw.
- */
-const STREAMED_VARIANTS: ChatMarkdownVariant[] = ["assistant", "glass"];
-
-/** Raw HTML a prompt-injected reply must never render as live nodes. */
-const BLOCKED_HTML = [
-  "script",
-  "style",
-  "iframe",
-  "img",
-  "svg",
-  "video",
-  "audio",
-  "form",
-  "input",
-  "button",
-];
-
-/**
- * Renders markdown in chat bubbles. HTML in source is escaped for visitor text.
+ * Renders markdown in chat bubbles. HTML in source is escaped (no rehype-raw).
  * Models often emit **bold**, lists, and fenced code — styled with DESIGN.md tokens per variant.
+ * Live typing is handled by StreamingText, which calls this once reveal finishes.
  */
 export function ChatMarkdown({
   content,
   variant,
   className,
-  isStreaming = false,
 }: ChatMarkdownProps) {
   const components = buildComponents(variant);
 
   return (
     <div className={cn(rootClassForVariant(variant), "[&_*]:max-w-full", className)}>
-      {STREAMED_VARIANTS.includes(variant) ? (
-        <Streamdown
-          animated={{ animation: "fadeIn" }}
-          isAnimating={isStreaming}
-          caret={isStreaming ? "block" : undefined}
-          dir="auto"
-          components={components}
-          remarkPlugins={[remarkGfm, remarkBreaks]}
-          disallowedElements={BLOCKED_HTML}
-          unwrapDisallowed
-        >
-          {content}
-        </Streamdown>
-      ) : (
-        <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={components}>
-          {content}
-        </ReactMarkdown>
-      )}
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={components}>
+        {content}
+      </ReactMarkdown>
     </div>
   );
 }

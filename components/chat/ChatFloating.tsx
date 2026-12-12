@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, FormEvent, useCallback } from "react";
 import { AnselioLogo } from "@/components/brand/AnselioLogo";
 import { ChatMarkdown } from "@/components/chat/ChatMarkdown";
+import { StreamingText } from "@/components/chat/StreamingText";
 import { LoadingState } from "@/components/ui/loading-state";
 import { useChat, type ChatMessage } from "@/hooks/useChat";
 import { useMicrophone } from "@/hooks/useMicrophone";
@@ -155,11 +156,18 @@ export function ChatFloating({
                       : "bg-surface-strong text-ink"
                   }`}
                 >
-                  <ChatMarkdown
-                    content={msg.content}
-                    variant={msg.role === "USER" ? "user" : "assistant"}
-                    isStreaming={msg.role === "BOT" && Boolean(msg.streaming)}
-                  />
+                  {msg.role === "BOT" && (msg.streaming || msg.reveal) ? (
+                    <StreamingText
+                      id={msg.id}
+                      text={msg.content}
+                      variant="assistant"
+                    />
+                  ) : (
+                    <ChatMarkdown
+                      content={msg.content}
+                      variant={msg.role === "USER" ? "user" : "assistant"}
+                    />
+                  )}
                 </div>
               </div>
             ))}

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { ChatMarkdown } from "@/components/chat/ChatMarkdown";
 import { ChatTrace } from "@/components/chat/ChatTrace";
+import { StreamingText } from "@/components/chat/StreamingText";
 import { AiBotAvatar } from "@/components/chat/ai-bot-avatar/AiBotAvatar";
 import { AppIcon } from "@/components/ui/app-icon";
 import { useChat } from "@/hooks/useChat";
@@ -321,11 +322,15 @@ export function WhatsAppChatMock({
               actions={actions}
             >
               <div style={DARK_MARKDOWN_VARS}>
-                <ChatMarkdown
-                  content={message.content}
-                  variant="glass"
-                  isStreaming={Boolean(message.streaming)}
-                />
+                {message.streaming || message.reveal ? (
+                  <StreamingText
+                    id={message.id}
+                    text={message.content}
+                    variant="glass"
+                  />
+                ) : (
+                  <ChatMarkdown content={message.content} variant="glass" />
+                )}
               </div>
             </Bubble>
           );

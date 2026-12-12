@@ -30,9 +30,9 @@ export type ChatMessage = {
   createdAt: string;
   ui?: ChatUi;
   streaming?: boolean;
+  /** First render of this reply should type itself in. */
+  reveal?: boolean;
 };
-
-const STREAMING_BOT_ID = "streaming-bot";
 
 export type ChatDeployment = "widget" | "help";
 
@@ -139,6 +139,11 @@ export function useChat({
   const sessionIdRef = useRef(sessionId);
   sessionIdRef.current = sessionId;
   const abortRef = useRef<AbortController | null>(null);
+  /** Id of the bot bubble currently being typed; its reply finishes in place. */
+  const activeBotIdRef = useRef<string | null>(null);
+  const botTurnRef = useRef(0);
+  /** Server ids already shown, so the realtime echo of our own reply is ignored. */
+  const completedBotIds = useRef<Set<string>>(new Set());
 
   const isVoiceSupported = useSyncExternalStore(
     () => () => {},
@@ -179,7 +184,13 @@ export function useChat({
           };
           setMessages((prev) => {
             if (prev.some((m) => m.id === msg.id)) return prev;
-            if (msg.role === "BOT" && prev.some((m) => m.streaming)) return prev;
+            if (
+              msg.role === "BOT" &&
+              (prev.some((m) => m.streaming) ||
+                completedBotIds.current.has(msg.id))
+            ) {
+              return prev;
+            }
             return [...prev, msg];
           });
         },
@@ -293,19 +304,34 @@ export function useChat({
         if (formUi?.type === "form" && !formSubmitted) {
           setActiveForm(formUi);
         }
+        /* The reply is one message from first token to last: keep the bubble the
+           deltas created and finish it in place, so the typewriter is never reset. */
+        const activeId = activeBotIdRef.current;
+        activeBotIdRef.current = null;
+        completedBotIds.current.add(event.message.id);
         setMessages((prev) => {
-          const withoutStreaming = prev.filter((m) => m.id !== STREAMING_BOT_ID);
-          if (withoutStreaming.some((m) => m.id === event.message.id)) {
-            return withoutStreaming;
+          const idx = activeId ? prev.findIndex((m) => m.id === activeId) : -1;
+          if (idx >= 0) {
+            const next = [...prev];
+            next[idx] = {
+              ...next[idx],
+              content: event.message.content,
+              createdAt: event.message.createdAt,
+              streaming: false,
+              ...(formUi ? { ui: formUi } : {}),
+            };
+            return next;
           }
+          if (prev.some((m) => m.id === event.message.id)) return prev;
           return [
-            ...withoutStreaming,
+            ...prev,
             {
               id: event.message.id,
               role: "BOT" as const,
               content: event.message.content,
               createdAt: event.message.createdAt,
               ...(formUi ? { ui: formUi } : {}),
+              reveal: true,
             },
           ];
         });
@@ -423,16 +449,22 @@ export function useChat({
                 setActivityTools(event.tools ?? []);
                 if (event.phase === "tools") {
                   setIsStreaming(false);
-                  setMessages((prev) =>
-                    prev.filter((m) => m.id !== STREAMING_BOT_ID),
-                  );
+                  const activeId = activeBotIdRef.current;
+                  activeBotIdRef.current = null;
+                  if (activeId) {
+                    setMessages((prev) => prev.filter((m) => m.id !== activeId));
+                  }
                 }
                 break;
               }
               case "delta": {
                 setIsStreaming(true);
+                const activeId =
+                  activeBotIdRef.current ??
+                  `streaming-bot-${++botTurnRef.current}`;
+                activeBotIdRef.current = activeId;
                 setMessages((prev) => {
-                  const idx = prev.findIndex((m) => m.id === STREAMING_BOT_ID);
+                  const idx = prev.findIndex((m) => m.id === activeId);
                   if (idx >= 0) {
                     const next = [...prev];
                     const current = next[idx];
@@ -445,11 +477,12 @@ export function useChat({
                   return [
                     ...prev,
                     {
-                      id: STREAMING_BOT_ID,
+                      id: activeId,
                       role: "BOT" as const,
                       content: event.text,
                       createdAt: new Date().toISOString(),
                       streaming: true,
+                      reveal: true,
                     },
                   ];
                 });
@@ -473,8 +506,10 @@ export function useChat({
         if (err instanceof DOMException && err.name === "AbortError") {
           return;
         }
+        const failedBotId = activeBotIdRef.current;
+        activeBotIdRef.current = null;
         setMessages((prev) =>
-          prev.filter((m) => m.id !== tempId && m.id !== STREAMING_BOT_ID),
+          prev.filter((m) => m.id !== tempId && m.id !== failedBotId),
         );
         setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {

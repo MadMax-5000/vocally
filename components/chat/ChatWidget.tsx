@@ -26,6 +26,7 @@ import { ChatCustomButtonsRow } from "@/components/chat/ChatCustomButtonsRow";
 import { ChatInlineForm } from "@/components/chat/ChatInlineForm";
 import { ChatMarkdown } from "@/components/chat/ChatMarkdown";
 import { ChatTrace } from "@/components/chat/ChatTrace";
+import { StreamingText } from "@/components/chat/StreamingText";
 import { AiBotAvatar } from "@/components/chat/ai-bot-avatar/AiBotAvatar";
 import {
   ChatMessageComposer,
@@ -779,11 +780,15 @@ export function ChatWidget({
                     dir="auto"
                     className="max-w-[92%] text-[14px] leading-relaxed text-[color:var(--glass-text)]"
                   >
-                    <ChatMarkdown
-                      content={msg.content}
-                      variant="glass"
-                      isStreaming={Boolean(msg.streaming)}
-                    />
+                    {msg.streaming || msg.reveal ? (
+                      <StreamingText
+                        id={msg.id}
+                        text={msg.content}
+                        variant="glass"
+                      />
+                    ) : (
+                      <ChatMarkdown content={msg.content} variant="glass" />
+                    )}
                   </div>
                 ) : (
                   <div
@@ -793,11 +798,15 @@ export function ChatWidget({
                       isDark ? "text-[#fafaf9]" : "text-ink",
                     )}
                   >
-                    <ChatMarkdown
-                      content={msg.content}
-                      variant="assistant"
-                      isStreaming={Boolean(msg.streaming)}
-                    />
+                    {msg.streaming || msg.reveal ? (
+                      <StreamingText
+                        id={msg.id}
+                        text={msg.content}
+                        variant="assistant"
+                      />
+                    ) : (
+                      <ChatMarkdown content={msg.content} variant="assistant" />
+                    )}
                   </div>
                 )}
 

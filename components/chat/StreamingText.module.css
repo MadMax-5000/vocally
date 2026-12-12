@@ -1,0 +1,16 @@
+/* aicss streaming-text caret, retuned: inherits the bubble's text color and
+   stays solid instead of blinking, so it never flashes after the reply lands. */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: text-bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    display: none;
+  }
+}

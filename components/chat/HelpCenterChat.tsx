@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 import { ChatCustomButtonsRow } from "@/components/chat/ChatCustomButtonsRow";
 import { ChatMarkdown } from "@/components/chat/ChatMarkdown";
+import { StreamingText } from "@/components/chat/StreamingText";
 import { ChatInlineForm } from "@/components/chat/ChatInlineForm";
 import {
   ChatMessageComposer,
@@ -279,11 +280,15 @@ export function HelpCenterChat({
                   isDark ? "bg-[#292524] text-[#fafaf9]" : "bg-surface-strong text-ink",
                 )}
               >
-                <ChatMarkdown
-                  content={msg.content}
-                  variant="assistant"
-                  isStreaming={Boolean(msg.streaming)}
-                />
+                {msg.streaming || msg.reveal ? (
+                  <StreamingText
+                    id={msg.id}
+                    text={msg.content}
+                    variant="assistant"
+                  />
+                ) : (
+                  <ChatMarkdown content={msg.content} variant="assistant" />
+                )}
               </div>
             )}
           </div>
