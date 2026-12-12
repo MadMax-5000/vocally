@@ -1,24 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { Link } from "@/i18n/routing";
+import { AppIcon } from "@/components/ui/app-icon";
+import { ExternalLink } from "@/lib/icons/app-icons";
 import { cn } from "@/lib/utils";
 
 import { WhatsAppChatMock } from "./WhatsAppChatMock";
-
-type PreviewViewport = "desktop" | "mobile";
-
-/** Logical device size. The frame is scaled to fit its box so the type never looks zoomed. */
-const DEVICE = {
-  mobile: { width: 320, height: 640 },
-  desktop: { width: 420, height: 720 },
-} as const;
+import { WhatsAppDeviceFrame, type WhatsAppViewport } from "./WhatsAppDeviceFrame";
 
 type WhatsAppDmPreviewPanelProps = {
   agentId: string;
-  viewport: PreviewViewport;
-  onViewportChange: (v: PreviewViewport) => void;
+  viewport: WhatsAppViewport;
+  onViewportChange: (v: WhatsAppViewport) => void;
   businessName: string;
   welcomeMessage?: string | null;
   initialSuggestedMessages?: string[];
@@ -33,30 +29,24 @@ export function WhatsAppDmPreviewPanel({
   initialSuggestedMessages,
 }: WhatsAppDmPreviewPanelProps) {
   const t = useTranslations("dashboard.deploy.messaging.whatsapp.preview");
+  const tGeneric = useTranslations("dashboard.deploy.generic");
   const [chatKey, setChatKey] = useState(0);
-  const [scale, setScale] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const device = DEVICE[viewport];
   const greeting = welcomeMessage?.trim() || t("welcomeFallback");
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const update = () => {
-      const { width, height } = stage.getBoundingClientRect();
-      setScale(Math.min(1, width / device.width, height / device.height));
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, [device.width, device.height]);
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex shrink-0 items-center justify-between px-6 pt-5 pb-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-6 pt-5 pb-3">
         <h3 className="text-title-sm font-medium text-ink">{t("title")}</h3>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/preview/whatsapp/${agentId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-caption text-muted transition-colors hover:bg-canvas-soft hover:text-ink"
+          >
+            {tGeneric("openPreview")}
+            <AppIcon icon={ExternalLink} size={12} />
+          </Link>
           <button
             type="button"
             onClick={() => setChatKey((key) => key + 1)}
@@ -84,34 +74,19 @@ export function WhatsAppDmPreviewPanel({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-6 pb-6">
-        <div
-          ref={stageRef}
-          className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-canvas-soft/80"
+      <div className="flex min-h-0 flex-1 flex-col px-6 pb-6">
+        <WhatsAppDeviceFrame
+          viewport={viewport}
+          className="rounded-xl bg-canvas-soft/80"
         >
-          <div
-            className="shrink-0"
-            style={{ width: device.width * scale, height: device.height * scale }}
-          >
-            <div
-              className="relative flex flex-col overflow-hidden rounded-[28px] border border-hairline bg-[#0B141A] shadow-[0_2px_8px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.08)]"
-              style={{
-                width: device.width,
-                height: device.height,
-                transform: `scale(${scale})`,
-                transformOrigin: "top left",
-              }}
-            >
-              <WhatsAppChatMock
-                key={chatKey}
-                agentId={agentId}
-                businessName={businessName}
-                welcomeMessage={greeting}
-                initialSuggestedMessages={initialSuggestedMessages}
-              />
-            </div>
-          </div>
-        </div>
+          <WhatsAppChatMock
+            key={chatKey}
+            agentId={agentId}
+            businessName={businessName}
+            welcomeMessage={greeting}
+            initialSuggestedMessages={initialSuggestedMessages}
+          />
+        </WhatsAppDeviceFrame>
       </div>
     </div>
   );

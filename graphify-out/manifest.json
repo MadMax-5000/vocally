@@ -1447,9 +1447,9 @@
     "semantic_hash": "9b9ec8395b3004138279e11e611e0779"
   },
   "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppDmPreviewPanel.tsx": {
-    "mtime": 1797103401.974006,
-    "seen": 1797103500.404236,
-    "ast_hash": "648bf3111e6cec4a28b00db3c1287e9a",
+    "mtime": 1797107188.2545488,
+    "seen": 1797107350.5496664,
+    "ast_hash": "4be656eab3395fe49211dda15cdd04ae",
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppManageHeader.tsx": {
@@ -5365,6 +5365,18 @@
     "mtime": 1797100721.5839057,
     "seen": 1797101171.999534,
     "ast_hash": "bc304e95cf46553e7d647d451adeff68",
+    "semantic_hash": ""
+  },
+  "app/[locale]/preview/whatsapp/[agentId]/page.tsx": {
+    "mtime": 1797107274.9997628,
+    "seen": 1797107350.5496664,
+    "ast_hash": "4c5592c233f49d610fb80a2f288e06de",
+    "semantic_hash": ""
+  },
+  "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppDeviceFrame.tsx": {
+    "mtime": 1797107182.3813045,
+    "seen": 1797107350.5496664,
+    "ast_hash": "16a104e7bea2157219855173ae81220a",
     "semantic_hash": ""
   },
   "package-lock.json": {
