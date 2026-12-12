@@ -31,7 +31,7 @@ export type ChatStreamEvent =
       sessionId: string;
       userMessage: ChatStreamUserMessage;
     }
-  | { type: "status"; phase: "thinking" | "tools" }
+  | { type: "status"; phase: "thinking" | "tools"; tools?: string[] }
   | { type: "delta"; text: string }
   | {
       type: "done";

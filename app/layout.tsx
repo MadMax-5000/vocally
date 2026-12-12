@@ -13,6 +13,7 @@ import {
 } from "@/lib/seo/metadata";
 
 import "./globals.css";
+import "streamdown/styles.css";
 import { fontVariables } from "./fonts";
 
 export const metadata: Metadata = {

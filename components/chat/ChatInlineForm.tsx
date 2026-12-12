@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { AppIcon } from "@/components/ui/app-icon";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -13,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { ChatFormUi } from "@/lib/chat/form-ui";
+import { HandHeart } from "@/lib/icons/app-icons";
 import { cn } from "@/lib/utils";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,6 +25,8 @@ type ChatInlineFormProps = {
   disabled?: boolean;
   preview?: boolean;
   onSubmit: (values: Record<string, string>) => void | Promise<void>;
+  /** Declines the request, e.g. the visitor does not want to share details. */
+  onDismiss?: () => void;
 };
 
 export function ChatInlineForm({
@@ -30,6 +34,7 @@ export function ChatInlineForm({
   disabled = false,
   preview = false,
   onSubmit,
+  onDismiss,
 }: ChatInlineFormProps) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -100,11 +105,16 @@ export function ChatInlineForm({
       className="space-y-3 rounded-xl border border-hairline bg-surface-card p-3 shadow-sm"
       noValidate
     >
-      <div>
-        <p className="font-display text-body-md font-medium text-ink">{form.title}</p>
-        {form.description ? (
-          <p className="mt-0.5 text-body-sm text-muted">{form.description}</p>
-        ) : null}
+      <div className="flex items-start gap-2.5">
+        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <AppIcon icon={HandHeart} className="size-4" strokeWidth={2} />
+        </span>
+        <div className="min-w-0">
+          <p className="font-display text-body-md font-medium text-ink">{form.title}</p>
+          {form.description ? (
+            <p className="mt-0.5 text-body-sm text-muted">{form.description}</p>
+          ) : null}
+        </div>
       </div>
 
       <div className="space-y-2.5">
@@ -180,13 +190,26 @@ export function ChatInlineForm({
         })}
       </div>
 
-      <Button
-        type="submit"
-        disabled={disabled || submitting || preview}
-        className="h-9 w-full bg-primary text-on-primary hover:bg-primary-active"
-      >
-        {submitting ? "Submitting…" : form.submitLabel}
-      </Button>
+      <div className="flex items-center gap-2">
+        {onDismiss ? (
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={onDismiss}
+            disabled={disabled || submitting || preview}
+            className="h-9 px-3 text-muted"
+          >
+            Not now
+          </Button>
+        ) : null}
+        <Button
+          type="submit"
+          disabled={disabled || submitting || preview}
+          className="h-9 flex-1 bg-primary text-on-primary hover:bg-primary-active"
+        >
+          {submitting ? "Submitting…" : form.submitLabel}
+        </Button>
+      </div>
     </form>
   );
 }

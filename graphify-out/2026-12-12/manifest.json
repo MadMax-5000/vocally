@@ -967,9 +967,9 @@
     "semantic_hash": "a494b2a61fa2493356c8751219fa8221"
   },
   "components/dashboard/agent-detail/actions/BookAppointmentActionSheet.tsx": {
-    "mtime": 1795978446.3454683,
-    "seen": 1796312419.9461942,
-    "ast_hash": "35563186c0e4ae52152f3b45717a8c2c",
+    "mtime": 1797091860.0099068,
+    "seen": 1797092175.4316022,
+    "ast_hash": "5341f5e65bc1c4a07154617493e8a51e",
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/actions/CollectLeadsActionSheet.tsx": {
@@ -1021,10 +1021,10 @@
     "semantic_hash": "9cd5650647d0c25f0df5d76f6a1aa655"
   },
   "components/dashboard/agent-detail/actions/book-appointment-action-draft.ts": {
-    "mtime": 1795978446.2669303,
-    "seen": 1796312419.9461942,
-    "ast_hash": "b3230677731bdd602a0de796d577c359",
-    "semantic_hash": "b3230677731bdd602a0de796d577c359"
+    "mtime": 1797091818.50279,
+    "seen": 1797092175.4316022,
+    "ast_hash": "b8e1b818a2d8d770530d39e550762a45",
+    "semantic_hash": ""
   },
   "components/dashboard/agent-detail/actions/collect-leads-action-draft.ts": {
     "mtime": 1780000080.6381843,
@@ -2221,16 +2221,16 @@
     "semantic_hash": "aea36b06288cc03450d4a4237b5d290b"
   },
   "lib/actions/agents.ts": {
-    "mtime": 1797082841.3705173,
-    "seen": 1797083186.398301,
-    "ast_hash": "09fd6dd89070e9a7a632becb85e92df7",
+    "mtime": 1797091813.8124008,
+    "seen": 1797092175.4316022,
+    "ast_hash": "3cd3ca0a4cfe580fdce91d2acacd6449",
     "semantic_hash": ""
   },
   "lib/actions/calendar-connection.ts": {
-    "mtime": 1788088683.8259833,
-    "seen": 1794692621.8156016,
-    "ast_hash": "220595fa209d7b4d006328e90d055a06",
-    "semantic_hash": "220595fa209d7b4d006328e90d055a06"
+    "mtime": 1797091808.581303,
+    "seen": 1797092175.4316022,
+    "ast_hash": "4aacbf4e5a6280b6192838b47424cf72",
+    "semantic_hash": ""
   },
   "lib/actions/email-inbound-addresses.ts": {
     "mtime": 1784294885.3480475,
@@ -2527,9 +2527,9 @@
     "semantic_hash": "93265c2b314fb82c3a9fbcec4bc6c213"
   },
   "lib/ai/prompts/book-appointment-prompt.ts": {
-    "mtime": 1794925416.8873632,
-    "seen": 1795289070.7974687,
-    "ast_hash": "4700c438111c2c65b315cb08b48e71d5",
+    "mtime": 1797091825.3708913,
+    "seen": 1797092175.4326875,
+    "ast_hash": "2d86a38b14192ea16b240ba9611be08c",
     "semantic_hash": ""
   },
   "lib/ai/prompts/chat-bot-v1.ts": {
@@ -2617,10 +2617,10 @@
     "semantic_hash": ""
   },
   "lib/ai/tools/handlers.ts": {
-    "mtime": 1788268863.1812077,
-    "seen": 1794692621.8439343,
-    "ast_hash": "dd23d4917ee8a1a96b404bf8fd88d685",
-    "semantic_hash": "dd23d4917ee8a1a96b404bf8fd88d685"
+    "mtime": 1797091825.3990414,
+    "seen": 1797092175.4326875,
+    "ast_hash": "07b58225d18d3541a1633192802a78f5",
+    "semantic_hash": ""
   },
   "lib/ai/tools/handlers/__tests__/book-appointment.test.ts": {
     "mtime": 1795978446.7007618,
@@ -2893,10 +2893,10 @@
     "semantic_hash": "fcacaf0e106e69c3c7f8dcd8228f1b77"
   },
   "lib/calendar/connect.ts": {
-    "mtime": 1788088691.4897275,
-    "seen": 1794692621.863814,
-    "ast_hash": "e87020b81c0f4f7130c48d2527f2bfdb",
-    "semantic_hash": "e87020b81c0f4f7130c48d2527f2bfdb"
+    "mtime": 1797091792.6741025,
+    "seen": 1797092175.4326875,
+    "ast_hash": "5bb3666383e3de828092e9454f744637",
+    "semantic_hash": ""
   },
   "lib/calendar/google/client.ts": {
     "mtime": 1788206332.285354,
@@ -2923,10 +2923,10 @@
     "semantic_hash": "7514a956db317cdb85b099ce08419fc6"
   },
   "lib/calendar/service.ts": {
-    "mtime": 1788088699.054715,
-    "seen": 1794692621.87395,
-    "ast_hash": "aa74c5c79f02f89664f968edb2e40b6c",
-    "semantic_hash": "aa74c5c79f02f89664f968edb2e40b6c"
+    "mtime": 1797091762.00942,
+    "seen": 1797092175.4326875,
+    "ast_hash": "e690d8800231c892d1a7ee1f2bdc4942",
+    "semantic_hash": ""
   },
   "lib/calendar/slots.ts": {
     "mtime": 1788088601.0653667,
@@ -3091,10 +3091,10 @@
     "semantic_hash": "bf0b61d3ba86a17767a30d287522a0c9"
   },
   "lib/deploy/book-appointment-action.ts": {
-    "mtime": 1795978445.7162297,
-    "seen": 1796312419.9461942,
-    "ast_hash": "4348bdc991d65f54f002994fa09fb1e8",
-    "semantic_hash": "4348bdc991d65f54f002994fa09fb1e8"
+    "mtime": 1797091766.6828387,
+    "seen": 1797092175.4326875,
+    "ast_hash": "61cdfd079ad55df4dd0d9b8793334c23",
+    "semantic_hash": ""
   },
   "lib/deploy/collect-leads-action.ts": {
     "mtime": 1779999902.745791,
@@ -3805,21 +3805,21 @@
     "semantic_hash": ""
   },
   "messages/dashboard/actions-ar.json": {
-    "mtime": 1797082988.5639653,
-    "seen": 1797083186.398301,
-    "ast_hash": "df6e0aba99ffe7eaaf2f3833142f62f9",
+    "mtime": 1797091919.4419413,
+    "seen": 1797092175.4326875,
+    "ast_hash": "36d6910c302568a297445f0373f9f7b8",
     "semantic_hash": ""
   },
   "messages/dashboard/actions-en.json": {
-    "mtime": 1797082958.467754,
-    "seen": 1797083186.398301,
-    "ast_hash": "49eecbdaa4d9f0198800d78e92360b84",
+    "mtime": 1797091904.44678,
+    "seen": 1797092175.4326875,
+    "ast_hash": "6665054bbdb7ec51e35090b1fea33d36",
     "semantic_hash": ""
   },
   "messages/dashboard/actions-fr.json": {
-    "mtime": 1797082988.5639653,
-    "seen": 1797083186.398301,
-    "ast_hash": "c9cb8741bcedd8c1a795ad9249b9b99d",
+    "mtime": 1797091911.6697526,
+    "seen": 1797092175.4326875,
+    "ast_hash": "fa8b75c22bd7440cf413c2993859527d",
     "semantic_hash": ""
   },
   "messages/dashboard/agents-ar.json": {
@@ -4384,9 +4384,9 @@
     "semantic_hash": ""
   },
   "docs/calendar-deploy.md": {
-    "mtime": 1795890701.97925,
-    "seen": 1795890915.6509564,
-    "ast_hash": "683a14f0eb3261be989093b5a48062e0",
+    "mtime": 1797091970.5612192,
+    "seen": 1797092175.4326875,
+    "ast_hash": "63a4d5b3f8239f386a77b3b85e9467ff",
     "semantic_hash": ""
   },
   "docs/gmail-deploy.md": {
@@ -5329,6 +5329,18 @@
     "mtime": 1797082573.822095,
     "seen": 1797083186.398301,
     "ast_hash": "980416558cb96f7b5f9b4628aaf20fc6",
+    "semantic_hash": ""
+  },
+  "lib/calendar/__tests__/calcom-client.test.ts": {
+    "mtime": 1797091938.7363064,
+    "seen": 1797092175.4326875,
+    "ast_hash": "263dbaa3bb1df533784793180db8f716",
+    "semantic_hash": ""
+  },
+  "lib/calendar/calcom/client.ts": {
+    "mtime": 1797091755.3303144,
+    "seen": 1797092175.4326875,
+    "ast_hash": "35759a36f6c52fa8f8999022d00ab582",
     "semantic_hash": ""
   },
   "package-lock.json": {

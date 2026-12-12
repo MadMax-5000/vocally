@@ -100,6 +100,8 @@ export function useChat({
   const [sessionTitle, setSessionTitle] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isStreaming, setIsStreaming] = useState(false);
+  /** Tool names the agent ran for the reply in flight; drives the trace line. */
+  const [activityTools, setActivityTools] = useState<string[]>([]);
   const [isProcessingVoice, setIsProcessingVoice] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const initialSuggestedRef = useRef(resolvedInitialSuggested);
@@ -229,6 +231,7 @@ export function useChat({
     setFormSubmitting(false);
     setIsLoading(false);
     setIsStreaming(false);
+    setActivityTools([]);
   }, []);
 
   const loadConversation = useCallback((input: LoadConversationInput) => {
@@ -249,6 +252,7 @@ export function useChat({
     setFormSubmitting(false);
     setIsLoading(false);
     setIsStreaming(false);
+    setActivityTools([]);
   }, []);
 
   const sendMessage = useCallback(
@@ -261,6 +265,7 @@ export function useChat({
 
       setIsLoading(true);
       setIsStreaming(false);
+      setActivityTools([]);
       setError(null);
 
       const trimmed = content.trim();
@@ -305,6 +310,9 @@ export function useChat({
           ];
         });
         setIsStreaming(false);
+        /* `done` already carries the reply. Suggestions are generated after it,
+           so waiting for the stream to close leaves a spinner under the answer. */
+        setIsLoading(false);
       };
 
       try {
@@ -412,6 +420,7 @@ export function useChat({
                 break;
               }
               case "status": {
+                setActivityTools(event.tools ?? []);
                 if (event.phase === "tools") {
                   setIsStreaming(false);
                   setMessages((prev) =>
@@ -469,11 +478,13 @@ export function useChat({
         );
         setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {
+        /* A newer send replaces abortRef, so only the owning request clears state. */
         if (abortRef.current === abort) {
           abortRef.current = null;
+          setIsLoading(false);
+          setIsStreaming(false);
+          setActivityTools([]);
         }
-        setIsLoading(false);
-        setIsStreaming(false);
       }
     },
     [
@@ -590,6 +601,11 @@ export function useChat({
       isEscalated,
     ],
   );
+
+  /** Visitor declined the contact/lead card. */
+  const dismissForm = useCallback(() => {
+    setActiveForm(null);
+  }, []);
 
   const submitTimeSlot = useCallback(
     async (
@@ -786,8 +802,10 @@ export function useChat({
     activeForm,
     formSubmitting,
     formSubmitted,
+    activityTools,
     sendMessage,
     submitForm,
+    dismissForm,
     submitTimeSlot,
     answeredBlocks,
     slotError,

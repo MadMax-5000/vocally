@@ -45,7 +45,7 @@ import {
 } from "@/lib/verticals";
 
 export type ProcessStreamEvent =
-  | { type: "status"; phase: "thinking" | "tools" }
+  | { type: "status"; phase: "thinking" | "tools"; tools?: string[] }
   | { type: "delta"; text: string };
 
 export type ProcessMessageInput = {
@@ -399,7 +399,11 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
     while (activeToolCalls && activeToolCalls.length > 0 && toolCallCount < MAX_TOOL_ITERATIONS) {
       toolCallCount++;
 
-      onStreamEvent?.({ type: "status", phase: "tools" });
+      onStreamEvent?.({
+        type: "status",
+        phase: "tools",
+        tools: activeToolCalls.map((t) => t.function.name),
+      });
 
       logServerWarning("debug_llm_tool_execution", {
         iteration: toolCallCount,

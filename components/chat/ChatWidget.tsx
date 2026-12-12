@@ -25,6 +25,8 @@ import { toast } from "sonner";
 import { ChatCustomButtonsRow } from "@/components/chat/ChatCustomButtonsRow";
 import { ChatInlineForm } from "@/components/chat/ChatInlineForm";
 import { ChatMarkdown } from "@/components/chat/ChatMarkdown";
+import { ChatTrace } from "@/components/chat/ChatTrace";
+import { AiBotAvatar } from "@/components/chat/ai-bot-avatar/AiBotAvatar";
 import {
   ChatMessageComposer,
   chatComposerFormatDuration,
@@ -33,7 +35,6 @@ import { ChatSuggestionPills } from "@/components/chat/ChatSuggestionPills";
 import { ChatTimeSlotPicker } from "@/components/chat/ChatTimeSlotPicker";
 import { ChatTypewriterQuestion } from "@/components/chat/ChatTypewriterQuestion";
 import { PoweredByAnselio } from "@/components/chat/PoweredByAnselio";
-import { LoadingState } from "@/components/ui/loading-state";
 import {
   Tooltip,
   TooltipContent,
@@ -214,11 +215,13 @@ export function ChatWidget({
     error,
     activeForm,
     formSubmitting,
+    activityTools,
     answeredBlocks,
     slotError,
     submitTimeSlot,
     sendMessage,
     submitForm,
+    dismissForm,
     clearMessages,
     loadConversation,
   } = useChat({
@@ -637,14 +640,23 @@ export function ChatWidget({
           : "border-hairline-soft bg-canvas-soft/60",
       )}
     >
-      <h2
-        className={cn(
-          "min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]",
-          isDark ? "text-[#fafaf9]" : "text-ink",
-        )}
-      >
-        {agentName}
-      </h2>
+      <div className="flex min-w-0 items-center gap-2">
+        <AiBotAvatar
+          size={28}
+          colors={["#FF8A6B", "#FF5A36"]}
+          activity="idle"
+          shape="pebble"
+          label={agentName}
+        />
+        <h2
+          className={cn(
+            "min-w-0 truncate text-[15px] font-medium tracking-[-0.01em]",
+            isDark ? "text-[#fafaf9]" : "text-ink",
+          )}
+        >
+          {agentName}
+        </h2>
+      </div>
       {(showClearButton || onMinimize) && (
         <div className="flex shrink-0 items-center gap-1">
           {onMinimize ? (
@@ -822,9 +834,9 @@ export function ChatWidget({
 
         {isBusy && hasMessages && !isStreaming && (
           <div className="flex justify-start">
-            <LoadingState
-              label="Thinking"
-              variant="Drive"
+            <ChatTrace
+              label="Thinking…"
+              tools={activityTools}
               tone={isDark ? "dark" : "light"}
             />
           </div>
@@ -1069,6 +1081,7 @@ export function ChatWidget({
                         form={activeForm}
                         disabled={isBusy || isRecording || formSubmitting}
                         onSubmit={submitForm}
+                        onDismiss={dismissForm}
                       />
                     </div>
                   </div>
@@ -1197,6 +1210,7 @@ export function ChatWidget({
               form={activeForm}
               disabled={isBusy || isRecording || formSubmitting}
               onSubmit={submitForm}
+              onDismiss={dismissForm}
             />
           </div>
         ) : null}

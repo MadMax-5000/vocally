@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { ChatMarkdown } from "@/components/chat/ChatMarkdown";
+import { ChatTrace } from "@/components/chat/ChatTrace";
+import { AiBotAvatar } from "@/components/chat/ai-bot-avatar/AiBotAvatar";
 import { AppIcon } from "@/components/ui/app-icon";
 import { useChat } from "@/hooks/useChat";
 import type { ChatFormUi } from "@/lib/chat/form-ui";
@@ -181,6 +183,7 @@ export function WhatsAppChatMock({
     error,
     activeForm,
     formSubmitting,
+    activityTools,
     answeredBlocks,
     slotError,
     submitTimeSlot,
@@ -329,17 +332,24 @@ export function WhatsAppChatMock({
         })}
 
         {isLoading && !isStreaming ? (
-          <Bubble side="in" time="">
-            <div className="flex items-center gap-1 py-1">
-              {[0, 150, 300].map((delay) => (
-                <span
-                  key={delay}
-                  className="size-1.5 animate-bounce rounded-full bg-[#8696A0]"
-                  style={{ animationDelay: `${delay}ms` }}
+          <div className="flex justify-start">
+            <Bubble side="in" time="">
+              <div className="flex items-center gap-2">
+                <AiBotAvatar
+                  size={30}
+                  colors={["#FF8A6B", "#FF5A36"]}
+                  shape="pebble"
+                  activity="listening"
+                  label={businessName}
                 />
-              ))}
-            </div>
-          </Bubble>
+                <ChatTrace
+                  label={t("thinking")}
+                  tools={activityTools}
+                  tone="dark"
+                />
+              </div>
+            </Bubble>
+          </div>
         ) : null}
 
         {escalationMessage ? <SystemChip>{escalationMessage}</SystemChip> : null}
