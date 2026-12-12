@@ -91,7 +91,7 @@ export function DeployWhatsAppManage({ agent, initialSettings }: Props) {
   );
 
   return (
-    <div className="-mx-4 -my-3 flex h-[calc(100dvh-3rem)] min-h-0 overflow-hidden bg-surface-card">
+    <div className="-mx-4 -my-3 flex min-h-0 flex-col bg-surface-card lg:h-[calc(100dvh-3rem)] lg:overflow-hidden">
       <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)]">
         <div className="flex min-h-0 flex-col overflow-hidden border-r border-hairline bg-surface-card">
           <WhatsAppManageHeader
@@ -115,7 +115,7 @@ export function DeployWhatsAppManage({ agent, initialSettings }: Props) {
           </div>
         </div>
 
-        <div className="flex min-h-0 flex-col overflow-hidden bg-canvas-soft/40">
+        <div className="flex h-[min(600px,calc(100dvh-4rem))] min-h-0 shrink-0 flex-col overflow-hidden bg-canvas-soft/40 lg:h-auto">
           <WhatsAppDmPreviewPanel
             agentId={agent.id}
             viewport={previewViewport}

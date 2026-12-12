@@ -613,9 +613,9 @@
     "semantic_hash": ""
   },
   "app/layout.tsx": {
-    "mtime": 1797096658.690104,
-    "seen": 1797097249.1091812,
-    "ast_hash": "ceee849ce647bb55e63d2623486ef2a7",
+    "mtime": 1797100757.0942318,
+    "seen": 1797101171.999534,
+    "ast_hash": "b6300d83f7601e0e7c949c3f1eb7d362",
     "semantic_hash": ""
   },
   "app/llms-full.txt/route.ts": {
@@ -685,10 +685,10 @@
     "semantic_hash": "ebe7f1e8b95764fbb34bfea47710328b"
   },
   "components/chat/ChatFloating.tsx": {
-    "mtime": 1792681156.5990694,
-    "seen": 1794692621.7151277,
-    "ast_hash": "95b0b80997a8490365e52b8dbe963d8e",
-    "semantic_hash": "95b0b80997a8490365e52b8dbe963d8e"
+    "mtime": 1797100979.2875896,
+    "seen": 1797101171.999534,
+    "ast_hash": "c07c52e635bd183ad4e4b7c7609ace69",
+    "semantic_hash": ""
   },
   "components/chat/ChatInlineForm.tsx": {
     "mtime": 1797097130.1605103,
@@ -697,9 +697,9 @@
     "semantic_hash": ""
   },
   "components/chat/ChatMarkdown.tsx": {
-    "mtime": 1797096648.8008757,
-    "seen": 1797097249.1091812,
-    "ast_hash": "04253e018070c5072fe49620970e0f7c",
+    "mtime": 1797101030.593257,
+    "seen": 1797101171.999534,
+    "ast_hash": "a1a6393471f61cb4db54c7871184f56c",
     "semantic_hash": ""
   },
   "components/chat/ChatMessageComposer.tsx": {
@@ -721,9 +721,9 @@
     "semantic_hash": "a66a985e6e225d2b0176014185b57a1f"
   },
   "components/chat/ChatWidget.tsx": {
-    "mtime": 1797096977.577821,
-    "seen": 1797097249.1091812,
-    "ast_hash": "6190f6cdd9a8d5e71ae4a97a0339f49b",
+    "mtime": 1797100789.744715,
+    "seen": 1797101171.999534,
+    "ast_hash": "e17d00805d6252075be23105f3ced9b2",
     "semantic_hash": ""
   },
   "components/chat/ChatWidgetFloating.tsx": {
@@ -733,10 +733,10 @@
     "semantic_hash": ""
   },
   "components/chat/HelpCenterChat.tsx": {
-    "mtime": 1794924038.1961193,
-    "seen": 1795289070.7974687,
-    "ast_hash": "2456f08e655623172efc080f985b6624",
-    "semantic_hash": "2456f08e655623172efc080f985b6624"
+    "mtime": 1797100989.5017838,
+    "seen": 1797101171.999534,
+    "ast_hash": "33d5f77da132cdff2af0263fb381757a",
+    "semantic_hash": ""
   },
   "components/chat/HelpPagePreviewFrame.tsx": {
     "mtime": 1782731646.0261936,
@@ -2143,9 +2143,9 @@
     "semantic_hash": "f031529dfdcf4cec5420b30a2ec93c3c"
   },
   "hooks/useChat.ts": {
-    "mtime": 1797097198.6893146,
-    "seen": 1797097249.1091812,
-    "ast_hash": "f4ba002a065729ed00b3b2590bd83dbc",
+    "mtime": 1797100923.0436893,
+    "seen": 1797101171.999534,
+    "ast_hash": "3d4251582092f3cc217c753fcc8ecc94",
     "semantic_hash": ""
   },
   "hooks/useMicrophone.ts": {
@@ -3982,9 +3982,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1797096473.228955,
-    "seen": 1797097249.1142828,
-    "ast_hash": "cf8ed5f701192ecc3522f45a054e0e76",
+    "mtime": 1797100739.3169177,
+    "seen": 1797101172.007244,
+    "ast_hash": "1f5e3730c5a381dc4fb6eea329167c97",
     "semantic_hash": ""
   },
   "postcss.config.js": {
@@ -4048,9 +4048,9 @@
     "semantic_hash": "afa121203696ba8ae3fcf2c7ebf2b77d"
   },
   "tailwind.config.ts": {
-    "mtime": 1797096663.0279603,
-    "seen": 1797097249.1142828,
-    "ast_hash": "331d9ded5e9fdbe6b0f3e7d45b132f0b",
+    "mtime": 1797100759.9219496,
+    "seen": 1797101172.007244,
+    "ast_hash": "c929034d9f086e278c0e4f0a4641dcf3",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -5224,9 +5224,9 @@
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppChatMock.tsx": {
-    "mtime": 1797097002.043382,
-    "seen": 1797097249.1091812,
-    "ast_hash": "ef1e4b8f7c049531fce79bebb2a9aef6",
+    "mtime": 1797100799.7408228,
+    "seen": 1797101171.999534,
+    "ast_hash": "a0510baa9f4c9e01ae3a6f111ccb8eab",
     "semantic_hash": ""
   },
   "components/dashboard/agent-detail/deploy/whatsapp/WhatsAppFlowSheet.tsx": {
@@ -5361,10 +5361,16 @@
     "ast_hash": "d1655883a872cd72f6e23b25f0bbdce5",
     "semantic_hash": ""
   },
+  "components/chat/StreamingText.tsx": {
+    "mtime": 1797100721.5839057,
+    "seen": 1797101171.999534,
+    "ast_hash": "bc304e95cf46553e7d647d451adeff68",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1797096473.7390296,
-    "seen": 1797097249.1142828,
-    "ast_hash": "51fb8fb34c3e3c13e20ce565e4623402",
+    "mtime": 1797100739.9520378,
+    "seen": 1797101172.008251,
+    "ast_hash": "1ee853a26117761ead45eb295d3cdf6b",
     "semantic_hash": ""
   }
 }
