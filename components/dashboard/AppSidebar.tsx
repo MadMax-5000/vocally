@@ -16,6 +16,7 @@ import {
   CreditCard,
   Inbox,
   Radio,
+  ScaleIcon,
 } from "@/lib/icons/app-icons"
 
 import {
@@ -54,9 +55,10 @@ function SidebarNavIcon({ icon }: { icon: SidebarIcon }) {
   )
 }
 
-const operationsItems: { key: "inbox" | "reservations" | "leads" | "live" | "analytics"; url: string; icon: IconSvgElement }[] = [
+const operationsItems: { key: "inbox" | "reservations" | "refunds" | "leads" | "live" | "analytics"; url: string; icon: IconSvgElement }[] = [
   { key: "inbox", url: "/dashboard/inbox", icon: Inbox },
   { key: "reservations", url: "/dashboard/reservations", icon: CalendarIcon },
+  { key: "refunds", url: "/dashboard/refunds", icon: ScaleIcon },
   { key: "leads", url: "/dashboard/leads", icon: BriefcaseIcon },
   { key: "live", url: "/dashboard/live", icon: Radio },
   { key: "analytics", url: "/dashboard/analytics", icon: BarChart2Icon },

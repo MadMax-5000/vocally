@@ -1,0 +1,46 @@
+{
+  "dashboard": {
+    "refunds": {
+      "title": "Refunds",
+      "description": "Every refund the AI agent proposed. Approve to move the money in Shopify, or reject to keep it with the team.",
+      "all": "All",
+      "loading": "Loading refund requests…",
+      "count": "{count, plural, one {# request} other {# requests}}",
+      "statusUpdated": "Refund updated",
+      "approved": "Refund executed in Shopify",
+      "rejected": "Request rejected",
+      "status": {
+        "PENDING": "Awaiting approval",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "EXECUTED": "Refunded",
+        "FAILED": "Failed"
+      },
+      "fields": {
+        "order": "Order",
+        "amount": "Amount",
+        "reason": "Reason",
+        "agent": "Agent",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "reasons": {
+        "damaged": "Damaged",
+        "wrong_item": "Wrong item",
+        "not_received": "Not received",
+        "late_delivery": "Late delivery",
+        "duplicate_charge": "Duplicate charge",
+        "changed_mind": "Changed mind",
+        "other": "Other"
+      },
+      "actions": {
+        "approve": "Approve & refund",
+        "reject": "Reject"
+      },
+      "empty": {
+        "title": "No refund requests yet",
+        "description": "When a customer asks for a refund in chat, the request lands here for approval."
+      }
+    }
+  }
+}

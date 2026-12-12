@@ -21,6 +21,7 @@ import { resolveCustomButtonAction } from "@/lib/deploy/custom-button-action";
 import { resolveCustomFormAction } from "@/lib/deploy/custom-form-action";
 import { resolveEscalationAction } from "@/lib/deploy/escalation-action";
 import { resolveSuggestedMessagesAction } from "@/lib/deploy/suggested-messages-action";
+import { resolveRefundAction } from "@/lib/deploy/refund-action";
 
 import { BookAppointmentActionSheet } from "./actions/BookAppointmentActionSheet";
 import { CollectLeadsActionSheet } from "./actions/CollectLeadsActionSheet";
@@ -28,6 +29,7 @@ import { CustomButtonActionSheet } from "./actions/CustomButtonActionSheet";
 import { CustomFormActionSheet } from "./actions/CustomFormActionSheet";
 import { EscalationsActionSheet } from "./actions/EscalationsActionSheet";
 import { SuggestedMessagesActionSheet } from "./actions/SuggestedMessagesActionSheet";
+import { RefundActionSheet } from "./actions/RefundActionSheet";
 import {
   ACTION_CATALOG,
   ACTION_CATALOG_TYPE_LABEL_KEYS,
@@ -52,6 +54,7 @@ export function AgentDetailActionsTab({ agent }: AgentDetailActionsTabProps) {
   const [escalationsOpen, setEscalationsOpen] = React.useState(false);
   const [customFormOpen, setCustomFormOpen] = React.useState(false);
   const [bookAppointmentOpen, setBookAppointmentOpen] = React.useState(false);
+  const [refundOpen, setRefundOpen] = React.useState(false);
 
   const suggestedMessagesAction = React.useMemo(
     () => resolveSuggestedMessagesAction(agent.channels),
@@ -80,6 +83,11 @@ export function AgentDetailActionsTab({ agent }: AgentDetailActionsTabProps) {
 
   const bookAppointmentAction = React.useMemo(
     () => resolveBookAppointmentAction(agent.channels),
+    [agent.channels],
+  );
+
+  const refundAction = React.useMemo(
+    () => resolveRefundAction(agent.channels),
     [agent.channels],
   );
 
@@ -150,6 +158,9 @@ export function AgentDetailActionsTab({ agent }: AgentDetailActionsTabProps) {
     }
     if (entryId === "book-appointment") {
       setBookAppointmentOpen(true);
+    }
+    if (entryId === "refunds") {
+      setRefundOpen(true);
     }
   }
 
@@ -236,7 +247,8 @@ export function AgentDetailActionsTab({ agent }: AgentDetailActionsTabProps) {
                   (entry.id === "custom-form" && customFormAction.enabled) ||
                   (entry.id === "collect-leads" && collectLeadsAction.enabled) ||
                   (entry.id === "escalations" && escalationAction.enabled) ||
-                  (entry.id === "book-appointment" && bookAppointmentAction.enabled)
+                  (entry.id === "book-appointment" && bookAppointmentAction.enabled) ||
+                  (entry.id === "refunds" && refundAction.enabled)
                 }
               />
             ))}
@@ -278,6 +290,12 @@ export function AgentDetailActionsTab({ agent }: AgentDetailActionsTabProps) {
         agent={agent}
         open={bookAppointmentOpen}
         onOpenChange={setBookAppointmentOpen}
+      />
+
+      <RefundActionSheet
+        agent={agent}
+        open={refundOpen}
+        onOpenChange={setRefundOpen}
       />
     </>
   );

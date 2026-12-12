@@ -11,6 +11,7 @@ import type {
   ResolvedEscalationAction,
 } from "@/lib/deploy/escalation-action";
 import type { BookAppointmentActionConfig } from "@/lib/deploy/book-appointment-action";
+import type { RefundActionConfig } from "@/lib/deploy/refund-action";
 import type { CollectLeadsActionConfig } from "@/lib/deploy/collect-leads-action";
 import type {
   CustomFormActionConfig,
@@ -109,6 +110,7 @@ export type WebChatChannelActionsConfig = {
   escalations?: EscalationActionConfig;
   collectLeads?: CollectLeadsActionConfig;
   bookAppointment?: BookAppointmentActionConfig;
+  refund?: RefundActionConfig;
 };
 
 export type WebChatChannelConfig = {

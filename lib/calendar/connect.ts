@@ -12,6 +12,7 @@ import {
 } from "./google/oauth";
 import { getCalendlyUserMe } from "./calendly/client";
 import { encryptCalendlyToken, exchangeCalendlyCode } from "./calendly/oauth";
+import { encryptCalcomApiKey, getCalcomMe } from "./calcom/client";
 
 async function requireAgent(agentId: string, orgId: string) {
   const agent = await prisma.agent.findFirst({
@@ -39,9 +40,8 @@ async function setCalendarProviderOnAction(
     ...current,
     calendarProvider,
   };
-  if (calendarProvider !== "calendly") {
-    delete nextAction.eventTypeUri;
-  }
+  // eventTypeUri belongs to the provider that was connected; a new provider must re-pick.
+  delete nextAction.eventTypeUri;
   const nextConfig = {
     ...existingConfig,
     actions: {
@@ -151,6 +151,51 @@ export async function connectCalendlyForAgent(params: {
   });
 
   await setCalendarProviderOnAction(agentId, "calendly");
+  return { accountEmail: me.email };
+}
+
+/** Cal.com is the adapter for merchants on Outlook / iCloud / CalDAV: they link
+ * those calendars inside Cal.com and Anselio only talks to Cal.com. */
+export async function connectCalcomForAgent(params: {
+  orgId: string;
+  agentId: string;
+  apiKey: string;
+}): Promise<{ accountEmail: string | null }> {
+  const { orgId, agentId } = params;
+  const apiKey = params.apiKey.trim();
+  if (!apiKey) throw new Error("Cal.com API key is required");
+  await requireAgent(agentId, orgId);
+
+  const me = await getCalcomMe(apiKey);
+
+  // refreshTokenEnc is the long-lived credential slot; Cal.com keys never expire on our side.
+  await prisma.calendarConnection.upsert({
+    where: { agentId },
+    create: {
+      orgId,
+      agentId,
+      provider: "CALCOM",
+      refreshTokenEnc: encryptCalcomApiKey(apiKey),
+      accessTokenEnc: null,
+      tokenExpiresAt: null,
+      accountEmail: me.email,
+      calendarId: null,
+      externalUserUri: me.username,
+      externalOrgUri: null,
+    },
+    update: {
+      provider: "CALCOM",
+      refreshTokenEnc: encryptCalcomApiKey(apiKey),
+      accessTokenEnc: null,
+      tokenExpiresAt: null,
+      accountEmail: me.email,
+      calendarId: null,
+      externalUserUri: me.username,
+      externalOrgUri: null,
+    },
+  });
+
+  await setCalendarProviderOnAction(agentId, "calcom");
   return { accountEmail: me.email };
 }
 

@@ -4,7 +4,9 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { listCalendlyEventTypes } from "@/lib/calendar/calendly/client";
+import { listCalcomEventTypes } from "@/lib/calendar/calcom/client";
 import {
+  connectCalcomForAgent,
   disconnectCalendarForAgent,
   updateGoogleCalendarIdForAgent,
 } from "@/lib/calendar/connect";
@@ -19,7 +21,7 @@ function revalidateAgent(agentId: string) {
 }
 
 export type AgentCalendarConnectionView = {
-  provider: "GOOGLE" | "CALENDLY";
+  provider: "GOOGLE" | "CALENDLY" | "CALCOM";
   accountEmail: string | null;
   calendarId: string | null;
   connectedAt: string;
@@ -157,5 +159,62 @@ export async function listConnectedCalendlyEventTypes(agentId: string): Promise<
       error: err instanceof Error ? err.message : "unknown",
     });
     return { success: false, error: "Failed to load Calendly event types" };
+  }
+}
+
+const connectCalcomSchema = z.object({
+  apiKey: z.string().trim().min(10).max(200),
+});
+
+export async function connectCalcom(
+  agentId: string,
+  input: z.infer<typeof connectCalcomSchema>,
+): Promise<
+  { success: true; data: { accountEmail: string | null } } | { success: false; error: string }
+> {
+  try {
+    const orgId = await getOrgPrismaId();
+    if (!orgId) return { success: false, error: "Unauthorized" };
+
+    const parsed = connectCalcomSchema.parse(input);
+    const data = await connectCalcomForAgent({ orgId, agentId, apiKey: parsed.apiKey });
+    revalidateAgent(agentId);
+    return { success: true, data };
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return { success: false, error: "Paste a valid Cal.com API key" };
+    }
+    logServerError("calcom_connect_failed", {
+      agentId,
+      error: err instanceof Error ? err.message : "unknown",
+    });
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to connect Cal.com",
+    };
+  }
+}
+
+export async function listConnectedCalcomEventTypes(agentId: string): Promise<
+  | { success: true; data: { uri: string; name: string; duration: number | null }[] }
+  | { success: false; error: string }
+> {
+  try {
+    const orgId = await getOrgPrismaId();
+    if (!orgId) return { success: false, error: "Unauthorized" };
+
+    const connection = await prisma.calendarConnection.findFirst({
+      where: { agentId, orgId, provider: "CALCOM" },
+    });
+    if (!connection) return { success: false, error: "Cal.com is not connected" };
+
+    const data = await listCalcomEventTypes(toCalendarConnectionRecord(connection));
+    return { success: true, data };
+  } catch (err) {
+    logServerError("calcom_event_types_failed", {
+      agentId,
+      error: err instanceof Error ? err.message : "unknown",
+    });
+    return { success: false, error: "Failed to load Cal.com event types" };
   }
 }

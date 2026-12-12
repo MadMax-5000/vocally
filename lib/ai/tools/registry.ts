@@ -6,6 +6,7 @@ import {
   CREATE_TICKET,
   LIST_AVAILABLE_SLOTS,
   LOOKUP_ACCOUNT,
+  REQUEST_REFUND,
   REQUEST_SECURE_INPUT,
   SAVE_LEAD,
   SHOW_BOOKING_PICKER,
@@ -20,6 +21,7 @@ import {
   handleRequestSecureInput,
 } from "./handlers";
 import { handleListAvailableSlots } from "./handlers/list-available-slots";
+import { handleRequestRefund } from "./handlers/request-refund";
 import { handleCreateReservationRequest } from "./handlers/create-reservation-request";
 import { handleSaveLead } from "./handlers/save-lead";
 import { handleShowCustomForm } from "./handlers/show-custom-form";
@@ -79,6 +81,10 @@ const registry: Record<string, ToolEntry> = {
     definition: CREATE_RESERVATION_REQUEST,
     handler: handleCreateReservationRequest,
   },
+  request_refund: {
+    definition: REQUEST_REFUND,
+    handler: handleRequestRefund,
+  },
   shopify_search_products: {
     definition: SHOPIFY_SEARCH_PRODUCTS,
     handler: handleShopifySearchProducts,
@@ -121,6 +127,8 @@ export function getToolDefinitionsForAgent(options?: {
   includeShopifyProducts?: boolean;
   /** Shopify storefront: order lookups (requires protected customer data). */
   includeShopifyOrders?: boolean;
+  /** Refunds action enabled: the agent can file or execute a refund. */
+  includeRefund?: boolean;
 }): ToolDefinition[] {
   const allowCreateTicket = options?.allowCreateTicket ?? true;
   const includeMockTooling = options?.includeMockTooling ?? false;
@@ -166,6 +174,10 @@ export function getToolDefinitionsForAgent(options?: {
 
   if (options?.includeShopifyOrders) {
     tools = [...tools, SHOPIFY_GET_ORDER_STATUS, SHOPIFY_LIST_CUSTOMER_ORDERS];
+  }
+
+  if (options?.includeRefund) {
+    tools = [...tools, REQUEST_REFUND];
   }
 
   return tools;

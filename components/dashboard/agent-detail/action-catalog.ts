@@ -40,6 +40,7 @@ export const IMPLEMENTED_ACTION_IDS = [
   "collect-leads",
   "escalations",
   "book-appointment",
+  "refunds",
 ] as const;
 
 export type ImplementedActionId = (typeof IMPLEMENTED_ACTION_IDS)[number];
@@ -116,6 +117,14 @@ export const ACTION_CATALOG: ActionCatalogEntry[] = [
       "catalog.shopify.pills.billingAddress",
       "catalog.shopify.pills.cart",
     ],
+    type: "commerce",
+    icon: "shopify",
+  },
+  {
+    id: "refunds",
+    title: "catalog.refunds.title",
+    description: "catalog.refunds.description",
+    pills: ["catalog.refunds.pills.refundOrders"],
     type: "commerce",
     icon: "shopify",
   },

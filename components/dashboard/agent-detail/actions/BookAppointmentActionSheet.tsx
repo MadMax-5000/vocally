@@ -14,7 +14,9 @@ import {
   type AgentAppointmentListItem,
 } from "@/lib/actions/agents";
 import {
+  connectCalcom,
   disconnectCalendar,
+  listConnectedCalcomEventTypes,
   listConnectedCalendlyEventTypes,
   listConnectedGoogleCalendars,
   updateConnectedGoogleCalendarId,
@@ -93,6 +95,8 @@ export function BookAppointmentActionSheet({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [disconnectPending, startDisconnect] = useTransition();
+  const [calcomPending, startCalcomConnect] = useTransition();
+  const [calcomKey, setCalcomKey] = useState("");
   const [appointmentsLoading, setAppointmentsLoading] = useState(false);
   const [recentAppointments, setRecentAppointments] = useState<
     AgentAppointmentListItem[]
@@ -114,6 +118,7 @@ export function BookAppointmentActionSheet({
   const connection = agent.calendarConnection;
   const googleConnected = connection?.provider === "GOOGLE";
   const calendlyConnected = connection?.provider === "CALENDLY";
+  const calcomConnected = connection?.provider === "CALCOM";
 
   useEffect(() => {
     if (!open) return;
@@ -138,6 +143,12 @@ export function BookAppointmentActionSheet({
     } else if (agent.calendarConnection?.provider === "CALENDLY") {
       setOptionsLoading(true);
       void listConnectedCalendlyEventTypes(agent.id).then((result) => {
+        setOptionsLoading(false);
+        if (result.success) setEventTypes(result.data);
+      });
+    } else if (agent.calendarConnection?.provider === "CALCOM") {
+      setOptionsLoading(true);
+      void listConnectedCalcomEventTypes(agent.id).then((result) => {
         setOptionsLoading(false);
         if (result.success) setEventTypes(result.data);
       });
@@ -204,6 +215,23 @@ export function BookAppointmentActionSheet({
     });
   }
 
+  function handleConnectCalcom() {
+    const apiKey = calcomKey.trim();
+    if (!apiKey) {
+      toast.error(t("sheet.bookAppointment.calcomApiKeyRequired"));
+      return;
+    }
+    startCalcomConnect(async () => {
+      const result = await connectCalcom(agent.id, { apiKey });
+      if (!result.success) {
+        toast.error(result.error ?? t("sheet.saveFailed"));
+        return;
+      }
+      setCalcomKey("");
+      router.refresh();
+    });
+  }
+
   function handleCalendarIdChange(calendarId: string) {
     startTransition(async () => {
       const result = await updateConnectedGoogleCalendarId(agent.id, { calendarId });
@@ -249,7 +277,7 @@ export function BookAppointmentActionSheet({
               }
               className="flex flex-col gap-2"
             >
-              {(["none", "google", "calendly"] as const).map((value) => (
+              {(["none", "google", "calendly", "calcom"] as const).map((value) => (
                 <label
                   key={value}
                   htmlFor={`calendar-provider-${value}`}
@@ -468,6 +496,100 @@ export function BookAppointmentActionSheet({
                       }}
                     >
                       {t("sheet.bookAppointment.connectCalendly")}
+                    </Button>
+                  </div>
+                )}
+                <ActionSheetField
+                  label={t("sheet.bookAppointment.timezone")}
+                  description={t("sheet.bookAppointment.timezoneDescription")}
+                >
+                  <Input
+                    value={draft.timezone}
+                    onChange={(e) => setDraft((d) => ({ ...d, timezone: e.target.value }))}
+                    className={actionSheetInputClass}
+                  />
+                </ActionSheetField>
+              </div>
+            ) : null}
+
+            {draft.calendarProvider === "calcom" ? (
+              <div className="mt-3 space-y-3">
+                <p className="text-caption text-muted">
+                  {t("sheet.bookAppointment.calcomAuthorize")}
+                </p>
+                {calcomConnected ? (
+                  <div className="rounded-md border border-hairline bg-surface-card px-3 py-3">
+                    <p className="text-body-sm font-medium text-ink">
+                      {t("sheet.bookAppointment.connectedAs", {
+                        account:
+                          connection?.accountEmail ?? connection?.externalUserUri ?? "",
+                      })}
+                    </p>
+                    <div className="mt-2">
+                      <Select
+                        value={draft.eventTypeUri || undefined}
+                        onValueChange={(eventTypeUri) =>
+                          setDraft((d) => ({ ...d, eventTypeUri }))
+                        }
+                        disabled={optionsLoading}
+                      >
+                        <SelectTrigger className="h-9 w-full">
+                          <SelectValue placeholder={t("sheet.bookAppointment.selectEventType")} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {eventTypes.map((item) => (
+                            <SelectItem key={item.uri} value={item.uri}>
+                              {item.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    {eventTypes.length === 0 && !optionsLoading ? (
+                      <p className="mt-2 text-caption text-muted-soft">
+                        {t("sheet.bookAppointment.noEventTypes")}
+                      </p>
+                    ) : null}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="mt-3 h-8 border-hairline text-red-600 hover:text-red-700"
+                      disabled={disconnectPending}
+                      onClick={handleDisconnect}
+                    >
+                      {disconnectPending ? (
+                        <AppIcon icon={LoaderIcon} className="mr-2 size-4 animate-spin" />
+                      ) : (
+                        <AppIcon icon={UnplugIcon} className="mr-2 size-4" />
+                      )}
+                      {t("sheet.bookAppointment.disconnectCalendar")}
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <ActionSheetField
+                      label={t("sheet.bookAppointment.calcomApiKey")}
+                      description={t("sheet.bookAppointment.calcomApiKeyDescription")}
+                    >
+                      <Input
+                        type="password"
+                        autoComplete="off"
+                        value={calcomKey}
+                        onChange={(e) => setCalcomKey(e.target.value)}
+                        className={actionSheetInputClass}
+                      />
+                    </ActionSheetField>
+                    <Button
+                      type="button"
+                      className="btn-primary h-9 rounded-md px-4"
+                      disabled={calcomPending}
+                      onClick={handleConnectCalcom}
+                    >
+                      {calcomPending ? (
+                        <AppIcon icon={LoaderIcon} className="mr-2 size-4 animate-spin" />
+                      ) : null}
+                      {t("sheet.bookAppointment.connectCalcom")}
                     </Button>
                   </div>
                 )}

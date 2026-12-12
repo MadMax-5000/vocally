@@ -1,11 +1,7 @@
-import type { ShopifyStore } from "@prisma/client";
-
 import { prisma } from "@/lib/db/prisma";
 
 import type { ToolContext, ToolDefinition } from "@/lib/ai/tools/types";
 
-import type { ShopifyStoreAuthFields } from "./auth";
-import { getShopifySessionStore } from "./context";
 import {
   fetchProductByHandle,
   listCustomerOrders,
@@ -15,6 +11,7 @@ import {
   type ShopifyOrder,
   type ShopifyProduct,
 } from "./queries";
+import { VERIFY_HINT, orderQueryNumber, resolveOrderStore, toAuthFields } from "./verify-order";
 
 export const SHOPIFY_SEARCH_PRODUCTS: ToolDefinition = {
   type: "function",
@@ -85,41 +82,10 @@ export const SHOPIFY_TOOL_DEFINITIONS: ToolDefinition[] = [
 
 export const SHOPIFY_TOOL_NAMES = SHOPIFY_TOOL_DEFINITIONS.map((t) => t.function.name);
 
-type ResolvedToolStore = {
-  store: ShopifyStore;
-  customerId: string | null;
-  email: string | null;
-  lastProductHandle: string | null;
-};
+type ResolvedToolStore = Awaited<ReturnType<typeof resolveOrderStore>>;
 
-async function resolveToolStore(context: ToolContext): Promise<ResolvedToolStore | null> {
-  if (context.shopify) {
-    return {
-      store: context.shopify.store,
-      customerId: context.shopify.customerId,
-      email: context.shopify.email,
-      lastProductHandle: context.shopify.lastProductHandle,
-    };
-  }
-  const sessionStore = await getShopifySessionStore(context.sessionId);
-  if (!sessionStore) return null;
-  return {
-    store: sessionStore.store,
-    customerId: sessionStore.customerId,
-    email: sessionStore.email,
-    lastProductHandle: sessionStore.lastProductHandle,
-  };
-}
-
-function toAuthFields(store: ShopifyStore): ShopifyStoreAuthFields {
-  return {
-    id: store.id,
-    shopDomain: store.shopDomain,
-    accessTokenEnc: store.accessTokenEnc,
-    accessTokenExpiresAt: store.accessTokenExpiresAt,
-    refreshTokenEnc: store.refreshTokenEnc,
-    refreshTokenExpiresAt: store.refreshTokenExpiresAt,
-  };
+async function resolveToolStore(context: ToolContext): Promise<ResolvedToolStore> {
+  return resolveOrderStore(context);
 }
 
 function money(amount: string | null | undefined, currency: string): string {
@@ -196,14 +162,6 @@ function formatOrder(order: ShopifyOrder): Record<string, unknown> {
 function sanitizeSearchText(value: string): string {
   return value.replace(/["\\\n\r]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
 }
-
-function orderQueryNumber(raw: string): string | null {
-  const cleaned = raw.replace(/[^0-9]/g, "");
-  return cleaned ? cleaned : null;
-}
-
-const VERIFY_HINT =
-  "To protect the shopper's privacy, ask for the order number and the email address used on the order (one at a time).";
 
 export async function handleShopifySearchProducts(
   args: Record<string, unknown>,

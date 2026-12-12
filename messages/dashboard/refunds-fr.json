@@ -1,0 +1,46 @@
+{
+  "dashboard": {
+    "refunds": {
+      "title": "Remboursements",
+      "description": "Chaque remboursement proposé par l'agent IA. Approuvez pour exécuter le paiement dans Shopify, refusez pour garder la main.",
+      "all": "Tous",
+      "loading": "Chargement des demandes…",
+      "count": "{count, plural, one {# demande} other {# demandes}}",
+      "statusUpdated": "Remboursement mis à jour",
+      "approved": "Remboursement exécuté dans Shopify",
+      "rejected": "Demande refusée",
+      "status": {
+        "PENDING": "En attente",
+        "APPROVED": "Approuvé",
+        "REJECTED": "Refusé",
+        "EXECUTED": "Remboursé",
+        "FAILED": "Échec"
+      },
+      "fields": {
+        "order": "Commande",
+        "amount": "Montant",
+        "reason": "Motif",
+        "agent": "Agent",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "reasons": {
+        "damaged": "Endommagé",
+        "wrong_item": "Mauvais article",
+        "not_received": "Non reçu",
+        "late_delivery": "Livraison en retard",
+        "duplicate_charge": "Double débit",
+        "changed_mind": "Changement d'avis",
+        "other": "Autre"
+      },
+      "actions": {
+        "approve": "Approuver et rembourser",
+        "reject": "Refuser"
+      },
+      "empty": {
+        "title": "Aucune demande de remboursement",
+        "description": "Quand un client demande un remboursement en chat, la demande apparaît ici pour validation."
+      }
+    }
+  }
+}

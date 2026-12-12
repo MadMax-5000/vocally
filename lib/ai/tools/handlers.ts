@@ -140,19 +140,25 @@ export async function handleBookAppointment(
 
   if (
     action.calendarProvider === "google" ||
-    action.calendarProvider === "calendly"
+    action.calendarProvider === "calendly" ||
+    action.calendarProvider === "calcom"
   ) {
     if (!usesExternalCalendar) {
+      const needsEventType =
+        (action.calendarProvider === "calendly" || action.calendarProvider === "calcom") &&
+        !action.eventTypeUri;
       return JSON.stringify({
-        error:
-          action.calendarProvider === "calendly" && !action.eventTypeUri
-            ? "Select a Calendly event type in the dashboard before booking."
-            : "Calendar is not connected. Connect Google Calendar or Calendly, then try again.",
+        error: needsEventType
+          ? "Select a Calendly or Cal.com event type in the dashboard before booking."
+          : "Calendar is not connected. Connect Google Calendar, Calendly or Cal.com, then try again.",
       });
     }
-    if (action.calendarProvider === "calendly" && !customerEmail) {
+    if (
+      (action.calendarProvider === "calendly" || action.calendarProvider === "calcom") &&
+      !customerEmail
+    ) {
       return JSON.stringify({
-        error: "Customer email is required to book on Calendly.",
+        error: "Customer email is required to book on Calendly or Cal.com.",
       });
     }
   }
@@ -164,7 +170,7 @@ export async function handleBookAppointment(
     return JSON.stringify({ error: "Invalid date or time for the clinic timezone." });
   }
 
-  let externalProvider: "GOOGLE" | "CALENDLY" | null = null;
+  let externalProvider: "GOOGLE" | "CALENDLY" | "CALCOM" | null = null;
   let externalEventId: string | null = null;
 
   if (usesExternalCalendar && ctx.calendarConnection) {

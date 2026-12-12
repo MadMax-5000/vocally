@@ -14,12 +14,14 @@ export const SHOPIFY_DEFAULT_API_VERSION = "2026-10";
  * - read_orders         order status, fulfillment, tracking
  * - read_customers      map the signed-in shopper to their orders
  * - read_legal_policies shipping / refund / privacy policy text
+ * - write_orders        refundCreate, only when a human approves or the policy allows
  */
 export const SHOPIFY_DEFAULT_SCOPES = [
   "read_products",
   "read_orders",
   "read_customers",
   "read_legal_policies",
+  "write_orders",
 ] as const;
 
 /** Scopes without which the channel cannot do anything useful. */

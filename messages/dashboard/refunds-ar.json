@@ -1,0 +1,46 @@
+{
+  "dashboard": {
+    "refunds": {
+      "title": "المبالغ المستردة",
+      "description": "كل عملية استرداد يقترحها الوكيل الذكي. وافق لتنفيذها في Shopify، أو ارفض لتبقى مع الفريق.",
+      "all": "الكل",
+      "loading": "جارٍ تحميل الطلبات…",
+      "count": "{count, plural, one {# طلب} other {# طلبات}}",
+      "statusUpdated": "تم تحديث الاسترداد",
+      "approved": "تم تنفيذ الاسترداد في Shopify",
+      "rejected": "تم رفض الطلب",
+      "status": {
+        "PENDING": "بانتظار الموافقة",
+        "APPROVED": "تمت الموافقة",
+        "REJECTED": "مرفوض",
+        "EXECUTED": "تم الاسترداد",
+        "FAILED": "فشل"
+      },
+      "fields": {
+        "order": "الطلب",
+        "amount": "المبلغ",
+        "reason": "السبب",
+        "agent": "الوكيل",
+        "status": "الحالة",
+        "actions": "إجراءات"
+      },
+      "reasons": {
+        "damaged": "تالف",
+        "wrong_item": "منتج خاطئ",
+        "not_received": "لم يُستلم",
+        "late_delivery": "تأخر التوصيل",
+        "duplicate_charge": "خصم مزدوج",
+        "changed_mind": "تغيير الرأي",
+        "other": "أخرى"
+      },
+      "actions": {
+        "approve": "موافقة واسترداد",
+        "reject": "رفض"
+      },
+      "empty": {
+        "title": "لا توجد طلبات استرداد",
+        "description": "عندما يطلب العميل استردادًا في المحادثة، يظهر الطلب هنا للموافقة."
+      }
+    }
+  }
+}

@@ -43,6 +43,7 @@ import type {
   CollectLeadsWhenToAsk,
 } from "@/lib/deploy/collect-leads-action";
 import type { SuggestedMessagesActionConfig } from "@/lib/deploy/suggested-messages-action";
+import type { RefundActionConfig } from "@/lib/deploy/refund-action";
 import type { CustomFormActionConfig } from "@/lib/deploy/custom-form-action";
 import {
   MAX_FORM_FIELDS,
@@ -1122,7 +1123,7 @@ const updateBookAppointmentActionSettingsSchema = z.object({
   enabled: z.boolean().optional(),
   whenToOffer: z.enum(["proactive", "intent_only"]).optional(),
   notifyEmail: z.union([z.string().email().max(320), z.literal("")]).optional(),
-  calendarProvider: z.enum(["none", "google", "calendly"]).optional(),
+  calendarProvider: z.enum(["none", "google", "calendly", "calcom"]).optional(),
   timezone: z.string().trim().min(1).max(80).optional(),
   durationMinutes: z.number().int().min(5).max(240).optional(),
   slotIntervalMinutes: z.number().int().min(5).max(120).optional(),
@@ -1134,7 +1135,8 @@ const updateBookAppointmentActionSettingsSchema = z.object({
       end: hhMm,
     })
     .optional(),
-  eventTypeUri: z.union([z.string().trim().url().max(500), z.literal("")]).optional(),
+  // Calendly stores an event type URI, Cal.com a numeric event type id.
+  eventTypeUri: z.string().trim().max(500).optional(),
 });
 
 export async function updateBookAppointmentActionSettings(
@@ -1265,6 +1267,86 @@ export async function updateBookAppointmentActionSettings(
       success: false as const,
       error: "Failed to update book appointment action",
     };
+  }
+}
+
+const updateRefundActionSettingsSchema = z.object({
+  enabled: z.boolean().optional(),
+  mode: z.enum(["request", "threshold", "auto"]).optional(),
+  maxAmount: z.number().min(1).max(100_000).optional(),
+  dailyCap: z.number().min(1).max(1_000_000).optional(),
+  windowDays: z.number().int().min(0).max(365).optional(),
+  notifyEmail: z.union([z.string().email().max(320), z.literal("")]).optional(),
+});
+
+/**
+ * Refund settings live on the web chat channel like every other action. The
+ * defaults stay on `request` mode: the agent can never move money until a human
+ * raises the threshold.
+ */
+export async function updateRefundActionSettings(
+  agentId: string,
+  input: z.infer<typeof updateRefundActionSettingsSchema>,
+) {
+  try {
+    const dbOrgId = await getOrgPrismaId();
+    if (!dbOrgId) return { success: false as const, error: "Unauthorized" };
+
+    const validated = updateRefundActionSettingsSchema.parse(input);
+
+    const agent = await prisma.agent.findFirst({
+      where: { id: agentId, orgId: dbOrgId },
+      select: { id: true },
+    });
+    if (!agent) return { success: false as const, error: "Agent not found" };
+
+    const existing = await prisma.agentChannel.findUnique({
+      where: { agentId_channel: { agentId, channel: "WEB_CHAT" } },
+    });
+    const existingConfig =
+      existing?.config && typeof existing.config === "object" && !Array.isArray(existing.config)
+        ? (existing.config as Record<string, unknown>)
+        : {};
+
+    const parsed = parseWebChatConfig(existingConfig);
+    const nextAction: RefundActionConfig = { ...(parsed.actions?.refund ?? {}) };
+
+    if (validated.enabled !== undefined) nextAction.enabled = validated.enabled;
+    if (validated.mode !== undefined) nextAction.mode = validated.mode;
+    if (validated.maxAmount !== undefined) nextAction.maxAmount = validated.maxAmount;
+    if (validated.dailyCap !== undefined) nextAction.dailyCap = validated.dailyCap;
+    if (validated.windowDays !== undefined) nextAction.windowDays = validated.windowDays;
+    if (validated.notifyEmail !== undefined) {
+      nextAction.notifyEmail = validated.notifyEmail.trim() || undefined;
+    }
+
+    const nextConfig = {
+      ...existingConfig,
+      actions: { ...(parsed.actions ?? {}), refund: nextAction },
+    } as Prisma.InputJsonValue;
+
+    await prisma.agentChannel.upsert({
+      where: { agentId_channel: { agentId, channel: "WEB_CHAT" } },
+      create: { agentId, channel: "WEB_CHAT", enabled: true, config: nextConfig },
+      update: { config: nextConfig },
+    });
+
+    revalidatePath(`/dashboard/agents/${agentId}`);
+
+    const updated = await prisma.agent.findFirst({
+      where: { id: agentId, orgId: dbOrgId },
+      include: agentDetailInclude,
+    });
+    if (!updated) return { success: false as const, error: "Agent not found" };
+    return { success: true as const, data: updated };
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return {
+        success: false as const,
+        error: err.issues[0]?.message ?? "Invalid input",
+      };
+    }
+    return { success: false as const, error: "Failed to update refund action" };
   }
 }
 

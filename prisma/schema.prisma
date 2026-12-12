@@ -46,6 +46,7 @@ model Organization {
   shopifyStores        ShopifyStore[]
   bookingRequests      BookingRequest[]
   alertDeliveries      AlertDelivery[]
+  refundRequests       RefundRequest[]
 }
 
 model KnowledgeFolder {
@@ -133,6 +134,7 @@ model Agent {
   repullAgentSettings RepullAgentSettings?
   shopifyStore        ShopifyStore?
   bookingRequests     BookingRequest[]
+  refundRequests      RefundRequest[]
   testQuestions       AgentTestQuestion[]
   testRuns            AgentTestRun[]
   createdAt           DateTime             @default(now())
@@ -207,6 +209,7 @@ model GmailConnection {
 enum CalendarProvider {
   GOOGLE
   CALENDLY
+  CALCOM
 }
 
 model CalendarConnection {
@@ -1029,6 +1032,45 @@ enum AppointmentStatus {
   CONFIRMED
   CANCELLED
   COMPLETED
+}
+
+enum RefundRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXECUTED
+  FAILED
+}
+
+/// One refund the AI agent proposed. Money only moves when Anselio executes it
+/// (Shopify) after the policy allows it or a teammate approves it.
+model RefundRequest {
+  id              String             @id @default(cuid())
+  orgId           String
+  org             Organization       @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  agentId         String
+  agent           Agent              @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  sessionId       String?
+  provider        String             @default("shopify")
+  orderNumber     String
+  /// Checkout email used to verify the order; re-checked at execution time.
+  customerEmail   String?
+  amount          Decimal            @db.Decimal(12, 2)
+  currency        String
+  reason          String
+  status          RefundRequestStatus @default(PENDING)
+  /// Passed to Shopify's @idempotent directive; unique per refund attempt.
+  idempotencyKey  String             @unique
+  externalRefundId String?
+  error           String?
+  decidedBy       String?
+  decidedAt       DateTime?
+  executedAt      DateTime?
+  createdAt       DateTime           @default(now())
+
+  @@index([orgId, status])
+  @@index([orgId, createdAt])
+  @@index([agentId])
 }
 
 enum BookingVertical {

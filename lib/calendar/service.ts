@@ -5,6 +5,7 @@ import {
   type ResolvedBookAppointmentAction,
 } from "@/lib/deploy/book-appointment-action";
 
+import { createCalcomClient } from "./calcom/client";
 import { createCalendlyClient } from "./calendly/client";
 import { createGoogleCalendarClient } from "./google/client";
 import type {
@@ -54,6 +55,9 @@ export function connectionMatchesAction(
   if (action.calendarProvider === "calendly") {
     return connection.provider === "CALENDLY" && Boolean(action.eventTypeUri);
   }
+  if (action.calendarProvider === "calcom") {
+    return connection.provider === "CALCOM" && Boolean(action.eventTypeUri);
+  }
   return false;
 }
 
@@ -73,6 +77,9 @@ export function createCalendarClient(
   }
   if (action.calendarProvider === "calendly" && connection.provider === "CALENDLY") {
     return createCalendlyClient(connection, action);
+  }
+  if (action.calendarProvider === "calcom" && connection.provider === "CALCOM") {
+    return createCalcomClient(connection, action);
   }
   throw new CalendarNotConnectedError();
 }

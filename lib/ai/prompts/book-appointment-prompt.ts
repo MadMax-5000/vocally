@@ -59,7 +59,7 @@ export function buildBookAppointmentPromptSection(
         "Use the book_appointment tool with the exact date (YYYY-MM-DD) and time (HH:MM 24-hour) from the slot list, plus customer name.",
       );
     }
-    if (action.calendarProvider === "calendly") {
+    if (action.calendarProvider === "calendly" || action.calendarProvider === "calcom") {
       lines.push(
         "customerEmail is required before booking. Collect it before you call show_booking_picker or book_appointment.",
       );

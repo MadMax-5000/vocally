@@ -6,6 +6,7 @@ import {
 } from "@/lib/deploy/custom-button-action";
 import { parseEscalationActionConfig } from "@/lib/deploy/escalation-action";
 import { parseBookAppointmentActionConfig } from "@/lib/deploy/book-appointment-action";
+import { parseRefundActionConfig } from "@/lib/deploy/refund-action";
 import { parseCollectLeadsActionConfig } from "@/lib/deploy/collect-leads-action";
 import { parseCustomFormActionConfig } from "@/lib/deploy/custom-form-action";
 import {
@@ -76,6 +77,7 @@ export function parseWebChatActionsConfig(
   const collectLeads = raw.collectLeads;
   const customForm = raw.customForm;
   const bookAppointment = raw.bookAppointment;
+  const refund = raw.refund;
   const result: NonNullable<WebChatChannelConfig["actions"]> = {};
 
   if (suggested) {
@@ -95,6 +97,9 @@ export function parseWebChatActionsConfig(
   }
   if (bookAppointment) {
     result.bookAppointment = parseBookAppointmentActionConfig(bookAppointment);
+  }
+  if (refund) {
+    result.refund = parseRefundActionConfig(refund);
   }
 
   return Object.keys(result).length > 0 ? result : undefined;

@@ -289,6 +289,51 @@ export const CREATE_RESERVATION_REQUEST: ToolDefinition = {
   },
 };
 
+export const REQUEST_REFUND: ToolDefinition = {
+  type: "function",
+  function: {
+    name: "request_refund",
+    description:
+      "Record a customer refund request on a Shopify order. Only call it after the order number and the checkout email were confirmed, the reason was collected, and the customer explicitly confirmed the amount. Never tell the customer the money is refunded before this tool returns status 'executed'.",
+    parameters: {
+      type: "object",
+      properties: {
+        orderNumber: {
+          type: "string",
+          description: "The order number exactly as the customer gave it, e.g. 1001 or #1001.",
+        },
+        email: {
+          type: "string",
+          description: "The email address used on the order (identity check).",
+        },
+        amount: {
+          type: "number",
+          description: "Amount to refund in the store currency, e.g. 249.00.",
+        },
+        reason: {
+          type: "string",
+          description: "Why the customer wants the refund.",
+          enum: [
+            "damaged",
+            "wrong_item",
+            "not_received",
+            "late_delivery",
+            "duplicate_charge",
+            "changed_mind",
+            "other",
+          ],
+        },
+        confirmed: {
+          type: "boolean",
+          description:
+            "True only once the customer has explicitly confirmed this amount and reason in their own words.",
+        },
+      },
+      required: ["orderNumber", "email", "amount", "reason", "confirmed"],
+    },
+  },
+};
+
 export const ALL_TOOL_DEFINITIONS: ToolDefinition[] = [
   CREATE_TICKET,
 ];

@@ -42,6 +42,7 @@ import type { Channel, ShopifyStore } from "@prisma/client";
 import type { ResolvedBookAppointmentAction } from "@/lib/deploy/book-appointment-action";
 import type { ResolvedCollectLeadsAction } from "@/lib/deploy/collect-leads-action";
 import type { ResolvedCustomFormAction } from "@/lib/deploy/custom-form-action";
+import type { ResolvedRefundAction } from "@/lib/deploy/refund-action";
 import type { CalendarConnectionRecord } from "@/lib/calendar/types";
 
 export type ShopifyToolContext = {
@@ -59,6 +60,7 @@ export type ToolContext = {
   collectLeads?: ResolvedCollectLeadsAction;
   customForm?: ResolvedCustomFormAction;
   bookAppointment?: ResolvedBookAppointmentAction;
+  refund?: ResolvedRefundAction;
   calendarConnection?: CalendarConnectionRecord | null;
   /** Present only for Shopify storefront sessions with a connected store. */
   shopify?: ShopifyToolContext;

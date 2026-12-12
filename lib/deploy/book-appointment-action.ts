@@ -17,7 +17,7 @@ export const DEFAULT_WORKING_HOURS: WorkingHoursConfig = {
 };
 
 export type BookAppointmentWhenToOffer = "proactive" | "intent_only";
-export type BookAppointmentCalendarProvider = "none" | "google" | "calendly";
+export type BookAppointmentCalendarProvider = "none" | "google" | "calendly" | "calcom";
 
 export type WorkingHoursConfig = {
   days: number[];
@@ -108,7 +108,8 @@ export function parseBookAppointmentActionConfig(
   if (
     raw.calendarProvider === "none" ||
     raw.calendarProvider === "google" ||
-    raw.calendarProvider === "calendly"
+    raw.calendarProvider === "calendly" ||
+    raw.calendarProvider === "calcom"
   ) {
     result.calendarProvider = raw.calendarProvider;
   }
@@ -157,5 +158,6 @@ export function isExternalCalendarConfigured(
 ): boolean {
   if (action.calendarProvider === "google") return true;
   if (action.calendarProvider === "calendly") return Boolean(action.eventTypeUri);
+  if (action.calendarProvider === "calcom") return Boolean(action.eventTypeUri);
   return false;
 }

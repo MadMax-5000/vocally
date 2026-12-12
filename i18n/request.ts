@@ -18,6 +18,7 @@ export default getRequestConfig(async ({requestLocale}) => {
   const deploySites = (await import(`../messages/dashboard/deploy-sites-${locale}.json`)).default;
   const agents = (await import(`../messages/dashboard/agents-${locale}.json`)).default;
   const reservations = (await import(`../messages/dashboard/reservations-${locale}.json`)).default;
+  const refunds = (await import(`../messages/dashboard/refunds-${locale}.json`)).default;
   const actions = (await import(`../messages/dashboard/actions-${locale}.json`)).default;
   const fallbackActions =
     locale === "en"
@@ -35,6 +36,7 @@ export default getRequestConfig(async ({requestLocale}) => {
         ...deploy.dashboard,
         ...agents.dashboard,
         ...reservations.dashboard,
+        ...refunds.dashboard,
         ...fallbackActions.dashboard,
         ...actions.dashboard,
         actions: {

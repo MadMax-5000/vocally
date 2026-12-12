@@ -31,6 +31,7 @@ export function buildBookAppointmentActionDraft(
   let calendarProvider: BookAppointmentCalendarProvider = resolved.calendarProvider;
   if (connection?.provider === "GOOGLE") calendarProvider = "google";
   if (connection?.provider === "CALENDLY") calendarProvider = "calendly";
+  if (connection?.provider === "CALCOM") calendarProvider = "calcom";
 
   return {
     enabled: resolved.enabled,
@@ -78,7 +79,11 @@ export function validateBookAppointmentDraft(
   draft: BookAppointmentActionDraft,
 ): string | null {
   if (!draft.enabled) return null;
-  if (draft.calendarProvider === "google" || draft.calendarProvider === "calendly") {
+  if (
+    draft.calendarProvider === "google" ||
+    draft.calendarProvider === "calendly" ||
+    draft.calendarProvider === "calcom"
+  ) {
     if (!isValidTimeZone(draft.timezone.trim())) {
       return "timezone";
     }

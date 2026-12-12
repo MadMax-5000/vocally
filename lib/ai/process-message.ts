@@ -22,6 +22,7 @@ import {
 } from "@/lib/deploy/escalation-action";
 import { getWebChatChannel, parseWebChatConfig } from "@/lib/deploy/web-chat-config";
 import { resolveBookAppointmentAction } from "@/lib/deploy/book-appointment-action";
+import { resolveRefundAction } from "@/lib/deploy/refund-action";
 import { isExternalCalendarActive, loadCalendarConnection } from "@/lib/calendar/service";
 import { resolveCollectLeadsAction } from "@/lib/deploy/collect-leads-action";
 import {
@@ -157,6 +158,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
   const hasEscalationConfig = webChatParsed.actions?.escalations !== undefined;
   const collectLeadsAction = resolveCollectLeadsAction(agent.channels);
   const bookAppointmentAction = resolveBookAppointmentAction(agent.channels);
+  const refundAction = resolveRefundAction(agent.channels);
   const customFormAction = resolveCustomFormAction(agent.channels);
   const customFormActive =
     customFormAction.enabled && isCustomFormConfigured(customFormAction);
@@ -190,6 +192,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
 
   const shopifySession =
     messageChannel === "SHOPIFY" ? await getShopifySessionStore(sessionId) : null;
+  const refundActive = refundAction.enabled && messageChannel !== "VOICE";
 
   const toolDefinitions = getToolDefinitionsForAgent({
     allowCreateTicket: escalationConfig.allowCreateTicketTool,
@@ -208,6 +211,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
     includeSecureInput: messageChannel === "VOICE",
     includeShopifyProducts: Boolean(shopifySession?.store.productsEnabled),
     includeShopifyOrders: Boolean(shopifySession?.store.ordersEnabled),
+    includeRefund: refundActive,
   });
 
   let escalationPromptExtra = "";
@@ -219,15 +223,25 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
       "If you escalate or cannot resolve an issue, use create_ticket when you have subject, description, priority, and the customer's email.";
   }
 
-  const guardrailSection = buildGuardrailPromptSection({
-    stayOnTopic: agent.guardrailStayOnTopic,
+  const guardrailSection = buildGuardrailPromptSection({    stayOnTopic: agent.guardrailStayOnTopic,
     refuseSensitive: agent.guardrailRefuseSensitive,
     escalateWhenUnsure: agent.guardrailEscalateWhenUnsure,
   });
 
+  const refundPromptExtra = refundActive
+    ? [
+        "Refunds: first confirm the order number and the email used on the order, then collect the reason.",
+        "Restate the amount and ask the customer to confirm it explicitly before calling request_refund with confirmed=true.",
+        `Allowed reasons: ${refundAction.allowedReasons.length > 0 ? refundAction.allowedReasons.join(", ") : "any reason the customer gives"}.`,
+        "Never say a refund was issued unless the tool returns status 'executed'. If it returns 'pending_approval', say the team is reviewing it and never promise a date.",
+        "Never ask for card numbers or bank details in chat.",
+      ].join(" ")
+    : "";
+
   const instructionsWithEscalation = [
     agent.instructions,
     escalationPromptExtra,
+    refundPromptExtra,
     input.extraContext,
     guardrailSection,
   ]
@@ -241,6 +255,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
 
   const productAssistantExtra = [
     escalationPromptExtra,
+    refundPromptExtra,
     input.extraContext,
     guardrailSection,
   ]
@@ -330,6 +345,7 @@ export async function processMessage(input: ProcessMessageInput): Promise<Proces
     bookAppointment: bookAppointmentAction.enabled
       ? bookAppointmentAction
       : undefined,
+    refund: refundActive ? refundAction : undefined,
     calendarConnection,
     ...(shopifySession
       ? {
